@@ -1661,28 +1661,28 @@ The same information should be presented differently according to the user's rol
 
 # **14. Automation and agent responsibilities**
 
-The existing 44-agent architecture should support this module without creating unrestricted autonomous authority.
+The existing 53-agent architecture should support this module without creating unrestricted autonomous authority.
 
 | Agent                            | Responsibility in this module                                      |
 | -------------------------------- | ------------------------------------------------------------------ |
-| A01 Finance Supervisor           | Coordinates intake, recurring workflows and cross-functional tasks |
-| A02 Data Quality                 | Validates intake, submissions and ingested records                 |
-| A03 Budgeting                    | Maintains Plan data and approved budget baselines                  |
-| A04 Variance Analysis            | Compares Plan, Current and Forecast                                |
-| A05 FP&A                         | Consolidates periodic updates and forecasts                        |
-| A12 Accounts Payable             | Prepares supplier payment records                                  |
-| A13 Accounts Receivable          | Prepares collections and receipt information                       |
-| A14 Reconciliation               | Matches source records and payment outcomes                        |
-| A20 Treasury                     | Monitors cash and payment execution status                         |
-| A22 Tax                          | Supports tax-related submissions and payment checks                |
-| A28 Internal Controls            | Tests approvals, segregation and evidence                          |
-| A29 Audit                        | Retrieves workflow and approval evidence                           |
-| A30 Compliance                   | Determines obligation-related intake and recurring submissions     |
-| A31 Management Reporting         | Produces consolidated stakeholder and management reports           |
-| A32 Finance Operations           | Assigns, monitors and escalates recurring tasks                    |
-| A35 Customer Credit Risk         | Collects and assesses credit information                           |
-| A39 Financial Stability Monitor  | Monitors cash, risk and stability submissions                      |
-| A42 Variance and Trigger Monitor | Starts exception workflows based on thresholds                     |
+| A02 CFO Orchestrator              | Coordinates intake, recurring workflows and cross-functional tasks |
+| A28 Data Quality                  | Validates intake, submissions and ingested records                 |
+| A12 Budgeting                     | Maintains Plan data and approved budget baselines                  |
+| A14 Variance Analysis             | Compares Plan, Current and Forecast                                |
+| A04 FP&A Orchestrator             | Consolidates periodic updates and forecasts                        |
+| A07 Accounts Payable              | Prepares supplier payment records                                  |
+| A08 Accounts Receivable           | Prepares collections and receipt information                       |
+| A09 Bank Reconciliation           | Matches source records and payment outcomes                        |
+| A05 Treasury Orchestrator         | Monitors cash and payment execution status                         |
+| A18 Tax                           | Supports tax-related submissions and payment checks                |
+| A53 Internal Controls             | Tests approvals, segregation and evidence                          |
+| A23 Audit Evidence                | Retrieves workflow and approval evidence                           |
+| A19 Compliance                    | Determines obligation-related intake and recurring submissions     |
+| A27 Management Reporting          | Produces consolidated stakeholder and management reports           |
+| A30 Workflow Operations           | Assigns, monitors and escalates recurring tasks                    |
+| A35 Customer Credit Risk          | Collects and assesses credit information                           |
+| A39 Financial Stability           | Monitors cash, risk and stability submissions                      |
+| A42 Variance and Trigger Monitor  | Starts exception workflows based on thresholds                     |
 
 Agents may:
 

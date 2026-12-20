@@ -13,6 +13,7 @@ Audit requests, failed controls, overdue remediation.
 |---|---|---|
 | A23 | Audit Evidence | Prepare traceable audit evidence packs |
 | A29 | Policy Compliance | Check agent actions against policies and approvals |
+| A53 | Internal Controls | Test finance controls and track exceptions |
 
 ## Workflows it runs
 | ID | Workflow | Starts when |

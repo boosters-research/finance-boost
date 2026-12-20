@@ -807,7 +807,7 @@ The final confirmation must be a separate explicit action. A conversation such a
 | Consolidation         | Intercompany, translation, group reporting    | Group reporting     |
 | Governance            | Audit, approvals, evidence, policy monitoring | Control integrity   |
 
-The 44-agent catalogue previously defined for the project should be accessible by ID, name, purpose, status, owner and permitted tools.
+The 53-agent catalogue previously defined for the project should be accessible by ID, name, purpose, status, owner and permitted tools.
 
 ## **5.2 Agent detail screen**
 

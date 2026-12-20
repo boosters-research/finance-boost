@@ -1,4 +1,4 @@
-# Agent Catalogue A01–A46
+# Agent Catalogue A01–A53
 
 | ID | Agent | Objective |
 |---|---|---|
@@ -48,7 +48,16 @@
 | A44 | Financial Statement Forecast | Project integrated P&L, balance sheet and cash flow |
 | A45 | AI Maturity Assessment | Run the EA-TRL readiness cycle and produce a provisional, evidence-backed score |
 | A46 | Framework Improvement | Turn maturity findings into a ranked, gated and reversible improvement portfolio |
+| A47 | Expense Forecast | Forecast operating costs by department and cost type |
+| A48 | Workforce Forecast | Forecast headcount and people cost |
+| A49 | Accruals and Prepayments | Prepare accrual and prepayment schedules and draft entries |
+| A50 | Revenue Recognition | Prepare revenue recognition schedules and draft entries |
+| A51 | Valuation | Prepare business, project and asset valuations |
+| A52 | Fraud and Anomaly | Find unusual transactions for a person to investigate |
+| A53 | Internal Controls | Test finance controls and track exceptions |
 
 All agents inherit repository-wide instructions in `AGENTS.md`, role scope, skill permissions and applicable policies. An agent is a governed capability identity, not an independent legal or financial authority.
 
 A45 and A46 report to the Finance AI Governance Committee rather than the CFO Orchestrator, so the assessor is separate from the functions it assesses. Every agent task must have an AI-pair covenant (`policies/ai_pair.yaml`); the proposed starting inventory is `maturity/seed/finance_agent_task_inventory.csv`.
+
+These numbers are the only valid ones. `docs/AGENT_NUMBER_MAP.md` shows the numbers used in earlier specifications.

@@ -1627,24 +1627,24 @@ AI must function as a governed operational layer, not as an uncontrolled replace
 
 | Agent                    | Responsibility                  | Permitted output                   |
 | ------------------------ | ------------------------------- | ---------------------------------- |
-| Budgeting Agent          | Budget preparation and variance | Budget proposal                    |
-| Forecast Agent           | Forecast generation             | Forecast proposal                  |
-| Revenue Agent            | Revenue analysis                | Revenue exceptions                 |
-| Revenue Assurance Agent  | Leakage identification          | Investigation cases                |
-| Receivables Agent        | AR analysis                     | Receivable exceptions              |
-| Collections Agent        | Collection prediction           | Collection recommendations         |
-| Credit Risk Agent        | Credit evaluation               | Risk assessment                    |
-| Payables Agent           | Invoice processing              | Invoice validation                 |
-| Payment Agent            | Payment preparation             | Payment request proposal           |
-| Treasury Agent           | Cash and liquidity              | Cash forecast and stress results   |
-| Accounting Agent         | Journal and classification      | Journal proposal                   |
-| Reconciliation Agent     | Transaction matching            | Suggested matches                  |
-| Close Agent              | Close task coordination         | Task and exception recommendations |
-| Reporting Agent          | Statement preparation           | Reporting draft                    |
-| Consolidation Agent      | Group reporting                 | Consolidation proposal             |
-| Compliance Finance Agent | Finance-related filing support  | Filing checklist and exception     |
-| Risk Agent               | Financial risk assessment       | Risk recommendations               |
-| Audit Agent              | Evidence and audit support      | Evidence gaps and audit package    |
+| A12 Budgeting | Budget preparation and variance | Budget proposal                    |
+| A13 Forecasting | Forecast generation             | Forecast proposal                  |
+| A50 Revenue Recognition | Revenue analysis                | Revenue exceptions                 |
+| A33 Revenue Assurance | Leakage identification          | Investigation cases                |
+| A08 Accounts Receivable | AR analysis                     | Receivable exceptions              |
+| A36 Future Collection | Collection prediction           | Collection recommendations         |
+| A35 Customer Credit Risk | Credit evaluation               | Risk assessment                    |
+| A07 Accounts Payable | Invoice processing              | Invoice validation                 |
+| A05 Treasury Orchestrator | Payment preparation             | Payment request proposal           |
+| A40 Cash Stress Testing | Cash and liquidity              | Cash forecast and stress results   |
+| A06 General Ledger | Journal and classification      | Journal proposal                   |
+| A09 Bank Reconciliation | Transaction matching            | Suggested matches                  |
+| A10 Month-End Close | Close task coordination         | Task and exception recommendations |
+| A11 Financial Statements | Statement preparation           | Reporting draft                    |
+| A20 Consolidation | Group reporting                 | Consolidation proposal             |
+| A19 Compliance | Finance-related filing support  | Filing checklist and exception     |
+| A22 Financial Risk | Financial risk assessment       | Risk recommendations               |
+| A23 Audit Evidence | Evidence and audit support      | Evidence gaps and audit package    |
 
 ## **3.19.2 Agent interaction model**
 

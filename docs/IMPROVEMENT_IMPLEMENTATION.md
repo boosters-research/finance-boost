@@ -28,7 +28,7 @@ This framework is a scaffold of documents, policies, contracts and scripts, so "
 | Part D scoring (D1–D6) and ASM-50/51 | `scripts/ea_trl_scoring.py` (deterministic, stdlib only) | 18 tests in `tests/test_ea_trl_scoring.py` incl. worked-example pattern, caps, NA renormalisation, band edges, pair coverage |
 | AI-pair covenant ASM-54/55/56/57/58 | `contracts/ai_pair_covenant.schema.json`, `pair_task_ledger_entry.schema.json`, registers `ai-pair-covenant-register.csv`, `pair-task-ledger.csv`, `oversight-sampling-plan.csv` | Contract tests |
 | A0–A5 autonomy for **finance** | `maturity/policy/ai_pair_finance_overlay.json` + `policies/ai_pair.yaml`: effective autonomy = stricter of risk ceiling and finance maximum (execute ≤ A1, prepare ≤ A2, analyse/observe ≤ A3, A5 prohibited) | Test: YAML and JSON agree; execute above A1 is a violation |
-| G-01 automation task inventory | `maturity/seed/finance_agent_task_inventory.csv`: one covenant row for every agent A01–A46 plus the two execute-class tasks (payment release, statutory filing) | Test: all within ceiling and finance policy; owners left blank on purpose |
+| G-01 automation task inventory | `maturity/seed/finance_agent_task_inventory.csv`: one covenant row for every agent A01–A53 plus the two execute-class tasks (payment release, statutory filing) | Test: all within ceiling and finance policy; owners left blank on purpose |
 | ASM-47/48 responses and evidence | `contracts/audit_response.schema.json` | Contract tests |
 | ASM-36/37 findings | `contracts/maturity_finding.schema.json`, `templates/registers/maturity-finding-register.csv` | Engine emits findings for caps, orphans and above-ceiling autonomy |
 | D24 IMP loop + ASM-25 change pipeline | `contracts/improvement_change.schema.json` (hypothesis → change request → candidate → separation → evaluation → gate → canary → benefit), `policies/improvement_loop.yaml`, `templates/registers/improvement-change-register.csv` | Test: separation fields required; Phase 2 disabled; self-approval prohibited |
@@ -47,7 +47,7 @@ Composite 74.7 (EA-TRL 7 band) → final EA-TRL 2 (Exploring), bound by cap
 pair_coverage=0.0, 50 findings
 ```
 
-That is the intended behaviour: until each task has a **named person** as pair-owner, pair coverage is 0% and the plan caps readiness at EA-TRL 2, however good everything else is. Naming owners for all 48 tasks lifts that cap (tested).
+That is the intended behaviour: until each task has a **named person** as pair-owner, pair coverage is 0% and the plan caps readiness at EA-TRL 2, however good everything else is. Naming owners for all tasks lifts that cap (tested).
 
 ## 3. Review findings on the Improvement Plan
 

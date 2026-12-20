@@ -2,7 +2,7 @@
 
 ## Master Product Specification, Data Architecture, User Interaction Catalogue and Operational Runbook
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Specification date:** 4 December 2026  
 **Strategic scope:** India-first, globally expandable  
 **Operating model:** Centralised cloud-based multinational finance platform  
@@ -25,6 +25,12 @@
 | Status | Master specification — baseline for detailed design |
 | Versioning | Controlled semantic versioning |
 | Approval | CFO, Controller, Technology, Compliance and Security |
+
+## Change record
+
+| Version | Date | Requested by | Change |
+|---|---|---|---|
+| 1.1 | 21 December 2026 | Salil Mishra | Agent catalogue corrected to the framework's numbers, A01 to A53. Old numbers are listed in `docs/AGENT_NUMBER_MAP.md`. |
 
 ## Change control
 
@@ -65,7 +71,7 @@ No production policy, accounting rule, approval matrix, regulatory rule or agent
 11. Detailed entity and relationship schemas
 12. Data quality, lineage and master-data governance
 13. Workflow engine and state-transition standards
-14. Agentic AI architecture and 44-agent catalogue
+14. Agentic AI architecture and 53-agent catalogue
 15. Agent tool permissions and autonomy controls
 16. AI memory, observability and model governance
 17. Accounting controls and financial close
@@ -2289,7 +2295,7 @@ Mandatory initial workflows:
 
 ---
 
-# 14. Agentic AI architecture and 44-agent catalogue
+# 14. Agentic AI architecture and 53-agent catalogue
 
 ## 14.1 Agent architecture
 
@@ -2299,7 +2305,7 @@ The platform must implement a hierarchical, policy-controlled orchestration syst
 USER / SCHEDULE / SYSTEM EVENT
              │
              ▼
-      FINANCE SUPERVISOR
+       CFO ORCHESTRATOR 
              │
              ▼
      POLICY AND SCOPE CHECK
@@ -2328,54 +2334,63 @@ USER / SCHEDULE / SYSTEM EVENT
 
 ## 14.2 Agent catalogue
 
-The platform must support 44 specialist agents. Agents may be implemented as independent services or governed sub-agents.
+The platform must support 53 specialist agents. Agents may be implemented as independent services or governed sub-agents.
 
 | ID | Agent | Primary responsibility |
 |---|---|---|
-| A01 | Finance Supervisor | Finance task intake, delegation and oversight |
-| A02 | Data Quality | Data validation, completeness and anomaly checks |
-| A03 | Budgeting | Budget preparation and monitoring |
-| A04 | Variance Analysis | Actual-versus-baseline analysis |
-| A05 | FP&A | Financial planning and performance analysis |
-| A06 | Revenue Forecast | Revenue forecasting |
-| A07 | Expense Forecast | Operating cost forecasting |
-| A08 | Workforce Forecast | Headcount and personnel cost forecasting |
-| A09 | CapEx Planning | Capital investment planning |
-| A10 | Scenario Planning | Scenario creation and comparison |
-| A11 | Transaction Classification | Accounting classification assistance |
-| A12 | Accounts Payable | Invoice and AP workflow assistance |
-| A13 | Accounts Receivable | Receivables and AR workflow assistance |
-| A14 | Reconciliation | Bank, subledger and ledger reconciliation |
-| A15 | Accruals and Prepayments | Accrual and prepayment preparation |
-| A16 | Revenue Recognition | Recognition calculation assistance |
-| A17 | Fixed Assets | Asset lifecycle and depreciation assistance |
-| A18 | Financial Close | Close coordination and exception management |
-| A19 | Consolidation | Group consolidation assistance |
-| A20 | Treasury | Treasury and cash operations analysis |
-| A21 | Working Capital | AR, AP and inventory efficiency |
-| A22 | Tax | Tax workpaper and reconciliation assistance |
-| A23 | Financial Statements | Statement preparation and validation |
-| A24 | Cash Flow | Cash forecasting and analysis |
-| A25 | Valuation | Financial valuation analysis |
-| A26 | Financial Risk | Financial risk identification and quantification |
-| A27 | Fraud and Anomaly | Suspicious transaction and anomaly detection |
-| A28 | Internal Controls | Control testing and exception monitoring |
-| A29 | Audit | Audit evidence and request assistance |
-| A30 | Compliance | Compliance obligation monitoring |
-| A31 | Management Reporting | Management reports and narrative |
-| A32 | Finance Operations | Finance workflow and operational support |
-| A33 | Revenue Assurance | Contract-to-cash leakage detection |
-| A34 | Billing and Contract Compliance | Billing terms and contract validation |
-| A35 | Customer Credit Risk | Customer creditworthiness and exposure |
-| A36 | Future Collection | Collection amount and timing forecasts |
-| A37 | Bad Debt and ECL | Expected credit loss assessment |
-| A38 | Customer Retention and Churn | Retention and churn analysis |
-| A39 | Financial Stability Monitor | Financial stability indicators |
-| A40 | Cash Stress Testing | Liquidity and cash stress scenarios |
-| A41 | Financial Risk Register | Risk register and mitigation tracking |
-| A42 | Variance and Trigger Monitor | Threshold and trigger detection |
-| A43 | Scenario and Contingency Planner | Response and contingency scenarios |
-| A44 | Financial Statement Forecast | Forecast financial statements |
+| A01 | Finance Intake | Capture finance context, goals, entity and source-system baseline |
+| A02 | CFO Orchestrator | Coordinate finance priorities and role orchestrators |
+| A03 | Controller Orchestrator | Coordinate accounting, close, journals and statements |
+| A04 | FP&A Orchestrator | Coordinate budgets, forecasts, scenarios and performance |
+| A05 | Treasury Orchestrator | Coordinate liquidity, cash, debt, banks and FX |
+| A06 | General Ledger | Validate and prepare journal and ledger work |
+| A07 | Accounts Payable | Process supplier invoices and AP exceptions |
+| A08 | Accounts Receivable | Manage invoices, receivables and ageing |
+| A09 | Bank Reconciliation | Match bank transactions and ledger entries |
+| A10 | Month-End Close | Coordinate close checklist and reconciliations |
+| A11 | Financial Statements | Prepare and validate financial statements |
+| A12 | Budgeting | Build approved operating budgets |
+| A13 | Forecasting | Produce rolling forecasts and scenarios |
+| A14 | Variance Analysis | Detect and explain material variances |
+| A15 | Cost and Margin | Analyse unit economics, cost allocation and margins |
+| A16 | CapEx and Fixed Assets | Control capital requests, assets and depreciation |
+| A17 | Working Capital | Monitor DSO, DPO, DIO and cash conversion |
+| A18 | Tax | Prepare tax workpapers and reconciliation packs |
+| A19 | Compliance | Track obligations, deadlines, filings and evidence |
+| A20 | Consolidation | Coordinate group reporting and eliminations |
+| A21 | Intercompany | Match and settle intercompany balances |
+| A22 | Financial Risk | Maintain financial risk register and mitigation |
+| A23 | Audit Evidence | Prepare traceable audit evidence packs |
+| A24 | Procurement Spend | Monitor purchasing and spend controls |
+| A25 | Payroll Finance | Reconcile payroll, liabilities and payments |
+| A26 | Expense Management | Validate employee expenses and policy compliance |
+| A27 | Management Reporting | Produce role-based finance reports |
+| A28 | Data Quality | Profile, validate and reconcile finance data |
+| A29 | Policy Compliance | Check agent actions against policies and approvals |
+| A30 | Workflow Operations | Manage workflow tasks, SLA and escalations |
+| A31 | Document Intelligence | Classify, extract and index evidence |
+| A32 | Agent Observability | Monitor task traces, model performance and failures |
+| A33 | Revenue Assurance | Find leakage across contract-to-cash |
+| A34 | Billing and Contract Compliance | Validate contract terms, usage, billing and credits |
+| A35 | Customer Credit Risk | Evaluate creditworthiness, exposure and limits |
+| A36 | Future Collection | Forecast invoice/customer cash collections |
+| A37 | Bad Debt and ECL | Assess impairment and expected credit loss |
+| A38 | Retention and Churn | Monitor customer retention and churn signals |
+| A39 | Financial Stability | Monitor liquidity, solvency and resilience |
+| A40 | Cash Stress Testing | Run cash and liquidity stress scenarios |
+| A41 | Financial Risk Register | Maintain risks, controls, triggers and actions |
+| A42 | Variance and Trigger Monitor | Detect threshold breaches and initiate SOPs |
+| A43 | Scenario and Contingency Planner | Model scenarios, mitigations and contingency plans |
+| A44 | Financial Statement Forecast | Project integrated P&L, balance sheet and cash flow |
+| A45 | AI Maturity Assessment | Run the EA-TRL readiness cycle and produce a provisional, evidence-backed score |
+| A46 | Framework Improvement | Turn maturity findings into a ranked, gated and reversible improvement portfolio |
+| A47 | Expense Forecast | Forecast operating costs by department and cost type |
+| A48 | Workforce Forecast | Forecast headcount and people cost |
+| A49 | Accruals and Prepayments | Prepare accrual and prepayment schedules and draft entries |
+| A50 | Revenue Recognition | Prepare revenue recognition schedules and draft entries |
+| A51 | Valuation | Prepare business, project and asset valuations |
+| A52 | Fraud and Anomaly | Find unusual transactions for a person to investigate |
+| A53 | Internal Controls | Test finance controls and track exceptions |
 
 ## 14.3 Agent contract
 
@@ -2407,7 +2422,7 @@ Every agent must declare:
 ```json
 {
   "task_id": "UUID",
-  "agent_id": "A04",
+  "agent_id": "A14",
   "agent_version": "1.0",
   "entity_id": "UUID",
   "status": "COMPLETED",
@@ -3671,7 +3686,7 @@ BOARD / EXECUTIVE MANAGEMENT
    THREE INTEGRATED FINANCIAL PLANS
              │
              ▼
-       44 SPECIALIST AGENTS
+       53 SPECIALIST AGENTS
              │
              ▼
   FINANCE CONTROL AND GOVERNANCE PLANE

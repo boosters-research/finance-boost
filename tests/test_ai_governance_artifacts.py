@@ -34,7 +34,7 @@ def test_improvement_change_requires_generator_judge_separation_fields():
 def test_agent_registry_catalogue_and_files_agree():
     registry = json.loads(_read("agents/agent_registry.json"))
     ids = [a["id"] for a in registry]
-    assert ids == [f"A{n:02d}" for n in range(1, 47)]
+    assert ids == [f"A{n:02d}" for n in range(1, 54)]
     catalogue = _read("agents/AGENT_CATALOGUE.md")
     for aid in ids:
         assert f"| {aid} |" in catalogue, aid
@@ -145,3 +145,17 @@ def test_document_references_resolve():
 def test_workflow_catalogue_has_every_workflow_once():
     ids = re.findall(r"^\| (WF\d\d) \| [A-Z]", _read("processes/WF_CATALOGUE.md"), re.M)
     assert ids == [f"WF{n:02d}" for n in range(1, 43)]
+
+
+def test_specifications_use_the_framework_agent_numbers():
+    import zipfile
+    names = {a["id"]: a["name"] for a in json.loads(_read("agents/agent_registry.json"))}
+    spec = re.findall(r"^\| (A\d\d) \| ([^|]+?) \|", _read("Corporate Finance and Accounting Boost.txt"), re.M)
+    assert dict(spec) == names and len(spec) == len(names)
+    for doc, count in (("Finance Boost.txt", 18), ("Finance Boost 3.txt", 18)):
+        rows = re.findall(r"^\| (A\d\d) ([^|]+?) +\|", _read(doc), re.M)
+        assert len(rows) == count and all(names[i] == n for i, n in rows), doc
+    word = zipfile.ZipFile(ROOT / "Agentic AI Framework for Corporate Finance.docx")
+    assert word.testzip() is None
+    ids = set(re.findall(r"\bA\d\d\b", re.sub(r"<[^>]+>", " ", word.read("word/document.xml").decode("utf-8"))))
+    assert ids and ids <= set(names)

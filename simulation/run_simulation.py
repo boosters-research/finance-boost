@@ -206,8 +206,8 @@ case("M", "Owners and variants", "Owner who is not in the directory", AP, "",
 EA = "Improvement Suggestion/02, Part D"
 case("M", "Maturity scoring", "Strong answers but no named owners", EA, 2, lambda: score("msme", company_tasks("msme", False))["final_level"])
 case("D", "Maturity scoring", "Strong answers and all owners named", EA, 10, lambda: score("mid_market")["final_level"])
-case("E", "Maturity scoring", "One task of 48 loses its owner", EA, 3, lambda: score("enterprise", with_task("enterprise", "T-A20", human_owner=""))["final_level"])
-case("M", "Maturity scoring", "One task of 20 loses its owner (95%)", EA, 3, lambda: score("msme", with_task("msme", "T-A07", human_owner=""))["final_level"])
+case("E", "Maturity scoring", "One task of 55 loses its owner", EA, 3, lambda: score("enterprise", with_task("enterprise", "T-A20", human_owner=""))["final_level"])
+case("M", "Maturity scoring", "One task of 23 loses its owner", EA, 3, lambda: score("msme", with_task("msme", "T-A07", human_owner=""))["final_level"])
 case("D", "Maturity scoring", "Tax task runs above its risk ceiling", EA, 4, lambda: score("mid_market", with_task("mid_market", "T-A18", autonomy_level="A2"))["final_level"])
 case("E", "Maturity scoring", "Payment task set to notify-only raises a critical finding", AP, True,
      lambda: any(f["severity"] == "Critical" and f["task_id"] == "T-A05-X" for f in score("enterprise", with_task("enterprise", "T-A05-X", autonomy_level="A2"))["findings"]))

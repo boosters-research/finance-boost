@@ -40,7 +40,7 @@ It is a **scaffold and reference pack, not a production application**. It define
 | Root standards | `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `GOVERNANCE.md`, `DEPLOYMENT.md`, `SECURITY.md`, `DATA-RETENTION.md`, `MODEL-POLICY.md`, `CHANGELOG.md`, `LICENSE` | Operating rules and non-functional standards |
 | Entry prompts | `INITIATOR.md`, `CFO-ORCHESTRATOR.md`, `prompts/` | How a deployment starts and how work is coordinated |
 | Orchestration | `orchestrators/` (12 role orchestrators) | Functional coordination under the CFO Orchestrator |
-| Agents | `agents/` (A01–A46, registry, catalogue) | Governed capability identities |
+| Agents | `agents/` (A01–A53, registry, catalogue) | Governed capability identities |
 | Skills | `skills/` (13 skills) | Bounded, versioned business procedures |
 | Tools and integrations | `tools/`, `integrations/` (8 adapters) | Connector contract, tool registry, adapter specs |
 | Contracts | `contracts/` (10 JSON Schemas) | Provider-neutral task, event and record schemas |
@@ -87,7 +87,7 @@ The **task protocol** is: read the skill, policy and entity configuration → va
 |---|---|---|
 | 1 | Experience | Leadership, manager and executive workspaces; API and conversational interfaces |
 | 2 | Orchestration | Initiator, CFO Orchestrator, role orchestrators, task planner, event router |
-| 3 | Agent / skill | A01–A46 agents invoking versioned, bounded skills |
+| 3 | Agent / skill | A01–A53 agents invoking versioned, bounded skills |
 | 4 | Policy and approval | Identity, RBAC/ABAC, Delegation of Authority (DoA), SoD, autonomy, model/tool policy, approval service |
 | 5 | Integration | MCP-compatible tool adapters, APIs, webhooks, batch import/export; RPA only where approved |
 | 6 | Data | Immutable raw landing, validated staging, canonical finance model, curated marts, semantic metrics, evidence store |
@@ -216,6 +216,7 @@ An agent is a **governed capability identity, not a legal or financial authority
 | Revenue and credit | A33 Revenue Assurance · A34 Billing and Contract Compliance · A35 Customer Credit Risk · A36 Future Collection · A37 Bad Debt and ECL · A38 Retention and Churn |
 | Stability and foresight | A39 Financial Stability · A40 Cash Stress Testing · A41 Financial Risk Register · A42 Variance and Trigger Monitor · A43 Scenario and Contingency Planner · A44 Financial Statement Forecast |
 | AI governance (0.2.0) | A45 AI Maturity Assessment · A46 Framework Improvement |
+| Added from the master specification (0.5.0) | A47 Expense Forecast · A48 Workforce Forecast · A49 Accruals and Prepayments · A50 Revenue Recognition · A51 Valuation · A52 Fraud and Anomaly · A53 Internal Controls |
 
 `agents/agent_registry.json` is the machine-readable list; `agents/AGENT_CATALOGUE.md` is the human index.
 
@@ -337,7 +338,7 @@ These are inputs the scaffold was derived from. They are much larger than the sc
 
 | File | Content |
 |---|---|
-| `Corporate Finance and Accounting Boost.txt` (MNC-FIN-PRD-001 v1.0, 4 Dec 2026) | Master product specification: vision, scope, group/country/entity architecture, roles and access, interaction catalogue, modules, three plans, calculation standards, canonical data model, workflow engine, the 44-agent catalogue, orchestration, memory and observability, close controls, revenue/credit/collections, treasury, India-first tax and compliance, documents and evidence, integrations, security, runbooks, incidents, KPIs, testing, a Phase 0–6 implementation roadmap with a P0 backlog, production operations and prohibited behaviour |
+| `Corporate Finance and Accounting Boost.txt` (MNC-FIN-PRD-001 v1.1, 21 Dec 2026) | Master product specification: vision, scope, group/country/entity architecture, roles and access, interaction catalogue, modules, three plans, calculation standards, canonical data model, workflow engine, the agent catalogue, orchestration, memory and observability, close controls, revenue/credit/collections, treasury, India-first tax and compliance, documents and evidence, integrations, security, runbooks, incidents, KPIs, testing, a Phase 0–6 implementation roadmap with a P0 backlog, production operations and prohibited behaviour |
 | `Finance Boost.txt` | Product spec for adaptive client intake, Plan–Current–Forecast and the periodic governance workflow builder (MECE segmentation, minimum intake formats, editability rules, payment approval and periodic workflow catalogues, India recordkeeping) |
 | `Finance Boost 2.txt` … `Finance Boost 5.txt` | UX handoff pack parts 2–5: onboarding and organisation setup; finance, accounting, treasury, reporting and consolidation screens (UX-29…47); compliance, tax, filings, documents, audit evidence and workflows; dashboards, AI/agent UX, design system, accessibility, security, error states, QA and UAT. Part 1 of the pack is not in the folder. |
 | `Agentic AI Framework for Corporate Finance.docx` | Narrative framework document (about 138k characters) |
@@ -379,11 +380,10 @@ Open `docs/REGISTER_CANVAS.html` in a browser to preview and proof every registe
 | # | Gap | Effect | Next step |
 |---|---|---|---|
 | G1 | No running application, agent service or live connectors | The framework can guide and check work, but cannot run finance operations by itself | Build per `DEPLOYMENT.md`, phases R1 to R6 |
-| G2 | The 44-agent list in the master specification uses different numbers and some different agents | "A04" means FP&A Orchestrator here and Variance Analysis in the specification; someone using both could pick the wrong agent | Decide which list is final (see `docs/DOCUMENTATION_REVIEW.md`) |
-| G3 | No data contracts for journals, invoices, bank transactions, customers or vendors | These records cannot be checked automatically | Add a contract for each core record |
-| G4 | Payment, approval and separation rules have no production engine | The simulation tests reference code, not a live control | Build the policy and approval service in phase R6 |
-| G5 | Country rules are not included | Tax and filing due dates cannot be calculated | Build and verify the India country pack with a qualified reviewer |
-| G6 | Part 1 of the five-part UX pack is missing | Navigation and first-use screens are not described | Add the file if it exists |
-| G7 | Size variants are first drafts | Agent choice and owner groups may not fit a client | Redesign with real client examples |
+| G2 | No data contracts for journals, invoices, bank transactions, customers or vendors | These records cannot be checked automatically | Add a contract for each core record |
+| G3 | Payment, approval and separation rules have no production engine | The simulation tests reference code, not a live control | Build the policy and approval service in phase R6 |
+| G4 | Country rules are not included | Tax and filing due dates cannot be calculated | Build and verify the India country pack with a qualified reviewer |
+| G5 | Part 1 of the five-part UX pack is missing | Navigation and first-use screens are not described | Add the file if it exists |
+| G6 | Size variants are first drafts | Agent choice and owner groups may not fit a client | Redesign with real client examples |
 
-Closed since the first review: generic agent, orchestrator and skill files; unreadable skill headers; missing tenant and approval rules in the payment and obligation contracts.
+Closed since the first review: different agent numbers in the specifications; generic agent, orchestrator and skill files; unreadable skill headers; missing tenant and approval rules in the payment and obligation contracts.

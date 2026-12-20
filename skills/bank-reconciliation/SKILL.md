@@ -11,17 +11,17 @@ risk_tier: high
 Reconcile bank statement/feed lines to cash ledger entries.
 
 ## Required inputs
-- ``bank_transactions``
-- ``cash_ledger``
-- ``entity_scope``
-- ``period``
+- `bank_transactions`
+- `cash_ledger`
+- `entity_scope`
+- `period`
 
 ## Output contract
-- ``matched_items``
-- ``unmatched_bank``
-- ``unmatched_ledger``
-- ``proposed_adjustments``
-- ``control_summary``
+- `matched_items`
+- `unmatched_bank`
+- `unmatched_ledger`
+- `proposed_adjustments`
+- `control_summary`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

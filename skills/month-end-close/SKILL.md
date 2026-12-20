@@ -11,16 +11,16 @@ risk_tier: high
 Coordinate close tasks, reconciliations, accruals and review.
 
 ## Required inputs
-- ``close_calendar``
-- ``trial_balance``
-- ``subledger_status``
-- ``reconciliation_status``
+- `close_calendar`
+- `trial_balance`
+- `subledger_status`
+- `reconciliation_status`
 
 ## Output contract
-- ``close_checklist``
-- ``exceptions``
-- ``proposed_adjustments``
-- ``readiness``
+- `close_checklist`
+- `exceptions`
+- `proposed_adjustments`
+- `readiness`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

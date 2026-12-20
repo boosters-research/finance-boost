@@ -6,7 +6,7 @@ This repository is the implementation starter pack for an agentic operating fram
 ## What this repository contains
 - Governance, architecture, deployment, security and retention standards.
 - Initiator, CFO and role-orchestrator prompts.
-- Agent catalogue A01–A46 and role-to-agent mappings.
+- Agent catalogue A01–A53 and role-to-agent mappings.
 - Skill specifications with inputs, outputs, controls, evidence and acceptance tests.
 - Tool and integration contracts for Tally, SAP, banking, CRM, HRMS, tax portals, document stores and BI.
 - Canonical event, task and finance data contracts.

@@ -3,7 +3,7 @@
 ## Logical layers
 1. Experience: leadership, manager and executive workspaces; API and conversational interfaces.
 2. Orchestration: initiator, CFO orchestrator, role orchestrators, task planner and event router.
-3. Agent/skill: A01–A44 agents invoking versioned, bounded skills.
+3. Agent/skill: A01–A53 agents invoking versioned, bounded skills.
 4. Policy and approval: identity, RBAC/ABAC, DoA, SoD, autonomy, model/tool policy and approval service.
 5. Integration: MCP-compatible tool adapters, APIs, webhooks, batch import/export and RPA only where approved.
 6. Data: immutable raw landing, validated staging, canonical finance model, curated marts, semantic metrics and evidence store.

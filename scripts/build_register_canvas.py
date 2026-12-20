@@ -33,7 +33,7 @@ REGISTERS = {
     "templates/registers/financial-assumptions.csv": ("Financial assumptions", "Risk and planning", "Head of FP&A", "Versioned drivers behind budgets, forecasts and scenarios, with source and approver.", "templates/finance/THREE_PLANS.md"),
     "reports/KPI_DICTIONARY.csv": ("KPI dictionary", "Risk and planning", "Reporting Lead", "Governed KPI definitions and formulas for the three reporting levels.", "reports/REPORTING_ARCHITECTURE.md"),
     "templates/registers/ai-pair-covenant-register.csv": ("AI-pair covenant register (template)", "AI governance", "COO / process owners", "Every automated task with its named human owner and autonomy level.", "contracts/ai_pair_covenant.schema.json"),
-    "maturity/seed/finance_agent_task_inventory.csv": ("AI-pair covenant inventory (proposed, A01–A46)", "AI governance", "COO / process owners", "Proposed covenant for every agent task. Fill human_owner with a named person and confirm the risk factors.", "contracts/ai_pair_covenant.schema.json"),
+    "maturity/seed/finance_agent_task_inventory.csv": ("AI-pair covenant inventory (proposed, A01–A53)", "AI governance", "COO / process owners", "Proposed covenant for every agent task. Fill human_owner with a named person and confirm the risk factors.", "contracts/ai_pair_covenant.schema.json"),
     "templates/registers/pair-owner-directory.csv": ("Task owner directory (template)", "AI governance", "COO / process owners", "One person for the roles in each row: name, employee ID, email, mobile and primary AI pair.", "policies/ai_pair.yaml"),
     "maturity/seed/owner_onboarding_sheet.csv": ("Task owners (filled in at onboarding)", "AI governance", "COO / process owners", "Collected from each client at onboarding. One person can own every task in a sub-department; split a row if its roles belong to different people. Enter a name plus at least one of employee ID, email or mobile. Keep the filled copy in customer-data/, which is never committed.", "policies/ai_pair.yaml"),
     "maturity/seed/task_risk_declarations.csv": ("Task risk declarations", "AI governance", "COO / process owners", "The declared risk factors, score and planned control for each task. Generated from the task inventory; change the inventory, not this file.", "scripts/build_risk_declarations.py"),
@@ -60,7 +60,7 @@ EXTRA_ENUMS = {"decision": ["uphold_cap", "rescore"], "decided_by_role": ["CFO",
                **{k: ["0", "1", "2", "3", "4"] for k in
                   ("regulatory_tier", "irreversibility", "data_sensitivity", "blast_radius", "novelty")}}
 
-INFO_DOCS = ["README.md", "docs/USER_GUIDE.md", "docs/DOCUMENTATION_REVIEW.md", "processes/OPERATING_RUNBOOKS.md",
+INFO_DOCS = ["README.md", "agents/AGENT_CATALOGUE.md", "docs/AGENT_NUMBER_MAP.md", "docs/USER_GUIDE.md", "docs/DOCUMENTATION_REVIEW.md", "processes/OPERATING_RUNBOOKS.md",
              "docs/FRAMEWORK_GUIDE.md", "docs/IMPROVEMENT_IMPLEMENTATION.md", "AGENTS.md",
              "ARCHITECTURE.md", "GOVERNANCE.md", "CFO-ORCHESTRATOR.md", "INITIATOR.md", "DEPLOYMENT.md",
              "SECURITY.md", "DATA-RETENTION.md", "MODEL-POLICY.md", "docs/DECISIONS.md", "docs/REPOSITORY_MAP.md",

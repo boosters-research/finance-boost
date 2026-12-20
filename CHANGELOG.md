@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — One set of agent numbers (21 December 2026)
+- Corrected the agent numbers in the master specification (now version 1.1), `Finance Boost.txt`, `Finance Boost 3.txt`, `Finance Boost 5.txt` and the Word document, at Salil Mishra's request. They now match the framework. Old numbers are listed in `docs/AGENT_NUMBER_MAP.md`.
+- Added the seven agents that only the specification had: A47 Expense Forecast, A48 Workforce Forecast, A49 Accruals and Prepayments, A50 Revenue Recognition, A51 Valuation, A52 Fraud and Anomaly, A53 Internal Controls. There are now 53 agents and 55 tasks. Their risk factors are proposals.
+- Draft size variants now have 22 agents (MSME), 46 (mid-market) and 53 (enterprise).
+- Fixed doubled backticks in the input and output lists of 10 skill files, introduced in 0.4.0.
+
 ## 0.4.0 — Stricter contracts and deeper documentation (21 December 2026)
 - **Breaking, approved by Salil Mishra on 20 December 2026:** `payment`, `obligation` and `improvement_change` contracts move to 2.0.0 (see `contracts/README.md`). This closes the last four simulation failures; all 100 cases pass.
 - Added `scripts/validate_record.py`, which checks a record against a contract, including the rule that a model cannot judge its own change.

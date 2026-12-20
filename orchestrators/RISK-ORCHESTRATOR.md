@@ -17,6 +17,7 @@ Fired triggers, new exposures, overdue mitigations.
 | A41 | Financial Risk Register | Maintain risks, controls, triggers and actions |
 | A42 | Variance and Trigger Monitor | Detect threshold breaches and initiate SOPs |
 | A43 | Scenario and Contingency Planner | Model scenarios, mitigations and contingency plans |
+| A52 | Fraud and Anomaly | Find unusual transactions for a person to investigate |
 
 ## Workflows it runs
 | ID | Workflow | Starts when |

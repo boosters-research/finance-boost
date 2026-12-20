@@ -11,15 +11,15 @@ risk_tier: high
 Prepare a bottom-up budget by entity, cost centre and period.
 
 ## Required inputs
-- ``approved_assumptions``
-- ``historical_actuals``
-- ``headcount_plan``
-- ``revenue_drivers``
+- `approved_assumptions`
+- `historical_actuals`
+- `headcount_plan`
+- `revenue_drivers`
 
 ## Output contract
-- ``budget_draft``
-- ``assumption_register``
-- ``variance_to_prior``
+- `budget_draft`
+- `assumption_register`
+- `variance_to_prior`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

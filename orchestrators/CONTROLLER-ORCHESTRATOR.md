@@ -19,6 +19,8 @@ Period end, unreconciled balances, draft journals.
 | A16 | CapEx and Fixed Assets | Control capital requests, assets and depreciation |
 | A20 | Consolidation | Coordinate group reporting and eliminations |
 | A21 | Intercompany | Match and settle intercompany balances |
+| A49 | Accruals and Prepayments | Prepare accrual and prepayment schedules and draft entries |
+| A50 | Revenue Recognition | Prepare revenue recognition schedules and draft entries |
 
 ## Workflows it runs
 | ID | Workflow | Starts when |

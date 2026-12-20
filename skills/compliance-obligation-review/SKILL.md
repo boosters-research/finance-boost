@@ -11,17 +11,17 @@ risk_tier: high
 Assess configured obligations and filing readiness.
 
 ## Required inputs
-- ``jurisdiction``
-- ``legal_form``
-- ``business_activity``
-- ``obligation_catalogue``
-- ``evidence``
+- `jurisdiction`
+- `legal_form`
+- `business_activity`
+- `obligation_catalogue`
+- `evidence`
 
 ## Output contract
-- ``applicability_review``
-- ``due_dates``
-- ``owner_matrix``
-- ``filing_checklist``
+- `applicability_review`
+- `due_dates`
+- `owner_matrix`
+- `filing_checklist`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

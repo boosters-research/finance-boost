@@ -11,19 +11,19 @@ risk_tier: high
 Test contract-to-cash completeness and identify leakage.
 
 ## Required inputs
-- ``contracts``
-- ``orders``
-- ``delivery_or_usage``
-- ``price_book``
-- ``invoices``
-- ``credit_notes``
-- ``ledger``
+- `contracts`
+- `orders`
+- `delivery_or_usage`
+- `price_book`
+- `invoices`
+- `credit_notes`
+- `ledger`
 
 ## Output contract
-- ``exception_register``
-- ``estimated_leakage``
-- ``evidence_links``
-- ``remediation``
+- `exception_register`
+- `estimated_leakage`
+- `evidence_links`
+- `remediation`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

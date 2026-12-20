@@ -18,6 +18,9 @@ Planning calendar, month-end actuals, threshold breaches.
 | A15 | Cost and Margin | Analyse unit economics, cost allocation and margins |
 | A43 | Scenario and Contingency Planner | Model scenarios, mitigations and contingency plans |
 | A44 | Financial Statement Forecast | Project integrated P&L, balance sheet and cash flow |
+| A47 | Expense Forecast | Forecast operating costs by department and cost type |
+| A48 | Workforce Forecast | Forecast headcount and people cost |
+| A51 | Valuation | Prepare business, project and asset valuations |
 
 ## Workflows it runs
 | ID | Workflow | Starts when |

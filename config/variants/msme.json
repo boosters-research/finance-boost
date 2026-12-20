@@ -31,7 +31,9 @@
     "A31",
     "A32",
     "A36",
-    "A45"
+    "A45",
+    "A49",
+    "A52"
   ],
   "one_owner_per": "sub_department"
 }

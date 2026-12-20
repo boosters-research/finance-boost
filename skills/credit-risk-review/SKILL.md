@@ -11,18 +11,18 @@ risk_tier: high
 Assess customer risk, exposure and recommended credit limit.
 
 ## Required inputs
-- ``customer_master``
-- ``financial_information``
-- ``payment_history``
-- ``exposure``
-- ``security``
+- `customer_master`
+- `financial_information`
+- `payment_history`
+- `exposure`
+- `security`
 
 ## Output contract
-- ``scorecard``
-- ``risk_band``
-- ``recommended_limit``
-- ``ECL_inputs``
-- ``limitations``
+- `scorecard`
+- `risk_band`
+- `recommended_limit`
+- `ECL_inputs`
+- `limitations`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

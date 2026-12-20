@@ -11,17 +11,17 @@ risk_tier: high
 Forecast invoice-level collection probability, amount and date.
 
 ## Required inputs
-- ``open_invoices``
-- ``ageing``
-- ``payment_history``
-- ``disputes``
-- ``promises``
+- `open_invoices`
+- `ageing`
+- `payment_history`
+- `disputes`
+- `promises`
 
 ## Output contract
-- ``invoice_forecast``
-- ``portfolio_forecast``
-- ``confidence``
-- ``shortfall_alerts``
+- `invoice_forecast`
+- `portfolio_forecast`
+- `confidence`
+- `shortfall_alerts`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

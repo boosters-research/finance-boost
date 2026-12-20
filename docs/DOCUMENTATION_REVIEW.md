@@ -3,7 +3,7 @@
 Reviewed on 21 December 2026. Question: could someone do the work using only these documents?
 
 ## Result
-The policies, design and AI governance documents were already detailed. The day-to-day working documents were not. They have now been expanded. One conflict needs a decision, and some documents cannot be written until a client or system is chosen.
+The policies, design and AI governance documents were already detailed. The day-to-day working documents were not. They have now been expanded. Some documents cannot be written until a client or system is chosen.
 
 ## What was thin and what changed
 | Documents | Before | Now |
@@ -20,22 +20,8 @@ The policies, design and AI governance documents were already detailed. The day-
 ## Where the content comes from
 The runbooks, incident levels and recovery targets follow the master specification (MNC-FIN-PRD-001). Agent steps, skill methods and integration notes also use standard finance practice. They are working drafts. The owner of each process should review them before a client relies on them. Tax and legal content names no rates, thresholds or due dates, because those need a verified source.
 
-## Decision needed: two agent lists
-The master specification and this framework both list 44 finance agents, but the numbers do not match.
-
-| Number | Master specification | This framework |
-|---|---|---|
-| A01 | Finance Supervisor | Finance Intake |
-| A02 | Data Quality | CFO Orchestrator |
-| A04 | Variance Analysis | FP&A Orchestrator |
-| A06 | Revenue Forecast | General Ledger |
-| A12 | Accounts Payable | Budgeting |
-| A22 | Tax | Financial Risk |
-| A33 to A44 | Mostly the same | Mostly the same |
-
-These agents in the specification have no agent of their own here: Expense Forecast, Workforce Forecast, Accruals and Prepayments, Revenue Recognition, Valuation, Fraud and Anomaly, and Internal Controls. Other agents cover parts of some of them.
-
-**Recommendation:** keep this framework's numbers, because the contracts, tests and size variants use them. Add a cross-reference to the specification, then decide which missing agents you need. Fraud and Anomaly, and Revenue Recognition, look most useful.
+## Agent numbers: resolved
+The master specification, the intake specification, two UX documents and the Word document used three different agent lists. On 20 December 2026 Salil Mishra asked for the specifications to be corrected. They now use this framework's numbers, and the seven missing agents were added as A47 to A53. `docs/AGENT_NUMBER_MAP.md` shows every old number and its replacement.
 
 ## Not written yet
 | Document | Waiting for |

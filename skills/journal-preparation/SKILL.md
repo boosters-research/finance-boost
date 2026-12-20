@@ -11,16 +11,16 @@ risk_tier: high
 Prepare a draft journal with supporting calculations and evidence.
 
 ## Required inputs
-- ``journal_request``
-- ``CoA``
-- ``period``
-- ``supporting_evidence``
+- `journal_request`
+- `CoA`
+- `period`
+- `supporting_evidence`
 
 ## Output contract
-- ``draft_journal``
-- ``debit_credit_check``
-- ``policy_checks``
-- ``approval_route``
+- `draft_journal`
+- `debit_credit_check`
+- `policy_checks`
+- `approval_route`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

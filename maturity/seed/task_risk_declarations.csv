@@ -45,5 +45,12 @@ T-A43,Model scenarios and contingency plans,Head of FP&A,1,0,2,2,2,1.2,A4,A3,Rea
 T-A44,Project integrated financial statements,Head of FP&A,2,1,3,3,2,2.1,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,monthly
 T-A45,Run EA-TRL maturity assessment cycle,Framework Owner,2,0,2,2,2,1.5,A3,A2,Read-only with internal alerts; owner reviews a sample,100%,per_cycle
 T-A46,Propose framework improvement candidates,Framework Owner,2,2,2,3,3,2.25,A3,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_cycle
+T-A47,Prepare operating cost forecast,Head of FP&A,1,0,2,2,2,1.2,A4,A2,Owner is notified of every draft; nothing is posted without approval,25%,monthly
+T-A48,Prepare headcount and people cost forecast,Head of FP&A,1,0,4,2,2,1.6,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,monthly
+T-A49,Prepare accrual and prepayment entries,Entity Controller,3,2,3,3,1,2.55,A2,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_cycle
+T-A50,Prepare revenue recognition schedules,Group Controller,4,2,3,4,2,3.1,A2,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_cycle
+T-A51,Prepare valuation analysis,Head of FP&A,2,1,3,3,3,2.2,A3,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_run
+T-A52,Flag unusual transactions for review,Head of Internal Control,3,1,4,3,3,2.7,A2,A2,Read-only with internal alerts; owner reviews a sample,100%,weekly
+T-A53,Test finance controls and report exceptions,Head of Internal Control,3,0,3,3,1,2.05,A3,A3,Read-only with internal alerts; owner reviews a sample,25%,monthly
 T-A05-X,Release approved payment batch,Group Treasurer,3,4,4,3,1,3.25,A1,A1,Stay disabled until L3 is enabled; then human approval before every run and a check afterwards,100%,per_run
 T-A19-X,Submit approved statutory filing,Authorised Signatory,4,4,3,3,2,3.45,A1,A1,Stay disabled until L3 is enabled; then human approval before every run and a check afterwards,100%,per_run

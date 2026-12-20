@@ -55,8 +55,8 @@ SIM-053,enterprise,Owners and variants,Two directory entries for one role,polici
 SIM-054,msme,Owners and variants,Owner who is not in the directory,policies/ai_pair.yaml,,,PASS
 SIM-055,msme,Maturity scoring,Strong answers but no named owners,"Improvement Suggestion/02, Part D",2,2,PASS
 SIM-056,mid_market,Maturity scoring,Strong answers and all owners named,"Improvement Suggestion/02, Part D",10,10,PASS
-SIM-057,enterprise,Maturity scoring,One task of 48 loses its owner,"Improvement Suggestion/02, Part D",3,3,PASS
-SIM-058,msme,Maturity scoring,One task of 20 loses its owner (95%),"Improvement Suggestion/02, Part D",3,3,PASS
+SIM-057,enterprise,Maturity scoring,One task of 55 loses its owner,"Improvement Suggestion/02, Part D",3,3,PASS
+SIM-058,msme,Maturity scoring,One task of 23 loses its owner,"Improvement Suggestion/02, Part D",3,3,PASS
 SIM-059,mid_market,Maturity scoring,Tax task runs above its risk ceiling,"Improvement Suggestion/02, Part D",4,4,PASS
 SIM-060,enterprise,Maturity scoring,Payment task set to notify-only raises a critical finding,policies/ai_pair.yaml,True,True,PASS
 SIM-061,msme,Maturity scoring,No AI inventory evidence caps the level at 2,"Improvement Suggestion/02, Part D",2,2,PASS

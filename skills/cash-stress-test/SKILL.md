@@ -11,18 +11,18 @@ risk_tier: high
 Assess liquidity under defined downside and combined scenarios.
 
 ## Required inputs
-- ``opening_cash``
-- ``cash_forecast``
-- ``facilities``
-- ``restricted_cash``
-- ``scenario_shocks``
+- `opening_cash`
+- `cash_forecast`
+- `facilities`
+- `restricted_cash`
+- `scenario_shocks`
 
 ## Output contract
-- ``scenario_results``
-- ``minimum_cash``
-- ``breach_date``
-- ``funding_gap``
-- ``mitigations``
+- `scenario_results`
+- `minimum_cash`
+- `breach_date`
+- `funding_gap`
+- `mitigations`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.

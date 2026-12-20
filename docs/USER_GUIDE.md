@@ -11,7 +11,7 @@ It does not yet include a running finance application, live connections to Tally
 | | MSME | Mid-market | Enterprise |
 |---|---|---|---|
 | Onboarding gates | 0 to 5 | 0 to 6 | 0 to 7 |
-| Agents | 20 | 40 | 46 |
+| Agents | 22 | 46 | 53 |
 | Task owners to name | Up to 11, one per sub-department | Up to 12, one per sub-department | 30, one per role |
 | Main scope | Books, bank, cash and tax | Adds budgeting, treasury, payroll and credit | Adds group consolidation and the improvement loop |
 

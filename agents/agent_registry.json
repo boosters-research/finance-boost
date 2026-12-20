@@ -228,5 +228,40 @@
     "id": "A46",
     "name": "Framework Improvement",
     "objective": "Turn maturity findings into a ranked, gated and reversible improvement portfolio"
+  },
+  {
+    "id": "A47",
+    "name": "Expense Forecast",
+    "objective": "Forecast operating costs by department and cost type"
+  },
+  {
+    "id": "A48",
+    "name": "Workforce Forecast",
+    "objective": "Forecast headcount and people cost"
+  },
+  {
+    "id": "A49",
+    "name": "Accruals and Prepayments",
+    "objective": "Prepare accrual and prepayment schedules and draft entries"
+  },
+  {
+    "id": "A50",
+    "name": "Revenue Recognition",
+    "objective": "Prepare revenue recognition schedules and draft entries"
+  },
+  {
+    "id": "A51",
+    "name": "Valuation",
+    "objective": "Prepare business, project and asset valuations"
+  },
+  {
+    "id": "A52",
+    "name": "Fraud and Anomaly",
+    "objective": "Find unusual transactions for a person to investigate"
+  },
+  {
+    "id": "A53",
+    "name": "Internal Controls",
+    "objective": "Test finance controls and track exceptions"
   }
 ]

@@ -132,7 +132,7 @@ def test_autonomy_ceiling_band_edges_take_stricter_level():
 def test_seed_inventory_is_within_ceiling_and_finance_policy():
     rows = eng.load_tasks(SEED)
     agents = {r["agent_id"] for r in rows}
-    assert {f"A{n:02d}" for n in range(1, 47)} <= agents
+    assert {f"A{n:02d}" for n in range(1, 54)} <= agents
     for row in rows:
         c = eng.check_task(INSTRUMENT, OVERLAY, row)
         assert not c.above_ceiling and not c.above_finance_policy, c
@@ -160,7 +160,7 @@ def test_partial_coverage_caps_at_level_3():
     rows = eng.load_tasks(SEED)
     for i, row in enumerate(rows):
         row["human_owner"] = f"person-{i:03d}"
-    # 48 valid covenants plus one orphan -> 48/49 = 98% coverage
+    # every task has an owner except one added orphan -> about 98% coverage
     orphan = dict(copy.deepcopy(rows[0]), task_id="T-ORPHAN", human_owner="")
     r = eng.score_cycle(INSTRUMENT, {"responses": _all(4)}, rows + [orphan], OVERLAY)
     assert 0.95 <= r["pair_coverage"] < 1.0

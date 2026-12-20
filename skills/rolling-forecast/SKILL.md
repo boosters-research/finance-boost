@@ -11,17 +11,17 @@ risk_tier: high
 Generate a rolling forecast with scenario and confidence.
 
 ## Required inputs
-- ``actuals_to_date``
-- ``budget``
-- ``drivers``
-- ``assumptions``
-- ``scenario``
+- `actuals_to_date`
+- `budget`
+- `drivers`
+- `assumptions`
+- `scenario`
 
 ## Output contract
-- ``forecast_version``
-- ``variance``
-- ``sensitivity``
-- ``confidence``
+- `forecast_version`
+- `variance`
+- `sensitivity`
+- `confidence`
 
 ## Before starting
 Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.
