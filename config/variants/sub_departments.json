@@ -1,0 +1,59 @@
+{
+  "note": "Draft. One person can own every task in a sub-department. No sub-department contains roles that must stay separate.",
+  "sub_departments": {
+    "Leadership": [
+      "Group CFO",
+      "Authorised Signatory"
+    ],
+    "Financial control": [
+      "Group Controller",
+      "Group Reporting Lead",
+      "Reporting Lead"
+    ],
+    "Accounting": [
+      "Entity Controller",
+      "Treasury Accountant",
+      "Fixed Asset Accountant"
+    ],
+    "Payables and procurement": [
+      "AP Manager",
+      "Procurement Head",
+      "Expense Controller"
+    ],
+    "Receivables and revenue": [
+      "AR Manager",
+      "Billing Manager",
+      "Credit Manager",
+      "Revenue Assurance Lead"
+    ],
+    "Treasury": [
+      "Group Treasurer"
+    ],
+    "Planning": [
+      "Head of FP&A",
+      "FP&A Manager"
+    ],
+    "Payroll": [
+      "Payroll Controller"
+    ],
+    "Tax and compliance": [
+      "Head of Tax",
+      "Head of Compliance"
+    ],
+    "Risk and audit": [
+      "Chief Risk Officer",
+      "Internal Audit Lead",
+      "Head of Internal Control"
+    ],
+    "Systems and data": [
+      "AI Platform Owner",
+      "Data Steward",
+      "Records Manager",
+      "Finance Operations Lead",
+      "Implementation Lead"
+    ],
+    "AI governance": [
+      "Framework Owner"
+    ]
+  }
+}

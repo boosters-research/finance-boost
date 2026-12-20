@@ -4,7 +4,7 @@
 Organisation profile, entity chart, audited AFS, current YTD provisional baseline, bank sample, GL/CoA, AP/AR, compliance calendar, system inventory, owners and evidence index.
 
 ## Validation gates
-- Gate 1 Governance, corporate structure and strategic finance.
+- Gate 1 Governance, corporate structure and strategic finance. Includes naming the task owners; the gate cannot PASS while an enabled task has no owner.
 - Gate 2 Product, revenue, customer and commercial.
 - Gate 3 Procurement, supply chain, operations and working capital.
 - Gate 4 Finance, accounting, treasury, tax and compliance.

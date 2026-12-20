@@ -34,6 +34,7 @@ import reference_controls as rc  # noqa: E402
 CO = {k: v for k, v in json.loads((HERE / "companies.json").read_text(encoding="utf-8")).items() if k[0] != "_"}
 VARIANT = {t: json.loads((ROOT / f"config/variants/{t}.json").read_text(encoding="utf-8")) for t in CO}
 SEPARATE = json.loads((ROOT / "config/variants/role_separation.json").read_text(encoding="utf-8"))["pairs"]
+DEPTS = json.loads((ROOT / "config/variants/sub_departments.json").read_text(encoding="utf-8"))["sub_departments"]
 INS, OVERLAY = eng.load_instrument(), eng.load_overlay()
 TASKS = {r["task_id"]: r for r in eng.load_tasks(ROOT / "maturity/seed/finance_agent_task_inventory.csv")}
 ROLES = sorted({r["pair_owner_role"] for r in TASKS.values()})
@@ -66,10 +67,11 @@ def contract(name: str, base: dict, drop=(), **over) -> str:
 
 
 def people(size: str) -> dict[str, str]:
-    """owner role -> simulated employee ID, using the size variant's role groups."""
-    groups = VARIANT[size]["people"]
-    person = {role: f"SIM-{i:02d}" for i, rs in enumerate(groups.values()) for role in rs}
-    return person or {role: f"SIM-{i:02d}" for i, role in enumerate(ROLES)}
+    """owner role -> simulated employee ID, by sub-department or, in the enterprise, by role."""
+    if VARIANT[size]["one_owner_per"] == "role":
+        return {role: f"SIM-{i:02d}" for i, role in enumerate(ROLES)}
+    staff = CO[size].get("staff") or {d: [d] for d in DEPTS}
+    return {role: f"SIM-{i:02d}" for i, ds in enumerate(staff.values()) for d in ds for role in DEPTS[d]}
 
 
 def company_tasks(size: str, named=True) -> list[dict]:

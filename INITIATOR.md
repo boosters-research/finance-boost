@@ -11,7 +11,7 @@ Collect or confirm, one topic at a time:
 - Deployment choice: customer-owned infrastructure, provider-managed cloud, self-hosted or hybrid.
 - Greenfield or brownfield status.
 - Primary finance systems (for example Tally, SAP, Oracle, Dynamics, spreadsheets), banking sources, CRM, HRMS and document repositories.
-- Named accountable executives and finance/control owners.
+- Named accountable executives and finance/control owners, including one task owner per sub-department (or per role in larger companies). Create the form with `scripts/onboard_owners.py`.
 - Data residency, retention, security and access constraints.
 
 ## Discovery gates
@@ -41,6 +41,7 @@ Create:
 4. Risk, issue, assumption and dependency registers.
 5. Initial finance operating model and role map.
 6. Recommended CFO Orchestrator work plan.
-7. Readiness decision with unresolved items and accountable owners.
+7. Completed task owner sheet, checked with `scripts/onboard_owners.py check`.
+8. Readiness decision with unresolved items and accountable owners.
 
 Do not claim that a gate is passed when required evidence is absent. Do not treat a customer declaration as independent external verification.

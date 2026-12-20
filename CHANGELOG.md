@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — Task owners at onboarding (21 December 2026)
+- Salil Mishra confirmed A2 for drafts and A3 for monitoring and analysis.
+- Task owners are now collected at client onboarding (Gate 1): `scripts/onboard_owners.py` creates and checks a form sized to the company. One person can own a whole sub-department (`config/variants/sub_departments.json`). Replaces the 30-row `pair_owner_directory.csv`.
+- The check flags one person holding duties that must stay separate.
+
 ## 0.3.0 — Plan corrections, size variants and simulation (21 December 2026)
 - Corrected the review findings in the Improvement Plan documents (RF-01 to RF-09, RF-11, RF-12; RF-10 was already closed) and regenerated the instrument.
 - Added declared risks and planned controls for all 48 tasks (`maturity/seed/task_risk_declarations.csv`).

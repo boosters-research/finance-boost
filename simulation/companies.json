@@ -8,7 +8,30 @@
     "reserve": 3000000,
     "monthly_burn": 700000,
     "ar": 6000000,
-    "credit_sales_quarter": 13500000
+    "credit_sales_quarter": 13500000,
+    "staff": {
+      "Director": [
+        "Leadership"
+      ],
+      "Finance manager": [
+        "Financial control",
+        "Treasury",
+        "Planning"
+      ],
+      "Accountant": [
+        "Accounting",
+        "Payables and procurement",
+        "Receivables and revenue",
+        "Systems and data"
+      ],
+      "External accountant": [
+        "Tax and compliance",
+        "Risk and audit"
+      ],
+      "Adviser": [
+        "AI governance"
+      ]
+    }
   },
   "mid_market": {
     "name": "Sample Logistics (fictional)",

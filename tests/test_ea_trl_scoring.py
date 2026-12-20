@@ -187,8 +187,8 @@ def test_above_ceiling_assignment_caps_at_level_4():
 
 def test_owner_directory_assigns_exactly_one_identified_person():
     rows = eng.load_tasks(SEED)
-    owners = eng.load_owners(ROOT / "maturity/seed/pair_owner_directory.csv")
-    assert {o["pair_owner_role"] for o in owners} == {r["pair_owner_role"] for r in rows}
+    owners = eng.load_owners(ROOT / "maturity/seed/owner_onboarding_sheet.csv")
+    assert {r for o in owners for r in o["pair_owner_role"].split("; ")} == {r["pair_owner_role"] for r in rows}
     assert all(r["human_owner"] == "" for r in eng.resolve_owners(rows, owners))
     for i, o in enumerate(owners):
         o["name"] = "Test Person"  # a name alone is not enough

@@ -323,7 +323,13 @@ Note the two different "L" scales: framework **autonomy** L0–L4 (per action) a
 Advanced users (role `policy_administrator`) change values in the canvas under Settings, Policies, or directly with `py scripts/policy_settings.py set <key> <value> --by "Name" --reason "Why"`. `show` lists the settings and their limits. The script rejects anything outside the approved limits, updates the policy files together and logs the change. It records the name given but does not verify it, so a deployment must enforce the role in its identity system.
 
 ### 12.2 Assigning task owners
-`maturity/seed/pair_owner_directory.csv` lists the 30 owner roles and their agents. Enter one person per role: a name plus at least one of employee ID, email or mobile. Save the filled copy in `customer-data/` (excluded from source control) and pass it to the scoring engine with `--owners`.
+Owners are collected from each client at onboarding (Gate 1), not stored in the framework. One person can own every task in a sub-department, and a small company can give several sub-departments to the same person. The enterprise form has one row per role.
+
+1. `py scripts/onboard_owners.py sheet msme customer-data/owners.csv` creates the form (`msme`, `mid_market` or `enterprise`).
+2. Fill in a name plus at least one of employee ID, email or mobile for each row.
+3. `py scripts/onboard_owners.py check msme customer-data/owners.csv` reports missing owners and one person holding duties that must stay separate, such as paying and recording invoices. A documented exception goes in `sod_exception_ref`; `policies/segregation_of_duties.yaml` also requires an independent reviewer and an expiry date.
+
+ Save the filled copy in `customer-data/` (excluded from source control) and pass it to the scoring engine with `--owners`.
 
 ## 13. Reference specifications in the folder
 

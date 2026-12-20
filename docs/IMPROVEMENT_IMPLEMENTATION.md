@@ -5,7 +5,7 @@
 | Implements | `Improvement Suggestion/` 00–05 (FW-DM-002, EA-TRL-001, EA-TRL-INT-001, EA-TRL-002, SCOPE-AFIP-KBVS-001) |
 | Framework release | 0.2.0 |
 | Date | 15 December 2026 |
-| Status | Implemented as framework artifacts and tested. The two policies and the finance overlay were approved by Salil Mishra on 20 December 2026; one overlay point awaits confirmation (`config/policy_settings.json`). |
+| Status | Implemented as framework artifacts and tested. The two policies and the finance overlay were approved by Salil Mishra on 20 December 2026, including its limits for drafts, monitoring and analysis (`config/policy_settings.json`). |
 
 ## 1. How the plan was read
 
@@ -72,8 +72,8 @@ The plan was checked by computing it, not only reading it. Salil Mishra approved
 
 The plan's own deliverables (doc 05 §16) are decisions and signatures. The tooling is ready; these actions are not something an agent can do for you:
 
-1. **Confirm one overlay point:** drafts may run at A2 and monitoring or analysis at A3. The policies themselves are approved; advanced users change their values with `scripts/policy_settings.py`.
-2. **Name one person for each of the 30 owner roles** in `maturity/seed/pair_owner_directory.csv` (name plus employee ID, email or mobile; keep the filled copy in `customer-data/`), which covers all 48 tasks, and confirm the proposed risk factors (COO / process owners). This alone moves the cap from EA-TRL 2.
+1. **Overlay limits:** confirmed on 20 December 2026. Advanced users change policy values with `scripts/policy_settings.py`.
+2. **Task owners** are named by each client at onboarding, by sub-department or by role (`scripts/onboard_owners.py`). Until then that client's maturity level is capped at 2.
 3. **Sign off four contract fixes** found by the simulation (`simulation/REPORT.md`).
 4. **First WF41 cycle:** not needed now. A company simulation of 100 test cases runs instead (`simulation/REPORT.md`).
 5. **CFO signs the canvases** (G1) and the CFO approves the weights; ratify constraints and weights (G2) for the first improvement portfolio.

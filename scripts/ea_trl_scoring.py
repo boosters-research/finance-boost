@@ -220,10 +220,10 @@ def resolve_owners(tasks: list[dict], owners: list[dict]) -> list[dict]:
     """Fill blank human_owner from the directory by role; clear owners the directory does not know."""
     by_role: dict[str, str] = {}
     for o in owners:
-        role = (o.get("pair_owner_role") or "").strip()
-        if role in by_role:
-            raise ValueError(f"owner directory lists {role!r} twice; each task needs exactly one owner")
-        by_role[role] = owner_ref(o)
+        for role in (r.strip() for r in (o.get("pair_owner_role") or "").split(";")):  # one person may hold several
+            if role in by_role:
+                raise ValueError(f"owner directory lists {role!r} twice; each task needs exactly one owner")
+            by_role[role] = owner_ref(o)
     known = set(by_role.values()) - {""}
     out = []
     for row in tasks:

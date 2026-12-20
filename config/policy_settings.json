@@ -131,10 +131,10 @@
     },
     {
       "item": "maturity/policy/ai_pair_finance_overlay.json",
-      "decision": "approved, one point to confirm",
+      "decision": "approved",
       "by": "Salil Mishra",
       "on": "2026-12-20",
-      "note": "The approval question said every finance action stays at A1 or lower. The file limits execution to A1, but allows drafts up to A2 and monitoring or analysis up to A3. Those two limits await confirmation."
+      "note": "Execution is limited to A1. Salil Mishra confirmed in the project chat on 2026-12-20 that agents may prepare drafts and notify the owner (A2) and run monitoring and analysis within policy (A3)."
     }
   ]
 }

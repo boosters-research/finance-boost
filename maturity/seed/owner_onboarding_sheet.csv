@@ -1,0 +1,13 @@
+sub_department,pair_owner_role,name,employee_id,email,mobile,primary_ai_pair,other_ai_pairs,sod_exception_ref
+Leadership,Group CFO; Authorised Signatory,,,,,A02,A19,
+Financial control,Group Controller; Group Reporting Lead; Reporting Lead,,,,,A03,A10 A11 A20 A21 A27 A37,
+Accounting,Entity Controller; Treasury Accountant; Fixed Asset Accountant,,,,,A06,A09 A16,
+Payables and procurement,AP Manager; Procurement Head; Expense Controller,,,,,A07,A24 A26,
+Receivables and revenue,AR Manager; Billing Manager; Credit Manager; Revenue Assurance Lead,,,,,A08,A33 A34 A35 A36 A38,
+Treasury,Group Treasurer,,,,,A05,A17 A39 A40,
+Planning,Head of FP&A; FP&A Manager,,,,,A04,A12 A13 A14 A15 A42 A43 A44,
+Payroll,Payroll Controller,,,,,A25,,
+Tax and compliance,Head of Tax; Head of Compliance,,,,,A18,A19,
+Risk and audit,Chief Risk Officer; Internal Audit Lead; Head of Internal Control,,,,,A22,A23 A29 A41,
+Systems and data,AI Platform Owner; Data Steward; Records Manager; Finance Operations Lead; Implementation Lead,,,,,A01,A28 A30 A31 A32,
+AI governance,Framework Owner,,,,,A45,A46,

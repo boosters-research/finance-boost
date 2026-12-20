@@ -1,7 +1,7 @@
 {
   "tier": "enterprise",
   "status": "first draft for redesign",
-  "focus": "All agents, consolidation, intercompany and the improvement loop. One person per owner role.",
+  "focus": "All agents, consolidation, intercompany and the improvement loop. One owner per role by default.",
   "gates": [
     0,
     1,
@@ -61,5 +61,5 @@
     "A45",
     "A46"
   ],
-  "people": {}
+  "one_owner_per": "role"
 }

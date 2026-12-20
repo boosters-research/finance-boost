@@ -2,7 +2,7 @@
   "policy_id": "AI-PAIR-FIN-OVERLAY",
   "version": "1.0.0",
   "owner": "Finance AI Governance Committee",
-  "status": "approved by Salil Mishra 2026-12-20; A2 for drafts and A3 for monitoring/analysis await confirmation (config/policy_settings.json)",
+  "status": "approved by Salil Mishra 2026-12-20, including A2 for drafts and A3 for monitoring and analysis",
   "purpose": "Bind the EA-TRL A0-A5 task autonomy scale to the framework's L0-L4 autonomy levels and P0-P3 tool permissions. The effective autonomy of a finance task is the stricter of its EA-TRL risk ceiling and the finance maximum for its action class.",
   "action_classes": {
     "observe": "Read, ingest, classify, monitor. Framework L0, tools P0.",

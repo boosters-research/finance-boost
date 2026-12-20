@@ -34,8 +34,8 @@ REGISTERS = {
     "reports/KPI_DICTIONARY.csv": ("KPI dictionary", "Risk and planning", "Reporting Lead", "Governed KPI definitions and formulas for the three reporting levels.", "reports/REPORTING_ARCHITECTURE.md"),
     "templates/registers/ai-pair-covenant-register.csv": ("AI-pair covenant register (template)", "AI governance", "COO / process owners", "Every automated task with its named human owner and autonomy level.", "contracts/ai_pair_covenant.schema.json"),
     "maturity/seed/finance_agent_task_inventory.csv": ("AI-pair covenant inventory (proposed, A01–A46)", "AI governance", "COO / process owners", "Proposed covenant for every agent task. Fill human_owner with a named person and confirm the risk factors.", "contracts/ai_pair_covenant.schema.json"),
-    "templates/registers/pair-owner-directory.csv": ("Task owner directory (template)", "AI governance", "COO / process owners", "One person per owner role: name, employee ID, email, mobile and primary AI pair.", "policies/ai_pair.yaml"),
-    "maturity/seed/pair_owner_directory.csv": ("Task owner directory (to fill in)", "AI governance", "COO / process owners", "Enter one person for each owner role: a name plus at least one of employee ID, email or mobile. Their agents are already listed. Keep the filled copy in customer-data/, which is never committed.", "policies/ai_pair.yaml"),
+    "templates/registers/pair-owner-directory.csv": ("Task owner directory (template)", "AI governance", "COO / process owners", "One person for the roles in each row: name, employee ID, email, mobile and primary AI pair.", "policies/ai_pair.yaml"),
+    "maturity/seed/owner_onboarding_sheet.csv": ("Task owners (filled in at onboarding)", "AI governance", "COO / process owners", "Collected from each client at onboarding. One person can own every task in a sub-department; split a row if its roles belong to different people. Enter a name plus at least one of employee ID, email or mobile. Keep the filled copy in customer-data/, which is never committed.", "policies/ai_pair.yaml"),
     "maturity/seed/task_risk_declarations.csv": ("Task risk declarations", "AI governance", "COO / process owners", "The declared risk factors, score and planned control for each task. Generated from the task inventory; change the inventory, not this file.", "scripts/build_risk_declarations.py"),
     "templates/registers/reassessment-log.csv": ("Reassessment log", "AI governance", "CFO", "Human requests to reassess a task that runs above its risk ceiling, and the decision by the CFO or the CFO's agent. Decided cases can be cited as precedents.", "policies/ai_pair.yaml"),
     "templates/registers/pair-task-ledger.csv": ("Pair task ledger", "AI governance", "AI Platform Owner", "Append-only record of who (human or agent) did each step of a task.", "contracts/pair_task_ledger_entry.schema.json"),
@@ -133,7 +133,7 @@ def build() -> str:
         enums, required = {}, {cols[0]}
         any_of = []
         if "primary_ai_pair" in cols:
-            required |= {"name", "primary_ai_pair"}
+            required |= {"pair_owner_role", "name", "primary_ai_pair"}
             any_of = ["employee_id", "email", "mobile"]
         schema_rel = SCHEMA_FOR.get(rel)
         if schema_rel:

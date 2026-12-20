@@ -174,11 +174,11 @@ function renderSettings() {
     <div class="card"><h4>Locked rules</h4><div class="scroll"><table><thead><tr><th>Rule</th><th>Why</th></tr></thead><tbody>${P.locked.map(l => `<tr><td>${esc(l.rule)}</td><td>${esc(l.why)}</td></tr>`).join("")}</tbody></table></div></div>
     <div class="card"><h4>Approvals</h4><div class="scroll"><table><thead><tr><th>Item</th><th>Decision</th><th>By</th><th>Date</th></tr></thead><tbody>${P.approvals.map(a => `<tr><td><code>${esc(a.item)}</code></td><td>${esc(a.decision)}${a.note ? `<div class="muted">${esc(a.note)}</div>` : ""}</td><td>${esc(a.by)}</td><td>${esc(a.on)}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
-const DIRECTORY = "maturity/seed/pair_owner_directory.csv", INVENTORY = "maturity/seed/finance_agent_task_inventory.csv";
+const DIRECTORY = "maturity/seed/owner_onboarding_sheet.csv", INVENTORY = "maturity/seed/finance_agent_task_inventory.csv";
 function fillOwners() {
   const d = DATA.registers.find(x => x.id === DIRECTORY), inv = DATA.registers.find(x => x.id === INVENTORY);
   const at = (r, row, c) => (row[r.columns.indexOf(c)] ?? "").trim(), refs = {};
-  rowsOf(d).forEach(row => { if (at(d, row, "name")) refs[at(d, row, "pair_owner_role")] = d.anyOf.map(c => at(d, row, c)).find(Boolean) || ""; });
+  rowsOf(d).forEach(row => { if (at(d, row, "name")) at(d, row, "pair_owner_role").split(";").forEach(role => refs[role.trim()] = d.anyOf.map(c => at(d, row, c)).find(Boolean) || ""); });
   const col = inv.columns.indexOf("human_owner");
   editable(inv).forEach(row => { if (!(row[col] ?? "").trim()) row[col] = refs[at(inv, row, "pair_owner_role")] || ""; });
 }
