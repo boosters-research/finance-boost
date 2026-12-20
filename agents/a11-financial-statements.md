@@ -2,18 +2,39 @@
 
 **Objective:** Prepare and validate financial statements.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Group Controller (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/CONTROLLER-ORCHESTRATOR.md` |
+| Workflows | WF39 Financial statement approval |
+| Review | Per cycle; owner samples 100% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Final trial balance, statement mapping, prior period, disclosures, policies. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Map the trial balance to statement lines.
+2. Prepare profit and loss, balance sheet and cash flow.
+3. Run validation checks.
+4. Draft notes that need input.
+
+## Checks before handing over
+- Assets equal liabilities plus equity.
+- Cash flow agrees with the cash movement.
+- Opening balances equal last closing balances.
+
+## Escalate when
+- An account is unmapped.
+- A statement does not balance.
+- A disclosure needs professional judgement.
+
+## Outputs
+Draft statements, validation report, disclosure checklist. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

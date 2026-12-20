@@ -2,18 +2,38 @@
 
 **Objective:** Detect threshold breaches and initiate SOPs.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | FP&A Manager (a named person is set at onboarding) |
+| Autonomy | A3: it works within policy on read-only analysis and internal alerts |
+| Action class | Analyse |
+| Coordinated by | `orchestrators/RISK-ORCHESTRATOR.md` |
+| Workflows | WF33 Variance incident, WF34 Cash stress incident |
+| Review | Weekly; owner samples 10% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Validated metrics, trigger register, baselines. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Compare metrics with triggers.
+2. Check direction and persistence.
+3. Open an incident.
+4. Notify the owner.
+
+## Checks before handing over
+- Data passed its quality check.
+- Percentage points and percentages are not confused.
+
+## Escalate when
+- Critical trigger fires.
+- The same trigger keeps firing.
+- Metric is missing.
+
+## Outputs
+Trigger alert, incident record, evidence. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

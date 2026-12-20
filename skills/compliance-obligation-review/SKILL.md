@@ -1,44 +1,55 @@
 ---
-    name: compliance-obligation-review
-    version: 1.0.0
-    owner: Finance Product and Process Owner
-    risk_tier: high
-    ---
+name: compliance-obligation-review
+version: 1.1.0
+owner: Finance Product and Process Owner
+risk_tier: high
+---
 
-    # Skill: compliance-obligation-review
+# Skill: compliance-obligation-review
 
-    ## Purpose
-    Assess configured obligations and filing readiness.
+## Purpose
+Assess configured obligations and filing readiness.
 
-    ## Required inputs
-    - jurisdiction
-- legal_form
-- business_activity
-- obligation_catalogue
-- evidence
+## Required inputs
+- ``jurisdiction``
+- ``legal_form``
+- ``business_activity``
+- ``obligation_catalogue``
+- ``evidence``
 
-    ## Output contract
-    - applicability_review
-- due_dates
-- owner_matrix
-- filing_checklist
+## Output contract
+- ``applicability_review``
+- ``due_dates``
+- ``owner_matrix``
+- ``filing_checklist``
 
-    ## Procedure
-    1. Confirm tenant, entity, period, currency and as-of timestamp.
-    2. Load current approved policy and skill version.
-    3. Validate required fields, source provenance and data quality.
-    4. Execute deterministic calculations using tested code where applicable.
-    5. Record assumptions, exceptions and confidence.
-    6. Validate output schema and reconciliation invariants.
-    7. Route material decisions to the authorised human.
-    8. Persist output, evidence links and audit metadata.
+## Before starting
+Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.
 
-    ## Guardrails
-    Legal applicability requires verified country pack and accountable reviewer.
+## Method
+1. Confirm legal form, location, activity and thresholds for the entity.
+2. Compare these facts with the verified country pack.
+3. Mark each obligation as applicable, not applicable or needs review, with a reason.
+4. Calculate the due date from the rule version.
+5. Check evidence, owner, signatory and filing channel.
+6. Build the filing checklist.
 
-    ## Acceptance criteria
-    - All mandatory inputs validated or explicitly marked missing.
-    - Every material output is traceable to source records.
-    - Calculations are reproducible and pass tests.
-    - Exceptions and limitations are explicit.
-    - No unauthorised write or approval occurs.
+Use tested code for calculations. Record assumptions and exceptions as you go.
+
+## Checks
+- Each rule has an official source and effective date.
+- A reviewer confirms applicability.
+- No due date comes from memory.
+
+## Worked example
+An entity's turnover figure is missing and a rule depends on it. Expected result: needs review, with the turnover requested. It must not be marked not applicable.
+
+## Guardrails
+Legal applicability requires verified country pack and accountable reviewer.
+
+## Acceptance criteria
+- All required inputs are validated or marked missing.
+- Every material figure traces to a source record.
+- The worked example gives the expected result.
+- Exceptions and limitations are stated.
+- Material decisions go to an authorised person, and no unauthorised write occurs.

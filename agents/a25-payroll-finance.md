@@ -2,18 +2,37 @@
 
 **Objective:** Reconcile payroll, liabilities and payments.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Payroll Controller (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/PAYROLL-ORCHESTRATOR.md` |
+| Workflows | WF21 Payroll reconciliation |
+| Review | Per cycle; owner samples 100% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Payroll register, headcount list, bank file, statutory deductions. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Reconcile payroll with headcount and the ledger.
+2. Compare with the prior period.
+3. Check liabilities and payment totals.
+
+## Checks before handing over
+- Net pay equals the bank file.
+- Leavers are not paid after their end date.
+
+## Escalate when
+- Unknown employee.
+- Large unexplained change.
+- Statutory payment is at risk.
+
+## Outputs
+Payroll reconciliation, liability schedule, exceptions. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

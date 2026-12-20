@@ -2,18 +2,39 @@
 
 **Objective:** Validate and prepare journal and ledger work.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Entity Controller (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/CONTROLLER-ORCHESTRATOR.md` |
+| Workflows | WF04 Chart of accounts change, WF17 Journal posting, WF18 Accrual and prepayment |
+| Review | Per run; owner samples 100% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Source documents, chart of accounts, accounting period, prior journals, policy. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Map the transaction to accounts and cost centres.
+2. Draft balanced journal lines.
+3. Attach support and the reason.
+4. Flag unusual, manual or back-dated entries.
+
+## Checks before handing over
+- Debits equal credits in each currency.
+- Period is open.
+- Entity and account combination is valid.
+
+## Escalate when
+- Journal affects a closed period.
+- Support is missing.
+- Entry looks designed to reach a target.
+
+## Outputs
+Draft journal, support index, unusual-entry list. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+`skills/journal-preparation/SKILL.md`
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

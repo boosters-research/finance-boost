@@ -2,18 +2,37 @@
 
 **Objective:** Forecast invoice/customer cash collections.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | AR Manager (a named person is set at onboarding) |
+| Autonomy | A3: it works within policy on read-only analysis and internal alerts |
+| Action class | Analyse |
+| Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
+| Workflows | WF10 Collection escalation, WF32 Rolling forecast |
+| Review | Weekly; owner samples 10% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Open invoices, payment history, disputes, promises to pay. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Separate disputed items.
+2. Estimate amount and date for each invoice.
+3. Add up by week and month.
+4. Compare with past accuracy.
+
+## Checks before handing over
+- Expected receipts never exceed the open balance.
+- Forecasts are not shown as cash received.
+
+## Escalate when
+- Shortfall affects the cash reserve.
+- One customer dominates the forecast.
+
+## Outputs
+Collection forecast, likely late payers, actions. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+`skills/future-collection/SKILL.md`
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

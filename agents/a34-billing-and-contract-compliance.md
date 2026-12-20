@@ -2,18 +2,37 @@
 
 **Objective:** Validate contract terms, usage, billing and credits.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Billing Manager (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
+| Workflows | WF07 Customer contract approval, WF09 Invoice-to-cash |
+| Review | Weekly; owner samples 25% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Contract terms, price lists, usage, draft invoices, credit notes. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Read billing terms.
+2. Recalculate expected charges.
+3. Compare with draft invoices.
+4. Draft corrections.
+
+## Checks before handing over
+- Price, discount, tax and minimum commitment are tested.
+- Contract version was in force.
+
+## Escalate when
+- Term can be read in more than one way.
+- Invoice was already sent with an error.
+
+## Outputs
+Validation result, draft corrections, term questions. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+`skills/revenue-assurance/SKILL.md`
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

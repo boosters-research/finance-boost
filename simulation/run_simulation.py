@@ -30,6 +30,7 @@ import ea_trl_scoring as eng  # noqa: E402
 import ingestion_quality_check as iqc  # noqa: E402
 import policy_settings as ps  # noqa: E402
 import reference_controls as rc  # noqa: E402
+import validate_record  # noqa: E402
 
 CO = {k: v for k, v in json.loads((HERE / "companies.json").read_text(encoding="utf-8")).items() if k[0] != "_"}
 VARIANT = {t: json.loads((ROOT / f"config/variants/{t}.json").read_text(encoding="utf-8")) for t in CO}
@@ -61,9 +62,8 @@ def ingest(text: str) -> str:
 
 
 def contract(name: str, base: dict, drop=(), **over) -> str:
-    schema = json.loads((ROOT / f"contracts/{name}.schema.json").read_text(encoding="utf-8"))
     value = {k: v for k, v in {**base, **over}.items() if k not in drop}
-    return "rejected" if rc.schema_errors(schema, value) else "accepted"
+    return "rejected" if validate_record.validate(name, value) else "accepted"
 
 
 def people(size: str) -> dict[str, str]:
@@ -314,13 +314,13 @@ def main() -> int:
 
 Run on {date.today():%d %B %Y}. **{100 - len(failed)} passed, {len(failed)} failed.** All companies, people and figures are fictional.
 
-Expected results come from the framework's written rules, so each failure is a rule the framework states but does not enforce.
+Expected results come from the framework's written rules, so a failure is a rule the framework states but does not enforce.
 
-## Failures
-
+{"## Failures" if failed else "The first run had 6 failures; all are now fixed (see `CHANGELOG.md`)."}
+""" + ("""
 | Case | Company | Test | Rule | Expected | Actual |
 |---|---|---|---|---|---|
-""" + "\n".join(f"| {r[0]} | {r[1]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} |" for r in failed) + f"""
+""" if failed else "") + "\n".join(f"| {r[0]} | {r[1]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} |" for r in failed) + f"""
 
 ## By company
 

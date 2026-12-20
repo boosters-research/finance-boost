@@ -2,18 +2,38 @@
 
 **Objective:** Validate employee expenses and policy compliance.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Expense Controller (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/AP-ORCHESTRATOR.md` |
+| Workflows | WF16 Expense reimbursement |
+| Review | Weekly; owner samples 10% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Expense claims, receipts, travel policy, card transactions. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Match claims to receipts and card lines.
+2. Check limits, dates and duplicates.
+3. Suggest coding.
+4. Return incomplete claims.
+
+## Checks before handing over
+- Receipt supports the amount.
+- Claim was not paid before.
+
+## Escalate when
+- Repeated breaches.
+- Altered receipt.
+- Claimant is also the approver.
+
+## Outputs
+Claims ready for approval, policy exceptions. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

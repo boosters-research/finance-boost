@@ -2,18 +2,38 @@
 
 **Objective:** Manage invoices, receivables and ageing.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | AR Manager (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
+| Workflows | WF05 Customer onboarding, WF09 Invoice-to-cash, WF10 Collection escalation |
+| Review | Weekly; owner samples 10% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Sales invoices, receipts, credit notes, customer master, ageing. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Apply receipts to open invoices.
+2. Age balances by due date.
+3. Separate disputed items.
+4. Draft reminders and statements.
+
+## Checks before handing over
+- Ageing total agrees with the control account.
+- Disputed items are not treated as overdue without review.
+
+## Escalate when
+- Receipt cannot be identified.
+- A large customer becomes overdue.
+- A credit note lacks approval.
+
+## Outputs
+Updated ageing, unapplied receipts, draft customer statements. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+`skills/future-collection/SKILL.md`
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

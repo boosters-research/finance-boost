@@ -117,3 +117,31 @@ def test_register_canvas_in_sync_and_covers_every_register():
     on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "templates/registers").glob("*.csv")}
     assert on_disk <= set(canvas.REGISTERS)
     assert all((ROOT / d).is_file() for d in canvas.INFO_DOCS)
+
+
+def test_working_documents_are_specific_and_complete():
+    for folder, pattern, sections in (
+            ("agents", "a[0-9][0-9]-*.md", ("## Inputs", "## Outputs", "## Prohibited actions")),
+            ("orchestrators", "*.md", ("## Mission", "## Agents it uses", "## Escalate at once when"))):
+        bodies = {}
+        for p in (ROOT / folder).glob(pattern):
+            text = p.read_text(encoding="utf-8")
+            assert all(s in text for s in sections), p.name
+            body = text.split("\n", 4)[-1]
+            assert body not in bodies, f"{p.name} repeats {bodies.get(body)}"
+            bodies[body] = p.name
+    for p in (ROOT / "skills").glob("*/SKILL.md"):
+        assert p.read_text(encoding="utf-8").startswith(f"---\nname: {p.parent.name}\n"), p
+
+
+def test_document_references_resolve():
+    for p in [*ROOT.glob("agents/*.md"), *ROOT.glob("orchestrators/*.md"), *ROOT.glob("processes/*.md"),
+              *ROOT.glob("integrations/*/README.md"), ROOT / "docs/USER_GUIDE.md", ROOT / "docs/DOCUMENTATION_REVIEW.md"]:
+        for ref in re.findall(r"`([\w./-]+/[\w.-]+\.(?:md|py|csv|json|yaml|html))`", p.read_text(encoding="utf-8")):
+            if not ref.startswith("customer-data/"):
+                assert (ROOT / ref).is_file(), f"{p.name}: {ref}"
+
+
+def test_workflow_catalogue_has_every_workflow_once():
+    ids = re.findall(r"^\| (WF\d\d) \| [A-Z]", _read("processes/WF_CATALOGUE.md"), re.M)
+    assert ids == [f"WF{n:02d}" for n in range(1, 43)]

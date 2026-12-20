@@ -1,43 +1,54 @@
 ---
-    name: journal-preparation
-    version: 1.0.0
-    owner: Finance Product and Process Owner
-    risk_tier: high
-    ---
+name: journal-preparation
+version: 1.1.0
+owner: Finance Product and Process Owner
+risk_tier: high
+---
 
-    # Skill: journal-preparation
+# Skill: journal-preparation
 
-    ## Purpose
-    Prepare a draft journal with supporting calculations and evidence.
+## Purpose
+Prepare a draft journal with supporting calculations and evidence.
 
-    ## Required inputs
-    - journal_request
-- CoA
-- period
-- supporting_evidence
+## Required inputs
+- ``journal_request``
+- ``CoA``
+- ``period``
+- ``supporting_evidence``
 
-    ## Output contract
-    - draft_journal
-- debit_credit_check
-- policy_checks
-- approval_route
+## Output contract
+- ``draft_journal``
+- ``debit_credit_check``
+- ``policy_checks``
+- ``approval_route``
 
-    ## Procedure
-    1. Confirm tenant, entity, period, currency and as-of timestamp.
-    2. Load current approved policy and skill version.
-    3. Validate required fields, source provenance and data quality.
-    4. Execute deterministic calculations using tested code where applicable.
-    5. Record assumptions, exceptions and confidence.
-    6. Validate output schema and reconciliation invariants.
-    7. Route material decisions to the authorised human.
-    8. Persist output, evidence links and audit metadata.
+## Before starting
+Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.
 
-    ## Guardrails
-    Never post directly unless separately enabled and approved.
+## Method
+1. Identify the event and the policy that covers it.
+2. Choose accounts, cost centre and tax treatment.
+3. Calculate amounts from the attached support.
+4. Draft lines and a plain reason.
+5. Check the period and look for a similar entry already posted.
+6. Send to the approver set by the approval limits.
 
-    ## Acceptance criteria
-    - All mandatory inputs validated or explicitly marked missing.
-    - Every material output is traceable to source records.
-    - Calculations are reproducible and pass tests.
-    - Exceptions and limitations are explicit.
-    - No unauthorised write or approval occurs.
+Use tested code for calculations. Record assumptions and exceptions as you go.
+
+## Checks
+- Debits equal credits in each currency.
+- The preparer is not the approver.
+- Accruals have a reversal date.
+
+## Worked example
+Annual insurance of 120,000 is paid on 1 April. Expected monthly entry: debit insurance expense 10,000, credit prepaid insurance 10,000.
+
+## Guardrails
+Never post directly unless separately enabled and approved.
+
+## Acceptance criteria
+- All required inputs are validated or marked missing.
+- Every material figure traces to a source record.
+- The worked example gives the expected result.
+- Exceptions and limitations are stated.
+- Material decisions go to an authorised person, and no unauthorised write occurs.

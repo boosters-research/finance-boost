@@ -2,18 +2,37 @@
 
 **Objective:** Assess impairment and expected credit loss.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Group Controller (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
+| Workflows | WF18 Accrual and prepayment, WF28 Month-end close |
+| Review | Per cycle; owner samples 100% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Receivables ageing, loss history, customer risk, outlook assumptions, policy. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Group similar receivables.
+2. Apply approved loss rates.
+3. Add individually assessed cases.
+4. Explain the change in allowance.
+
+## Checks before handing over
+- Method matches policy.
+- Allowance movement agrees with the ledger.
+
+## Escalate when
+- Judgement is needed on a large customer.
+- Loss rates are out of date.
+
+## Outputs
+Draft allowance, movement table, judgement list. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+`skills/credit-risk-review/SKILL.md`
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

@@ -74,7 +74,7 @@ The plan's own deliverables (doc 05 §16) are decisions and signatures. The tool
 
 1. **Overlay limits:** confirmed on 20 December 2026. Advanced users change policy values with `scripts/policy_settings.py`.
 2. **Task owners** are named by each client at onboarding, by sub-department or by role (`scripts/onboard_owners.py`). Until then that client's maturity level is capped at 2.
-3. **Sign off four contract fixes** found by the simulation (`simulation/REPORT.md`).
+3. **Four contract fixes** found by the simulation are approved and done. All 100 cases pass.
 4. **First WF41 cycle:** not needed now. A company simulation of 100 test cases runs instead (`simulation/REPORT.md`).
 5. **CFO signs the canvases** (G1) and the CFO approves the weights; ratify constraints and weights (G2) for the first improvement portfolio.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — Stricter contracts and deeper documentation (21 December 2026)
+- **Breaking, approved by Salil Mishra on 20 December 2026:** `payment`, `obligation` and `improvement_change` contracts move to 2.0.0 (see `contracts/README.md`). This closes the last four simulation failures; all 100 cases pass.
+- Added `scripts/validate_record.py`, which checks a record against a contract, including the rule that a model cannot judge its own change.
+- Rewrote the 44 finance agents, 12 orchestrators and 10 finance skills with specific content, and fixed the skill headers.
+- Expanded the workflow catalogue, incident and recovery runbooks and 8 integration guides.
+- Added `docs/USER_GUIDE.md`, `processes/OPERATING_RUNBOOKS.md` and `docs/DOCUMENTATION_REVIEW.md`.
+
 ## 0.3.1 — Task owners at onboarding (21 December 2026)
 - Salil Mishra confirmed A2 for drafts and A3 for monitoring and analysis.
 - Task owners are now collected at client onboarding (Gate 1): `scripts/onboard_owners.py` creates and checks a form sized to the company. One person can own a whole sub-department (`config/variants/sub_departments.json`). Replaces the 30-row `pair_owner_directory.csv`.

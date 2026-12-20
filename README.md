@@ -36,7 +36,7 @@ This is a complete framework scaffold and reference pack, not a production-certi
 Run `python simulation/run_simulation.py` for 100 test cases on three fictional companies. See [simulation/REPORT.md](simulation/REPORT.md).
 
 ## Documentation
-Start with [docs/FRAMEWORK_GUIDE.md](docs/FRAMEWORK_GUIDE.md) for a detailed walkthrough, and [docs/IMPROVEMENT_IMPLEMENTATION.md](docs/IMPROVEMENT_IMPLEMENTATION.md) for the AI governance additions.
+Use [docs/USER_GUIDE.md](docs/USER_GUIDE.md) to onboard a client and work day to day. See [docs/FRAMEWORK_GUIDE.md](docs/FRAMEWORK_GUIDE.md) for a detailed walkthrough, and [docs/IMPROVEMENT_IMPLEMENTATION.md](docs/IMPROVEMENT_IMPLEMENTATION.md) for the AI governance additions.
 
 ## Repository map
 See [docs/REPOSITORY_MAP.md](docs/REPOSITORY_MAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [GOVERNANCE.md](GOVERNANCE.md) and [DEPLOYMENT.md](DEPLOYMENT.md).

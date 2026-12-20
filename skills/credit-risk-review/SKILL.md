@@ -1,45 +1,56 @@
 ---
-    name: credit-risk-review
-    version: 1.0.0
-    owner: Finance Product and Process Owner
-    risk_tier: high
-    ---
+name: credit-risk-review
+version: 1.1.0
+owner: Finance Product and Process Owner
+risk_tier: high
+---
 
-    # Skill: credit-risk-review
+# Skill: credit-risk-review
 
-    ## Purpose
-    Assess customer risk, exposure and recommended credit limit.
+## Purpose
+Assess customer risk, exposure and recommended credit limit.
 
-    ## Required inputs
-    - customer_master
-- financial_information
-- payment_history
-- exposure
-- security
+## Required inputs
+- ``customer_master``
+- ``financial_information``
+- ``payment_history``
+- ``exposure``
+- ``security``
 
-    ## Output contract
-    - scorecard
-- risk_band
-- recommended_limit
-- ECL_inputs
-- limitations
+## Output contract
+- ``scorecard``
+- ``risk_band``
+- ``recommended_limit``
+- ``ECL_inputs``
+- ``limitations``
 
-    ## Procedure
-    1. Confirm tenant, entity, period, currency and as-of timestamp.
-    2. Load current approved policy and skill version.
-    3. Validate required fields, source provenance and data quality.
-    4. Execute deterministic calculations using tested code where applicable.
-    5. Record assumptions, exceptions and confidence.
-    6. Validate output schema and reconciliation invariants.
-    7. Route material decisions to the authorised human.
-    8. Persist output, evidence links and audit metadata.
+## Before starting
+Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.
 
-    ## Guardrails
-    Missing data lowers confidence; authorised credit owner approves.
+## Method
+1. Verify the customer and its group.
+2. Add open invoices, undelivered orders and guarantees to get exposure.
+3. Review payment history and disputes.
+4. Assess available financial information.
+5. Score with the approved method.
+6. Propose a limit, terms and review date.
 
-    ## Acceptance criteria
-    - All mandatory inputs validated or explicitly marked missing.
-    - Every material output is traceable to source records.
-    - Calculations are reproducible and pass tests.
-    - Exceptions and limitations are explicit.
-    - No unauthorised write or approval occurs.
+Use tested code for calculations. Record assumptions and exceptions as you go.
+
+## Checks
+- Missing data is listed and lowers confidence.
+- Connected customers are assessed together.
+- Scores are tested for unfair bias.
+
+## Worked example
+Limit 500,000, open invoices 380,000, undelivered orders 150,000. Expected: exposure 530,000, which is 30,000 above the limit.
+
+## Guardrails
+Missing data lowers confidence; authorised credit owner approves.
+
+## Acceptance criteria
+- All required inputs are validated or marked missing.
+- Every material figure traces to a source record.
+- The worked example gives the expected result.
+- Exceptions and limitations are stated.
+- Material decisions go to an authorised person, and no unauthorised write occurs.

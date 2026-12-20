@@ -1,25 +1,19 @@
 # Company simulation: 100 test cases
 
-Run on 21 December 2026. **96 passed, 4 failed.** All companies, people and figures are fictional.
+Run on 21 December 2026. **100 passed, 0 failed.** All companies, people and figures are fictional.
 
-Expected results come from the framework's written rules, so each failure is a rule the framework states but does not enforce.
+Expected results come from the framework's written rules, so a failure is a rule the framework states but does not enforce.
 
-## Failures
+The first run had 6 failures; all are now fixed (see `CHANGELOG.md`).
 
-| Case | Company | Test | Rule | Expected | Actual |
-|---|---|---|---|---|---|
-| SIM-028 | mid_market | Payment without a tenant | AGENTS.md rule 1; SECURITY.md | rejected | accepted |
-| SIM-029 | enterprise | Approved payment with no approval version or payload hash | GOVERNANCE.md, Approval integrity | rejected | accepted |
-| SIM-032 | enterprise | Obligation without tenant or entity | AGENTS.md rule 1; SECURITY.md | rejected | accepted |
-| SIM-038 | enterprise | Improvement judged by the model that generated it | policies/improvement_loop.yaml | rejected | accepted |
 
 ## By company
 
 | Company | Cases | Passed | Failed |
 |---|---|---|---|
 | msme | 33 | 33 | 0 |
-| mid_market | 34 | 33 | 1 |
-| enterprise | 33 | 30 | 3 |
+| mid_market | 34 | 34 | 0 |
+| enterprise | 33 | 33 | 0 |
 
 ## By area
 
@@ -27,7 +21,7 @@ Expected results come from the framework's written rules, so each failure is a r
 |---|---|---|---|
 | Ingestion | 8 | 8 | 0 |
 | Data quality | 12 | 12 | 0 |
-| Contracts | 20 | 16 | 4 |
+| Contracts | 20 | 20 | 0 |
 | Owners and variants | 14 | 14 | 0 |
 | Maturity scoring | 12 | 12 | 0 |
 | Policy settings | 8 | 8 | 0 |

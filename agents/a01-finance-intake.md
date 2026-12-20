@@ -2,18 +2,37 @@
 
 **Objective:** Capture finance context, goals, entity and source-system baseline.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Implementation Lead (a named person is set at onboarding) |
+| Autonomy | A3: it works within policy on read-only analysis and internal alerts |
+| Action class | Analyse |
+| Coordinated by | CFO Orchestrator (`CFO-ORCHESTRATOR.md`) |
+| Workflows | WF01 Country onboarding, WF02 Entity onboarding, WF03 Entity finance setup |
+| Review | Per cycle; owner samples 25% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Organisation profile, entity chart, financial year, currencies, system list, named owners. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Confirm entities, year and currencies one topic at a time.
+2. List source systems and their owners.
+3. Register each document received as evidence.
+4. Record unanswered items with an owner and a date.
+
+## Checks before handing over
+- Entity chart agrees with registration documents.
+- Every in-scope source has an owner.
+
+## Escalate when
+- An entity or country is missing from the evidence.
+- The client asks to skip required evidence.
+
+## Outputs
+Organisation context, source system register, evidence register, open items list. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

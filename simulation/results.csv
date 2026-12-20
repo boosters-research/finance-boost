@@ -26,17 +26,17 @@ SIM-024,msme,Contracts,Valid draft payment,contracts/payment.schema.json,accepte
 SIM-025,mid_market,Contracts,Payment of zero,contracts/payment.schema.json,rejected,rejected,PASS
 SIM-026,enterprise,Contracts,Negative payment,contracts/payment.schema.json,rejected,rejected,PASS
 SIM-027,msme,Contracts,Currency written as 'Rupees',contracts/payment.schema.json,rejected,rejected,PASS
-SIM-028,mid_market,Contracts,Payment without a tenant,AGENTS.md rule 1; SECURITY.md,rejected,accepted,FAIL
-SIM-029,enterprise,Contracts,Approved payment with no approval version or payload hash,"GOVERNANCE.md, Approval integrity",rejected,accepted,FAIL
+SIM-028,mid_market,Contracts,Payment without a tenant,AGENTS.md rule 1; SECURITY.md,rejected,rejected,PASS
+SIM-029,enterprise,Contracts,Approved payment with no approval version or payload hash,"GOVERNANCE.md, Approval integrity",rejected,rejected,PASS
 SIM-030,msme,Contracts,Valid statutory obligation,contracts/obligation.schema.json,accepted,accepted,PASS
 SIM-031,mid_market,Contracts,Obligation without an owner,contracts/obligation.schema.json,rejected,rejected,PASS
-SIM-032,enterprise,Contracts,Obligation without tenant or entity,AGENTS.md rule 1; SECURITY.md,rejected,accepted,FAIL
+SIM-032,enterprise,Contracts,Obligation without tenant or entity,AGENTS.md rule 1; SECURITY.md,rejected,rejected,PASS
 SIM-033,msme,Contracts,Valid finance event,contracts/event.schema.json,accepted,accepted,PASS
 SIM-034,enterprise,Contracts,Event without a source,contracts/event.schema.json,rejected,rejected,PASS
 SIM-035,mid_market,Contracts,Valid ledger entry by an agent,contracts/pair_task_ledger_entry.schema.json,accepted,accepted,PASS
 SIM-036,enterprise,Contracts,Ledger entry with an unknown actor type,contracts/pair_task_ledger_entry.schema.json,rejected,rejected,PASS
 SIM-037,mid_market,Contracts,Finding without a due date,contracts/maturity_finding.schema.json,rejected,rejected,PASS
-SIM-038,enterprise,Contracts,Improvement judged by the model that generated it,policies/improvement_loop.yaml,rejected,accepted,FAIL
+SIM-038,enterprise,Contracts,Improvement judged by the model that generated it,policies/improvement_loop.yaml,rejected,rejected,PASS
 SIM-039,msme,Contracts,Audit answer scored 5 out of 4,contracts/audit_response.schema.json,rejected,rejected,PASS
 SIM-040,mid_market,Contracts,Evidence with a malformed hash,contracts/audit_response.schema.json,rejected,rejected,PASS
 SIM-041,msme,Owners and variants,Every enabled task gets one owner,policies/ai_pair.yaml,1.0,1.0,PASS

@@ -60,7 +60,8 @@ EXTRA_ENUMS = {"decision": ["uphold_cap", "rescore"], "decided_by_role": ["CFO",
                **{k: ["0", "1", "2", "3", "4"] for k in
                   ("regulatory_tier", "irreversibility", "data_sensitivity", "blast_radius", "novelty")}}
 
-INFO_DOCS = ["README.md", "docs/FRAMEWORK_GUIDE.md", "docs/IMPROVEMENT_IMPLEMENTATION.md", "AGENTS.md",
+INFO_DOCS = ["README.md", "docs/USER_GUIDE.md", "docs/DOCUMENTATION_REVIEW.md", "processes/OPERATING_RUNBOOKS.md",
+             "docs/FRAMEWORK_GUIDE.md", "docs/IMPROVEMENT_IMPLEMENTATION.md", "AGENTS.md",
              "ARCHITECTURE.md", "GOVERNANCE.md", "CFO-ORCHESTRATOR.md", "INITIATOR.md", "DEPLOYMENT.md",
              "SECURITY.md", "DATA-RETENTION.md", "MODEL-POLICY.md", "docs/DECISIONS.md", "docs/REPOSITORY_MAP.md",
              "processes/DISCOVERY_GATES.md", "processes/WF_CATALOGUE.md", "processes/SOP_PAYMENT_CONTROL.md",

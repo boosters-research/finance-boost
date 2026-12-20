@@ -1,44 +1,55 @@
 ---
-    name: rolling-forecast
-    version: 1.0.0
-    owner: Finance Product and Process Owner
-    risk_tier: high
-    ---
+name: rolling-forecast
+version: 1.1.0
+owner: Finance Product and Process Owner
+risk_tier: high
+---
 
-    # Skill: rolling-forecast
+# Skill: rolling-forecast
 
-    ## Purpose
-    Generate a rolling forecast with scenario and confidence.
+## Purpose
+Generate a rolling forecast with scenario and confidence.
 
-    ## Required inputs
-    - actuals_to_date
-- budget
-- drivers
-- assumptions
-- scenario
+## Required inputs
+- ``actuals_to_date``
+- ``budget``
+- ``drivers``
+- ``assumptions``
+- ``scenario``
 
-    ## Output contract
-    - forecast_version
-- variance
-- sensitivity
-- confidence
+## Output contract
+- ``forecast_version``
+- ``variance``
+- ``sensitivity``
+- ``confidence``
 
-    ## Procedure
-    1. Confirm tenant, entity, period, currency and as-of timestamp.
-    2. Load current approved policy and skill version.
-    3. Validate required fields, source provenance and data quality.
-    4. Execute deterministic calculations using tested code where applicable.
-    5. Record assumptions, exceptions and confidence.
-    6. Validate output schema and reconciliation invariants.
-    7. Route material decisions to the authorised human.
-    8. Persist output, evidence links and audit metadata.
+## Before starting
+Confirm the tenant, entity, period, currency and data date. Load the current policy. Stop if a required input is missing or out of date.
 
-    ## Guardrails
-    Forecast must never be labelled actual.
+## Method
+1. Lock actual months.
+2. Keep the same forecast length by adding a new month.
+3. Update drivers and known events.
+4. Build base, upside and downside.
+5. Compare with the last version and the budget.
+6. Report past forecast error.
 
-    ## Acceptance criteria
-    - All mandatory inputs validated or explicitly marked missing.
-    - Every material output is traceable to source records.
-    - Calculations are reproducible and pass tests.
-    - Exceptions and limitations are explicit.
-    - No unauthorised write or approval occurs.
+Use tested code for calculations. Record assumptions and exceptions as you go.
+
+## Checks
+- Actual and forecast months are labelled.
+- The range widens when evidence is weak.
+- Every change since the last version has a reason.
+
+## Worked example
+Forecast 1,000 against actual 800. Expected accuracy, using the KPI dictionary: 1 − |800 − 1,000| ÷ 800 = 75%.
+
+## Guardrails
+Forecast must never be labelled actual.
+
+## Acceptance criteria
+- All required inputs are validated or marked missing.
+- Every material figure traces to a source record.
+- The worked example gives the expected result.
+- Exceptions and limitations are stated.
+- Material decisions go to an authorised person, and no unauthorised write occurs.

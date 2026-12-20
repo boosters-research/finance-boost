@@ -197,13 +197,13 @@ The CFO's governed chief-of-staff. Objectives: protect liquidity, solvency, prof
 **Prohibited:** self-approval, bypassing DoA, turning an unverified source into a fact, instructing payment or filing without valid approval, hiding uncertainty.
 
 ### 7.2 Role orchestrators (`orchestrators/`)
-Twelve: AP, AR, Audit, Compliance, Controller, FP&A, Payroll, Procurement, Reporting, Risk, Tax, Treasury. Each follows the same eight-step protocol (read skill and policy → validate data → decompose with owners → read-only first, drafts for changes → reconcile and run controls → escalate exceptions → submit to the CFO Orchestrator or authorised human → record evidence and postconditions) and the same guardrails. `prompts/ROLE_ORCHESTRATOR_TEMPLATE.md` is the runtime prompt with placeholders for tenant, entity scope, mission, objectives, policies, allowed skills, allowed tools and autonomy ceiling.
+Twelve: AP, AR, Audit, Compliance, Controller, FP&A, Payroll, Procurement, Reporting, Risk, Tax, Treasury. Each file names its goal, human owners, agents, workflows, measures and escalation points. All follow the same eight-step protocol (read skill and policy → validate data → decompose with owners → read-only first, drafts for changes → reconcile and run controls → escalate exceptions → submit to the CFO Orchestrator or authorised human → record evidence and postconditions) and the same guardrails. `prompts/ROLE_ORCHESTRATOR_TEMPLATE.md` is the runtime prompt with placeholders for tenant, entity scope, mission, objectives, policies, allowed skills, allowed tools and autonomy ceiling.
 
 ---
 
 ## 8. Agents (`agents/`)
 
-An agent is a **governed capability identity, not a legal or financial authority**. All agents share the same contract: inputs (scope, period, policies, data, evidence, owner, output schema); responsibilities (validate scope and provenance, use only assigned skills and tools, separate facts from estimates, list exceptions with evidence, escalate approvals); prohibited actions (self-approval, uncontrolled writes, payment release, statutory filing, legal conclusions, silent data changes); outputs (structured result, confidence and limitations, exceptions, evidence index, next actions, audit metadata).
+An agent is a **governed capability identity, not a legal or financial authority**. Each agent file sets out its own inputs, steps, checks, escalation points, outputs, owner role and autonomy. All agents also share the same basic contract: inputs (scope, period, policies, data, evidence, owner, output schema); responsibilities (validate scope and provenance, use only assigned skills and tools, separate facts from estimates, list exceptions with evidence, escalate approvals); prohibited actions (self-approval, uncontrolled writes, payment release, statutory filing, legal conclusions, silent data changes); outputs (structured result, confidence and limitations, exceptions, evidence index, next actions, audit metadata).
 
 | Group | Agents |
 |---|---|
@@ -223,7 +223,7 @@ An agent is a **governed capability identity, not a legal or financial authority
 
 ## 9. Skills (`skills/`)
 
-A skill is a bounded, versioned capability with owner, risk tier, required inputs, output contract, an 8-step procedure (confirm scope → load policy and skill version → validate inputs → deterministic calculation → record assumptions → validate output → route material decisions → persist with evidence), a guardrail and acceptance criteria.
+A skill is a bounded, versioned capability with owner, risk tier, required inputs, output contract, its own method, checks, a worked example with the expected answer, a guardrail and acceptance criteria.
 
 | Skill | Purpose | Key guardrail |
 |---|---|---|
@@ -263,8 +263,8 @@ Organisation, CountryProfile, LegalEntity, EntityRelationship, Party, Customer, 
 |---|---|---|
 | `task.schema.json` | task_id, tenant_id, entity_id, skill_id, created_at, inputs, permission_class | Carries autonomy_level, approval_ref, idempotency_key, trace_id |
 | `event.schema.json` | event_id, event_type, tenant_id, entity_id, occurred_at, source | Correlation ID optional |
-| `payment.schema.json` | payment_id, entity_id, beneficiary_id, amount (>0), currency (3 chars), purpose, status | Status lifecycle DRAFT → … → RECONCILED; approval_version and payload_hash |
-| `obligation.schema.json` | obligation_id, jurisdiction, category, owner, due_date, status, rule_version | Categories: statutory, regulatory, contractual, board/governance, internal policy, optional management |
+| `payment.schema.json` 2.0.0 | payment_id, tenant_id, entity_id, beneficiary_id, amount (>0), currency (3 chars), purpose, status | From APPROVED onwards, approval_version and payload_hash are also required |
+| `obligation.schema.json` 2.0.0 | obligation_id, tenant_id, entity_id, jurisdiction, category, owner, due_date, status, rule_version | Categories: statutory, regulatory, contractual, board/governance, internal policy, optional management |
 | 0.2.0 additions | `ai_pair_covenant`, `pair_task_ledger_entry`, `audit_response`, `readiness_score`, `maturity_finding`, `improvement_change` | See section 12 |
 
 Contract changes follow `contracts/README.md`: backward-compatible additions preferred; breaking changes need a new major version, migration plan, contract tests and consumer sign-off.
@@ -362,6 +362,9 @@ py tests/run_tests.py
 ```
 
 ```powershell
+py simulation/run_simulation.py
+```
+```powershell
 py scripts/build_register_canvas.py
 ```
 
@@ -371,16 +374,16 @@ Open `docs/REGISTER_CANVAS.html` in a browser to preview and proof every registe
 
 ---
 
-## 15. Known gaps in the starter pack (observed 15 December 2026)
+## 15. Known gaps (reviewed 21 December 2026)
 
-These are recorded as facts for the backlog. None was changed silently.
-
-| # | Observation | Impact | Suggested fix |
+| # | Gap | Effect | Next step |
 |---|---|---|---|
-| G1 | The 44 original agent files (A01–A44) share one identical body; only the title and objective differ | Agents carry no agent-specific inputs, skills, tools or thresholds | Give each agent its skill allowlist, tool allowlist, autonomy ceiling and pair-owner role (the seed inventory is a starting point) |
-| G2 | The 12 role orchestrators are the same template with a different name | No role-specific objectives, KPIs or escalation routes | Fill mission, KPIs and delegated agents per role |
-| G3 | The 10 original `SKILL.md` files indent their front matter and input lists by four spaces | Front matter is not parsed as YAML by skill loaders | Remove the indentation (the three new skills use column-zero front matter) |
-| G4 | `payment.schema.json` and `obligation.schema.json` do not require `tenant_id` | Conflicts with AGENTS.md rule 1 and SECURITY.md tenant isolation | Add `tenant_id` (and `entity_id` for obligations) in a minor version |
-| G5 | `validate_config.py` checks section names as text; PyYAML, jsonschema and pytest are not installed on this machine | Config and contract validation is shallow here | Install dev requirements in a virtual environment, then add schema validation of examples |
-| G6 | `contracts/README.md` mentions entity and finance record schemas, but only task, event, payment and obligation existed before 0.2.0 | Canonical model has no schemas for journals, invoices, bank transactions | Add schemas for the canonical core entities |
-| G7 | Part 1 of the 5-part UX handoff pack is missing from the folder | Onboarding-to-navigation context may be incomplete | Add the file if it exists |
+| G1 | No running application, agent service or live connectors | The framework can guide and check work, but cannot run finance operations by itself | Build per `DEPLOYMENT.md`, phases R1 to R6 |
+| G2 | The 44-agent list in the master specification uses different numbers and some different agents | "A04" means FP&A Orchestrator here and Variance Analysis in the specification; someone using both could pick the wrong agent | Decide which list is final (see `docs/DOCUMENTATION_REVIEW.md`) |
+| G3 | No data contracts for journals, invoices, bank transactions, customers or vendors | These records cannot be checked automatically | Add a contract for each core record |
+| G4 | Payment, approval and separation rules have no production engine | The simulation tests reference code, not a live control | Build the policy and approval service in phase R6 |
+| G5 | Country rules are not included | Tax and filing due dates cannot be calculated | Build and verify the India country pack with a qualified reviewer |
+| G6 | Part 1 of the five-part UX pack is missing | Navigation and first-use screens are not described | Add the file if it exists |
+| G7 | Size variants are first drafts | Agent choice and owner groups may not fit a client | Redesign with real client examples |
+
+Closed since the first review: generic agent, orchestrator and skill files; unreadable skill headers; missing tenant and approval rules in the payment and obligation contracts.

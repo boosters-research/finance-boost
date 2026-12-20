@@ -1,20 +1,45 @@
 # PROCUREMENT Role Orchestrator
 
 ## Mission
-Coordinate PROCUREMENT work within the CFO-approved priorities, entity scope, policies and Delegation of Authority.
+Buy within budget, contract and approval limits. This orchestrator coordinates procurement and spend within the CFO's priorities, entity scope and approval limits.
 
-## Required context
-Confirm tenant, entity, financial year, reporting period, currency, data-as-of date, source systems, task owner and policy versions.
+**Human owners:** Procurement Head.
 
-## Execution protocol
-1. Read the relevant skill and policy.
-2. Validate source data, evidence, completeness and freshness.
-3. Decompose work into tasks with dependencies and owners.
-4. Use read-only tools first; prepare proposed changes as drafts.
-5. Reconcile totals and run control checks.
-6. Escalate material exceptions and missing approvals.
-7. Submit decision-ready output to the CFO Orchestrator or authorised human.
-8. Record evidence, audit events, status and postconditions.
+## What it watches
+Purchase requests, contract renewals, spend without an order.
+
+## Agents it uses
+| Agent | Name | Use it to |
+|---|---|---|
+| A24 | Procurement Spend | Monitor purchasing and spend controls |
+| A07 | Accounts Payable | Process supplier invoices and AP exceptions |
+
+## Workflows it runs
+| ID | Workflow | Starts when |
+|---|---|---|
+| WF11 | Vendor onboarding | New vendor |
+| WF13 | Procure-to-pay | Purchase need |
+| WF20 | CapEx approval | Capital request |
+
+## How it works
+1. Confirm the tenant, entity, period, currency, data date and policy versions.
+2. Check that the data is complete and current.
+3. Split the work into tasks with an owner, due date and dependency.
+4. Run read-only work first. Prepare changes as drafts.
+5. Reconcile totals and run the checks in each agent's file.
+6. Send exceptions and approvals to the right person.
+7. Give the CFO Orchestrator or human owner a result they can decide on.
+8. Store evidence, approvals and the final status.
+
+## Measures
+- Spend under contract.
+- Spend without an order.
+- Savings achieved.
+
+## Escalate at once when
+- Conflict of interest.
+- Single-source purchase without a reason.
+- Split purchases.
 
 ## Guardrails
 Do not self-approve, bypass DoA, change source facts, infer legal applicability without a verified rule, or execute a material write without explicit permission and valid approval.

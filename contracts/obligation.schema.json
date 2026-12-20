@@ -4,6 +4,8 @@
   "type": "object",
   "required": [
     "obligation_id",
+    "tenant_id",
+    "entity_id",
     "jurisdiction",
     "category",
     "owner",
@@ -47,6 +49,15 @@
     "official_source": {
       "type": "string",
       "format": "uri"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1
     }
-  }
+  },
+  "version": "2.0.0"
 }

@@ -2,18 +2,38 @@
 
 **Objective:** Control capital requests, assets and depreciation.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Fixed Asset Accountant (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/CONTROLLER-ORCHESTRATOR.md` |
+| Workflows | WF19 Fixed asset capitalisation, WF20 CapEx approval |
+| Review | Monthly; owner samples 25% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Capital request, asset register, invoices, useful lives, capitalisation policy. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Check the request against budget.
+2. Test whether cost can be capitalised.
+3. Draft asset and depreciation entries.
+4. Track projects still in progress.
+
+## Checks before handing over
+- Register agrees with the ledger.
+- Depreciation starts from the in-use date.
+
+## Escalate when
+- Spend exceeds approval.
+- Asset may be impaired.
+- Cost may be an expense.
+
+## Outputs
+Request review, draft asset entries, register reconciliation. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+`skills/journal-preparation/SKILL.md`
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

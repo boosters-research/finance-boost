@@ -85,35 +85,3 @@ def quality(records: list[dict], kind: str = "") -> str:
 def variance(actual: float, baseline: float) -> float | None:
     """Percent variance. None means use absolute materiality (zero baseline), per the SOP, step 2."""
     return None if baseline == 0 else round((actual - baseline) / abs(baseline) * 100, 2)
-
-
-KINDS = {"object": dict, "array": list, "string": str, "number": (int, float), "integer": int, "null": type(None), "boolean": bool}
-
-
-def schema_errors(schema: dict, value, path: str = "$") -> list[str]:
-    """Checks the JSON Schema keywords these contracts use. Formats are not checked."""
-    errs, t = [], schema.get("type")
-    if t and not any(isinstance(value, KINDS[k]) and (k == "boolean" or not isinstance(value, bool))
-                     for k in ([t] if isinstance(t, str) else t)):
-        return [f"{path}: wrong type"]
-    if "enum" in schema and value not in schema["enum"]:
-        errs.append(f"{path}: not allowed")
-    if isinstance(value, dict):
-        errs += [f"{path}.{k}: missing" for k in schema.get("required", []) if k not in value]
-        for k, s in schema.get("properties", {}).items():
-            if k in value:
-                errs += schema_errors(s, value[k], f"{path}.{k}")
-    elif isinstance(value, list):
-        if len(value) < schema.get("minItems", 0):
-            errs.append(f"{path}: too few")
-        for i, v in enumerate(value):
-            errs += schema_errors(schema.get("items", {}), v, f"{path}[{i}]")
-    elif isinstance(value, str):
-        if not schema.get("minLength", 0) <= len(value) <= schema.get("maxLength", 10**9):
-            errs.append(f"{path}: length")
-        if not re.search(schema.get("pattern", ""), value):
-            errs.append(f"{path}: pattern")
-    elif isinstance(value, (int, float)) and not isinstance(value, bool):
-        if not schema.get("minimum", value) <= value <= schema.get("maximum", value) or value <= schema.get("exclusiveMinimum", value - 1):
-            errs.append(f"{path}: range")
-    return errs

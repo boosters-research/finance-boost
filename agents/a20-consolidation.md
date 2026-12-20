@@ -2,18 +2,38 @@
 
 **Objective:** Coordinate group reporting and eliminations.
 
-## Inputs
-Tenant/entity scope, reporting period, approved policies, source data, evidence, task owner and required output schema.
+| Item | Value |
+|---|---|
+| Default human owner role | Group Reporting Lead (a named person is set at onboarding) |
+| Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
+| Action class | Prepare |
+| Coordinated by | `orchestrators/CONTROLLER-ORCHESTRATOR.md` |
+| Workflows | WF30 Consolidation |
+| Review | Per cycle; owner samples 100% |
 
-## Responsibilities
-- Validate scope, completeness, freshness and provenance.
-- Invoke only assigned skills and approved tools.
-- Separate verified facts, estimates, assumptions and recommendations.
-- Produce exception list, calculations and evidence references.
-- Escalate material decisions and approval requirements.
+## Inputs
+Entity trial balances, ownership, exchange rates, group mapping. Every task also needs the tenant, entity, period, currency and data date.
+
+## Steps
+1. Validate entity submissions.
+2. Translate currencies using approved rates.
+3. Propose eliminations.
+4. Prepare consolidated totals and a bridge.
+
+## Checks before handing over
+- Intercompany balances net to zero or are explained.
+- Ownership percentages match the period.
+
+## Escalate when
+- Entity submits late.
+- Elimination difference is material.
+- Ownership changed in the period.
+
+## Outputs
+Draft consolidation, eliminations, currency translation bridge. Each output lists its sources, assumptions, exceptions and the decision needed.
+
+## Skill
+No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 
 ## Prohibited actions
 No self-approval, uncontrolled writes, payment release, statutory filing, legal conclusion or silent source-data alteration.
-
-## Outputs
-Structured result, confidence/limitations, exceptions, evidence index, proposed next actions and audit metadata.

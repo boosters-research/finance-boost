@@ -22,6 +22,6 @@
 | `customers/` | Customer implementation workspace template |
 | `maturity/` | EA-TRL instrument, intake form, finance AI-pair overlay, seed covenant inventory, decision examples |
 | `Improvement Suggestion/` | The Improvement Plan source documents (corrected 21 December 2026) and the canvases page |
-| `docs/` | `REGISTER_CANVAS.html` (preview and proofing of all registers and docs), decisions, repository map, `FRAMEWORK_GUIDE.md`, `IMPROVEMENT_IMPLEMENTATION.md` |
+| `docs/` | `REGISTER_CANVAS.html` (preview and proofing of all registers and docs), `USER_GUIDE.md`, `DOCUMENTATION_REVIEW.md`, decisions, repository map, `FRAMEWORK_GUIDE.md`, `IMPROVEMENT_IMPLEMENTATION.md` |
 | `simulation/` | 100 test cases on three fictional companies, with results and report |
 | `config/variants/` | Draft MSME, mid-market and enterprise variants |
