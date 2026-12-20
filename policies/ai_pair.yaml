@@ -27,6 +27,13 @@ ai_pair_policy:
   A4: not_permitted_without_policy_change_WF40
   A5: prohibited
   above_ceiling: automatic_finding_and_cap_ea_trl_4
+  reassessment:
+    requested_by: human_only
+    decided_by: [CFO, A02_CFO_Orchestrator]
+    outcomes: [uphold_cap, rescore]
+    pending_case: cap_stays
+    log: templates/registers/reassessment-log.csv
+    decided_cases: usable_as_precedent
   promotion: evidence_based_record_ASM-55_and_committee_approval_via_WF40
   oversight_sampling: required_per_covenant
   ledger: contracts/pair_task_ledger_entry.schema.json

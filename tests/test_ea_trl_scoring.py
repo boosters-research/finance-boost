@@ -204,3 +204,37 @@ def test_owner_directory_assigns_exactly_one_identified_person():
     except ValueError:
         return
     raise AssertionError("two owners for one role were accepted")
+
+
+def test_reassessment_needs_human_request_and_cfo_decision():
+    rows = eng.load_tasks(SEED)
+    for i, row in enumerate(rows):
+        row["human_owner"] = f"person-{i:03d}"
+    next(r for r in rows if r["task_id"] == "T-A18")["autonomy_level"] = "A2"  # ceiling is A1
+
+    def level(**over):
+        case = {"case_id": "RC-1", "task_id": "T-A18", "action_class": "prepare", "requested_by": "person-017",
+                "decided_by_role": "CFO", "decided_by": "person-001", "decided_at": "2026-12-21", "decision": "rescore",
+                "rationale": "Filing is now reversible", "regulatory_tier": "3", "irreversibility": "2",
+                "data_sensitivity": "4", "blast_radius": "2", "novelty": "1", **over}
+        return eng.score_cycle(INSTRUMENT, {"responses": _all(4)}, eng.apply_reassessments(rows, [case]), OVERLAY)["final_level"]
+
+    assert level() == 10
+    assert level(decision="uphold_cap") == 4
+    assert level(decision="") == 4  # still pending: the cap stays
+    assert level(irreversibility="4", regulatory_tier="4") == 4  # rescored, still above its ceiling
+    for bad in ({"requested_by": "A18"}, {"requested_by": ""}, {"decided_by_role": "A18"}, {"decided_by": "person-017"},
+                {"rationale": ""}, {"novelty": "9"}, {"task_id": "T-A02", "decided_by_role": "A02"}):
+        try:
+            level(**bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"accepted {bad}")
+
+
+def test_precedents_are_decided_cases_of_the_same_kind():
+    cases = [{"case_id": "1", "action_class": "prepare", "decision": "rescore", "decided_at": "2026-01-01"},
+             {"case_id": "2", "action_class": "prepare", "decision": "uphold_cap", "decided_at": "2026-02-01"},
+             {"case_id": "3", "action_class": "prepare", "decision": "", "decided_at": ""},
+             {"case_id": "4", "action_class": "execute", "decision": "rescore", "decided_at": "2026-03-01"}]
+    assert eng.precedents(cases, "prepare") == ["2", "1"]

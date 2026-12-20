@@ -5,7 +5,7 @@
 - Added declared risks and planned controls for all 48 tasks (`maturity/seed/task_risk_declarations.csv`).
 - Added first-draft variants for MSME, mid-market and enterprise (`config/variants/`).
 - Added `simulation/`: 100 test cases on three fictional companies. First run: 94 passed, 6 failed. The scoring engine now rejects a role name or a list of people as a task owner, which fixed two. Four contract gaps remain open because fixing them is a breaking change (`simulation/REPORT.md`).
-- Not built yet: logged reassessment of tasks above their risk ceiling.
+- Added logged reassessment of tasks above their risk ceiling: a human requests it, the CFO or the CFO's agent (A02) decides with a rationale, and the level 4 cap stays until a rescore covers the assigned autonomy. Decided cases are offered as precedents (`templates/registers/reassessment-log.csv`, `--reassessments`).
 
 ## 0.2.2 — Approvals, policy settings and task owners (21 December 2026)
 - Recorded Salil Mishra's approval (20 December 2026) of `policies/ai_pair.yaml`, `policies/improvement_loop.yaml` and the finance overlay. The overlay's A2 limit for drafts and A3 limit for monitoring and analysis await confirmation, because the approval question described every action as A1 or lower.

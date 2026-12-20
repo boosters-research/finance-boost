@@ -24,6 +24,7 @@ Three touchpoints, one meeting, no follow-up interviews. Target ≤ 20 minutes p
 - Final level = min(band of S, criteria level, cap level). Criteria level is the highest n where every G/M item at or below n passes and every dimension ≥ 8·(n−1).
 - Caps: GRC-01 → 2; APR-01/02 → 3; APR-04, MAL-02 → 4; SEC-01, GRC-08, OBS-01 → 5; SEC-06 → 6; OBS-07, MAL-10 → 7.
 - Pair coverage: 100% eligible for 4+; 95–99% caps at 3; < 95% caps at 2. Any task above its autonomy ceiling caps at 4.
+- Reassessment: a human may ask for a task above its ceiling to be reassessed. The CFO or the CFO's agent (A02) decides, never on A02's own task, and logs the decision with a rationale. The cap stays while the case is open. Pass the log with `--reassessments`.
 - Confidence `C = 0.6·K + 0.4·κ_norm`, K = evidenced items ÷ 114.
 
 ## Finance-specific rules

@@ -37,6 +37,7 @@ REGISTERS = {
     "templates/registers/pair-owner-directory.csv": ("Task owner directory (template)", "AI governance", "COO / process owners", "One person per owner role: name, employee ID, email, mobile and primary AI pair.", "policies/ai_pair.yaml"),
     "maturity/seed/pair_owner_directory.csv": ("Task owner directory (to fill in)", "AI governance", "COO / process owners", "Enter one person for each owner role: a name plus at least one of employee ID, email or mobile. Their agents are already listed. Keep the filled copy in customer-data/, which is never committed.", "policies/ai_pair.yaml"),
     "maturity/seed/task_risk_declarations.csv": ("Task risk declarations", "AI governance", "COO / process owners", "The declared risk factors, score and planned control for each task. Generated from the task inventory; change the inventory, not this file.", "scripts/build_risk_declarations.py"),
+    "templates/registers/reassessment-log.csv": ("Reassessment log", "AI governance", "CFO", "Human requests to reassess a task that runs above its risk ceiling, and the decision by the CFO or the CFO's agent. Decided cases can be cited as precedents.", "policies/ai_pair.yaml"),
     "templates/registers/pair-task-ledger.csv": ("Pair task ledger", "AI governance", "AI Platform Owner", "Append-only record of who (human or agent) did each step of a task.", "contracts/pair_task_ledger_entry.schema.json"),
     "templates/registers/oversight-sampling-plan.csv": ("Oversight sampling plan", "AI governance", "COO / process owners", "QA sampling rate and defect rate per covenant.", "policies/ai_pair.yaml"),
     "templates/registers/maturity-finding-register.csv": ("Maturity finding register", "AI governance", "Framework Owner", "Findings from each EA-TRL cycle with owner, due date and corrective action.", "contracts/maturity_finding.schema.json"),
@@ -54,7 +55,8 @@ SCHEMA_FOR = {
 }
 
 # Extra allowed values the contracts do not carry (CSV-only columns).
-EXTRA_ENUMS = {"autonomy_level": ["A0", "A1", "A2", "A3", "A4", "A5"],
+EXTRA_ENUMS = {"decision": ["uphold_cap", "rescore"], "decided_by_role": ["CFO", "A02"],
+               "autonomy_level": ["A0", "A1", "A2", "A3", "A4", "A5"],
                **{k: ["0", "1", "2", "3", "4"] for k in
                   ("regulatory_tier", "irreversibility", "data_sensitivity", "blast_radius", "novelty")}}
 

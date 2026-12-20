@@ -1,0 +1,1 @@
+case_id,task_id,action_class,requested_at,requested_by,reason,decided_at,decided_by_role,decided_by,decision,regulatory_tier,irreversibility,data_sensitivity,blast_radius,novelty,rationale,precedent_refs,evidence_ref

@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -232,6 +233,45 @@ def resolve_owners(tasks: list[dict], owners: list[dict]) -> list[dict]:
     return out
 
 
+def apply_reassessments(tasks: list[dict], cases: list[dict]) -> list[dict]:
+    """Apply logged CFO decisions on tasks above their autonomy ceiling.
+
+    No decision, or uphold_cap, leaves the cap in place. A rescore replaces the risk factors, so the
+    cap lifts only if the new ceiling covers the assigned autonomy. Invalid decisions are refused.
+    """
+    by_id, latest = {t["task_id"]: t for t in tasks}, {}
+    for c in cases:
+        if not (c.get("decision") or "").strip():
+            continue
+        cid, task = c.get("case_id"), by_id.get(c.get("task_id"))
+        requester, decider = ((c.get(k) or "").strip() for k in ("requested_by", "decided_by"))
+        if task is None:
+            raise ValueError(f"{cid}: unknown task")
+        if not requester or re.fullmatch(r"A\d{2}", requester):
+            raise ValueError(f"{cid}: a human must request the reassessment")
+        if c.get("decided_by_role") not in ("CFO", "A02"):
+            raise ValueError(f"{cid}: only the CFO or the CFO's agent (A02) can decide")
+        if c["decided_by_role"] == "A02" and task["agent_id"] == "A02":
+            raise ValueError(f"{cid}: A02 cannot decide a case about its own task")
+        if not decider or decider == requester:
+            raise ValueError(f"{cid}: the decider must be named and differ from the requester")
+        if not (c.get("rationale") or "").strip() or not (c.get("decided_at") or "").strip():
+            raise ValueError(f"{cid}: a decision needs a rationale and a date")
+        if c["decision"] not in ("uphold_cap", "rescore"):
+            raise ValueError(f"{cid}: decision must be uphold_cap or rescore")
+        if c["decision"] == "rescore":
+            risk_score(load_instrument(), c)
+        latest[c["task_id"]] = c
+    return [dict(t, **{f: latest[t["task_id"]][f] for f in RISK_FACTORS})
+            if latest.get(t["task_id"], {}).get("decision") == "rescore" else t for t in tasks]
+
+
+def precedents(cases: list[dict], action_class: str) -> list[str]:
+    """Decided cases on the same kind of action, newest first, for reference in a new case."""
+    hits = [c for c in cases if (c.get("decision") or "").strip() and c.get("action_class") == action_class]
+    return [c["case_id"] for c in sorted(hits, key=lambda c: c["decided_at"], reverse=True)]
+
+
 def pair_coverage(instrument: dict, checks: list[TaskCheck]) -> tuple[float | None, int | None, str]:
     if not checks:
         return None, None, "No automated tasks declared"
@@ -327,6 +367,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("responses", type=Path)
     ap.add_argument("--tasks", type=Path, help="AI-pair task inventory CSV (G-01 format)")
     ap.add_argument("--owners", type=Path, help="Pair-owner directory CSV; fills and verifies human_owner")
+    ap.add_argument("--reassessments", type=Path, help="Reassessment log CSV (needs --tasks)")
     ap.add_argument("--overlay", type=Path, default=OVERLAY_PATH)
     ap.add_argument("--summary", action="store_true", help="print only the report line and key numbers")
     args = ap.parse_args(argv)
@@ -335,7 +376,18 @@ def main(argv: list[str]) -> int:
     tasks = load_tasks(args.tasks) if args.tasks else None
     if tasks and args.owners:
         tasks = resolve_owners(tasks, load_owners(args.owners))
+    cases = []
+    if args.reassessments:
+        if not tasks:
+            ap.error("--reassessments needs --tasks")
+        with args.reassessments.open(newline="", encoding="utf-8-sig") as f:
+            cases = list(csv.DictReader(f))
+        tasks = apply_reassessments(tasks, cases)
     result = score_cycle(instrument, payload, tasks, load_overlay(args.overlay))
+    classes = {t["task_id"]: t.get("action_class") for t in tasks or []}
+    for finding in result["findings"]:
+        if finding["type"] == "ABOVE_AUTONOMY_CEILING":
+            finding["precedents"] = precedents(cases, classes[finding["task_id"]])
     if args.summary:
         print(result["report_line"])
         print(f"confidence={result['confidence']} pair_coverage={result['pair_coverage']} "
