@@ -1,0 +1,6 @@
+permissions:
+  P0: {name: read, requires: [authenticated_identity, tenant_scope, entity_scope]}
+  P1: {name: analyse, requires: [P0, approved_skill]}
+  P2: {name: propose, requires: [P1, output_validation, evidence]}
+  P3: {name: execute, requires: [P2, explicit_tool_grant, valid_human_approval, SoD_pass, idempotency_key, postcheck]}
+deny_by_default: true

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/readiness_score.schema.json",
+  "title": "ReadinessScore",
+  "description": "ASM-50/51 computed EA-TRL result. Produced by scripts/ea_trl_scoring.py; final only after certification under EA-TRL Part D7.",
+  "type": "object",
+  "required": [
+    "cycle_id",
+    "instrument",
+    "status",
+    "dimension_scores",
+    "composite",
+    "band_level",
+    "criteria_level",
+    "cap_level",
+    "final_level",
+    "confidence"
+  ],
+  "properties": {
+    "cycle_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PROVISIONAL",
+        "ATTESTED",
+        "CERTIFIED",
+        "INVALIDATED"
+      ]
+    },
+    "dimension_scores": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "composite": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "band_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "criteria_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "cap_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "final_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "pair_coverage": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "caps_applied": {
+      "type": "array"
+    },
+    "findings": {
+      "type": "array"
+    },
+    "certified_by": {
+      "type": "string"
+    },
+    "certified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,2051 @@
+# **MNC Corporate, Finance & Compliance System**
+
+# **UX Handoff Pack — Part 3 of 5 (Rewritten)**
+
+
+
+Consolidated specification
+
+India-first · Globally expandable
+
+
+
+**Part 3: Finance, Accounting, Financial Operations, Treasury, Reporting and Consolidation**
+
+This is a rewritten and consolidated version of Part 3, rather than an addition to the previous draft. It establishes a consistent UX and product specification across the financial operating lifecycle.
+
+The objective is to make the screens, interactions, data requirements, workflows, permissions, business rules and acceptance criteria sufficiently precise for direct handoff to Product, UX/UI, Engineering, QA and Finance Operations teams.
+
+## **3.0 Scope and design principles**
+
+### **3.0.1 Functional scope**
+
+| Module | Functional area               | Primary outcome                                       |
+| ------ | ----------------------------- | ----------------------------------------------------- |
+| FIN-01 | Finance Command Centre        | Unified financial position and action dashboard       |
+| FIN-02 | Financial Plans               | Plan, Current and Forecast                            |
+| FIN-03 | Budget Management             | Budget creation, allocation and control               |
+| FIN-04 | Financial Planning & Analysis | Forecasts, scenarios and valuation                    |
+| FIN-05 | Revenue Operations            | Revenue lifecycle and RevOps                          |
+| FIN-06 | Revenue Assurance             | Revenue leakage and recognition controls              |
+| FIN-07 | Receivables Management        | Invoicing, AR and ageing                              |
+| FIN-08 | Collections Management        | Collection execution and future collection prediction |
+| FIN-09 | Credit Risk Management        | Customer credit assessment and limits                 |
+| FIN-10 | Accounts Payable              | Supplier invoices and liabilities                     |
+| FIN-11 | Payment Management            | Payment initiation, approval and execution            |
+| FIN-12 | Treasury Management           | Cash, banks, liquidity and debt                       |
+| FIN-13 | General Ledger                | Chart of accounts, journals and trial balance         |
+| FIN-14 | Reconciliation                | Bank, ledger, tax and intercompany matching           |
+| FIN-15 | Financial Close               | Month-end, quarter-end and year-end close             |
+| FIN-16 | Financial Statements          | Financial statements and management accounts          |
+| FIN-17 | Group Consolidation           | Multi-entity financial consolidation                  |
+| FIN-18 | Financial Risk Register       | Risk quantification, controls and mitigation          |
+| FIN-19 | Financial Analytics           | KPI, variance and management reporting                |
+| FIN-20 | Finance AI Agents             | Controlled automation and decision support            |
+
+### **3.0.2 Universal interaction principles**
+
+| Principle                | UX requirement                                                             | System behaviour                                |
+| ------------------------ | -------------------------------------------------------------------------- | ----------------------------------------------- |
+| Minimal interaction      | Avoid asking for information already available                             | Reuse existing records and integrations         |
+| Progressive disclosure   | Show essential information first                                           | Advanced fields appear when relevant            |
+| Entity awareness         | Every financial action operates within an entity context                   | Display entity and country prominently          |
+| Period awareness         | Financial records are period-specific                                      | Default to applicable open period               |
+| Plan separation          | Separate Plan, Current and Forecast                                        | Never overwrite one with another                |
+| Source traceability      | Every financial figure must have a source                                  | Support drill-down to transaction or assumption |
+| Evidence-based decisions | Material financial decisions require evidence                              | Link supporting documents                       |
+| Approval transparency    | Show who must act next                                                     | Display approver, stage and SLA                 |
+| Controlled modification  | Preserve approved financial records                                        | Version changes and retain history              |
+| AI accountability        | Distinguish AI recommendations from approved decisions                     | Human approval according to policy              |
+| Exception-driven UX      | Highlight exceptions rather than requiring manual inspection of everything | Prioritised action queues                       |
+| Cross-entity control     | Prevent accidental entity mixing                                           | Enforce entity and country permissions          |
+
+### **3.0.3 Standard screen layout**
+
+Every financial module should follow a consistent layout.
+
+| Screen zone        | Contents                                                       |
+| ------------------ | -------------------------------------------------------------- |
+| 1. Context header  | Organisation, country, legal entity, financial year and period |
+| 2. Summary         | Key financial indicators                                       |
+| 3. Primary actions | Create, import, submit, approve, reconcile or review           |
+| 4. Navigation      | Tabs, submodules and views                                     |
+| 5. Work area       | Data grid, transaction list, charts or forms                   |
+| 6. Exceptions      | Missing information, variance, risk and overdue actions        |
+| 7. Activity        | Comments, history, approvals and evidence                      |
+| 8. Action footer   | Save, submit, return, approve or cancel                        |
+
+**Universal interaction rule:** Every Create, Edit, Submit, Approve, Reject, Return, Reassign, Close and Reopen action must have a documented permission, validation, confirmation and audit outcome.
+
+# **3.1 UX-29 — Finance Command Centre**
+
+**Objective:** Provide a consolidated, actionable financial view across the entire MNC, with controlled drill-down to individual countries, legal entities, business units and financial records.
+
+**Primary users:** Group CFO, CFO, Finance Director, Financial Controller, Country Finance Head, Finance Manager.
+
+## **3.1.1 Screen layout**
+
+| Component               | Information displayed                                | Interaction                   |
+| ----------------------- | ---------------------------------------------------- | ----------------------------- |
+| Group selector          | Organisation / country / entity                      | Change reporting scope        |
+| Period selector         | Month, quarter, financial year                       | Change reporting period       |
+| Financial health        | Revenue, EBITDA, profit, cash, working capital       | Open detailed analysis        |
+| Budget performance      | Budget versus actual                                 | Open variance report          |
+| Forecast                | Current forecast versus approved plan                | Open forecast workspace       |
+| Liquidity               | Available cash, restricted cash, cash runway         | Open treasury                 |
+| Receivables             | AR, overdue, DSO, bad debt                           | Open collections              |
+| Payables                | AP, overdue, DPO                                     | Open payables                 |
+| Revenue assurance       | Leakage, unbilled revenue, billing exceptions        | Open revenue assurance        |
+| Credit risk             | Exposure, overdue concentration, high-risk customers | Open credit management        |
+| Financial risk          | Critical and high financial risks                    | Open risk register            |
+| Close status            | Entity close completion                              | Open close management         |
+| Compliance dependencies | Upcoming finance-related statutory obligations       | Open compliance module        |
+| AI insights             | Recommendations and anomaly alerts                   | Open evidence and explanation |
+| Pending approvals       | Payments, journals, budgets and other decisions      | Open approval inbox           |
+
+## **3.1.2 KPI specification**
+
+| KPI                 | Definition                                                                                      | Frequency        | Drill-down              |
+| ------------------- | ----------------------------------------------------------------------------------------------- | ---------------- | ----------------------- |
+| Revenue             | Recognised revenue for selected period                                                          | Daily / monthly  | Revenue ledger          |
+| Gross profit        | Revenue less cost of sales                                                                      | Monthly          | P&L                     |
+| Gross margin        | Gross profit / revenue                                                                          | Monthly          | Product / business unit |
+| EBITDA              | Operating earnings before interest, tax, depreciation and amortisation                          | Monthly          | Management accounts     |
+| Net profit          | Profit after applicable expenses and tax                                                        | Monthly          | P&L                     |
+| Operating cash flow | Cash generated from operations                                                                  | Monthly          | Cash flow               |
+| Available cash      | Unrestricted cash available under treasury policy                                               | Daily            | Bank accounts           |
+| Working capital     | Current operating assets less current operating liabilities, according to configured definition | Monthly          | Working capital         |
+| DSO                 | Average collection period                                                                       | Monthly          | AR ageing               |
+| DPO                 | Average supplier payment period                                                                 | Monthly          | AP ageing               |
+| Bad debt ratio      | Bad debt / defined receivables or revenue denominator                                           | Monthly          | ECL and write-offs      |
+| Customer retention  | Retained customers against defined cohort / measurement basis                                   | Monthly          | Customer analytics      |
+| Budget variance     | Actual less budget                                                                              | Monthly          | Budget line             |
+| Forecast accuracy   | Actual versus forecast                                                                          | Monthly          | Forecast version        |
+| Revenue leakage     | Identified revenue not correctly billed or recognised                                           | Daily / monthly  | Assurance exceptions    |
+| Cash runway         | Available liquidity divided by defined burn rate                                                | Weekly / monthly | Cash forecast           |
+
+All KPIs must have an approved calculation definition, reporting currency, time basis, data source and ownership.
+
+## **3.1.3 Dashboard interactions**
+
+| User action            | System response                         |
+| ---------------------- | --------------------------------------- |
+| Select group           | Display consolidated figures            |
+| Select country         | Display country-specific entities       |
+| Select entity          | Display standalone entity figures       |
+| Change period          | Recalculate period-dependent metrics    |
+| Click KPI              | Open detailed calculation               |
+| Click variance         | Show affected accounts and transactions |
+| Click alert            | Open underlying exception               |
+| Click pending approval | Open exact approval record              |
+| Export dashboard       | Generate permission-controlled snapshot |
+| Save dashboard         | Save personal or role-based layout      |
+
+## **3.1.4 Acceptance criteria**
+
+- Every KPI must be traceable to a calculation and source.
+- Consolidated and standalone figures must be clearly distinguished.
+- Restricted entities must not leak information through aggregated figures.
+- Dashboard filters must persist when moving between relevant screens.
+- Stale data must display its last refresh time.
+- A KPI must not display zero when its underlying data is missing; missing data must be distinguished from actual zero.
+
+# **3.2 UX-30 — Financial Plans: Plan, Current and Forecast**
+
+**Objective:** Establish three distinct financial representations across all entities and group reporting.
+
+| Financial view | Meaning                                           | Data source                                      | Modification                         |
+| -------------- | ------------------------------------------------- | ------------------------------------------------ | ------------------------------------ |
+| Plan           | Approved financial intention and target           | Approved budget / strategic plan                 | Controlled amendment                 |
+| Current        | Actual financial position and performance to date | Accounting, operational and approved source data | Transaction correction under control |
+| Forecast       | Expected future financial position                | Actuals to date plus assumptions and projections | Versioned forecast update            |
+
+## **3.2.1 Screen structure**
+
+| Component                | Description                                    |
+| ------------------------ | ---------------------------------------------- |
+| Plan selector            | Select approved plan version                   |
+| Current position         | Actual performance up to reporting cut-off     |
+| Forecast selector        | Select forecast version                        |
+| Period selector          | Monthly, quarterly or annual                   |
+| Dimension selector       | Entity, department, cost centre, business unit |
+| Financial statement view | P&L, balance sheet and cash flow               |
+| Variance view            | Plan versus Current and Forecast               |
+| Assumption panel         | Drivers and assumptions                        |
+| Commentary               | Owner explanations                             |
+| Approval history         | Version and approval records                   |
+
+## **3.2.2 Standard comparison grid**
+
+| Financial metric   | Plan | Current | Forecast | Variance to Plan |
+| ------------------ | ---- | ------- | -------- | ---------------- |
+| Revenue            | 100  | 45      | 110      | +10              |
+| Cost of sales      | 40   | 21      | 46       | +6               |
+| Gross profit       | 60   | 24      | 64       | +4               |
+| Operating expenses | 30   | 17      | 35       | +5               |
+| EBITDA             | 30   | 7       | 29       | -1               |
+| Net profit         | 20   | 4       | 18       | -2               |
+| Closing cash       | 25   | 18      | 15       | -10              |
+
+Illustrative indexed values; not actual company financial data.
+
+## **3.2.3 Interaction specifications**
+
+| Action           | Behaviour                                          |
+| ---------------- | -------------------------------------------------- |
+| Create Plan      | Create new draft plan                              |
+| Copy prior plan  | Copy assumptions and structure, not approvals      |
+| Import Plan      | Upload approved template                           |
+| Edit Plan        | Modify draft or authorised version                 |
+| Submit Plan      | Validate completeness and route for approval       |
+| Approve Plan     | Lock approved version                              |
+| Create Forecast  | Create forecast using actuals and assumptions      |
+| Refresh Current  | Retrieve latest validated actual data              |
+| Compare versions | Display differences between versions               |
+| Publish          | Make approved version available to permitted users |
+| Archive          | Preserve old versions as read-only                 |
+
+**Important:** Current actuals must never be manually overwritten through the planning interface.
+
+# **3.3 UX-31 — Budget Management**
+
+**Objective:** Manage budgets across group, country, legal entity, department, business unit, cost centre and project.
+
+## **3.3.1 Budget creation workflow**
+
+| Step | Screen / action     | User interaction                                 | System response             |
+| ---- | ------------------- | ------------------------------------------------ | --------------------------- |
+| 1    | Budget workspace    | Click Create Budget                              | Open creation wizard        |
+| 2    | Budget context      | Select entity, FY and currency                   | Load applicable structure   |
+| 3    | Budget type         | Select operating, CapEx, cash or project budget  | Load relevant template      |
+| 4    | Budget dimensions   | Select departments, cost centres and projects    | Load permitted dimensions   |
+| 5    | Historical baseline | Select previous actual / budget                  | Populate reference values   |
+| 6    | Assumptions         | Enter growth, inflation, salary and cost drivers | Calculate initial estimates |
+| 7    | Budget entry        | Edit line items                                  | Validate values             |
+| 8    | Resource allocation | Allocate staff, operational and capital costs    | Calculate totals            |
+| 9    | Scenario            | Select base, upside or downside                  | Generate scenario version   |
+| 10   | Review              | Check variance and completeness                  | Display validation          |
+| 11   | Submission          | Submit budget                                    | Route for approval          |
+| 12   | Approval            | Approver reviews and decides                     | Lock approved version       |
+| 13   | Publication         | Publish approved budget                          | Activate budget controls    |
+
+## **3.3.2 Budget categories**
+
+| Category           | Subcategory             | Required details                        |
+| ------------------ | ----------------------- | --------------------------------------- |
+| Revenue            | Product / service       | Volume, price, growth, discount         |
+| Revenue            | Customer / contract     | Contract value and expected recognition |
+| Direct costs       | Materials / delivery    | Quantity and unit cost                  |
+| Direct costs       | Outsourcing             | Vendor and contract assumptions         |
+| Payroll            | Salary                  | Headcount and salary                    |
+| Payroll            | Benefits                | Statutory and employee benefits         |
+| Payroll            | Recruitment             | New hires and recruitment costs         |
+| Operating expenses | Rent / facilities       | Fixed and variable expenses             |
+| Operating expenses | Technology              | Software, licences and infrastructure   |
+| Operating expenses | Marketing               | Campaign and acquisition expenditure    |
+| Operating expenses | Professional fees       | Legal, audit and advisory               |
+| CapEx              | Equipment               | Asset cost and useful life              |
+| CapEx              | Infrastructure          | Capital expenditure plan                |
+| Finance costs      | Interest                | Facility and borrowing assumptions      |
+| Tax                | Direct and indirect tax | Applicable tax assumptions              |
+| Working capital    | Receivables             | Collection assumptions                  |
+| Working capital    | Payables                | Supplier credit assumptions             |
+| Working capital    | Inventory               | Stock requirements                      |
+| Cash               | Funding                 | Equity, debt and other funding          |
+| Contingency        | Reserve                 | Risk-based allocation                   |
+
+## **3.3.3 Budget input data model**
+
+| Field                | Type                   | Required         |
+| -------------------- | ---------------------- | ---------------- |
+| Budget ID            | System-generated       | Yes              |
+| Budget version       | Version reference      | Yes              |
+| Entity               | Entity reference       | Yes              |
+| Financial year       | Period reference       | Yes              |
+| Budget type          | Controlled category    | Yes              |
+| Account code         | CoA reference          | Yes              |
+| Department           | Dimension              | As applicable    |
+| Cost centre          | Dimension              | As applicable    |
+| Project              | Dimension              | As applicable    |
+| Period               | Month / quarter / year | Yes              |
+| Quantity             | Decimal                | Where relevant   |
+| Unit cost            | Decimal                | Where relevant   |
+| Budget amount        | Monetary               | Yes              |
+| Currency             | ISO currency           | Yes              |
+| Assumption reference | Reference              | Where applicable |
+| Owner                | User reference         | Yes              |
+| Evidence             | Document reference     | Where required   |
+| Status               | Workflow state         | Yes              |
+
+## **3.3.4 Budget controls**
+
+| Control                | Required behaviour                                                                     |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| Budget threshold       | Alert when expenditure approaches limit                                                |
+| Budget overrun         | Escalate according to DoA                                                              |
+| Unbudgeted expenditure | Apply separate approval route                                                          |
+| Budget transfer        | Require transfer reason and authority                                                  |
+| Budget revision        | Create a new version                                                                   |
+| CapEx approval         | Apply capital expenditure approval matrix                                              |
+| Department allocation  | Prevent unauthorised cross-department transfers                                        |
+| Budget utilisation     | Calculate from approved actual commitments and postings according to configured policy |
+| Forecast variance      | Highlight expected overruns                                                            |
+| Annual rollover        | Carry forward only permitted balances and assumptions                                  |
+
+## **3.3.5 Budget dashboard**
+
+| KPI                    | Calculation / display                          |
+| ---------------------- | ---------------------------------------------- |
+| Approved budget        | Latest approved baseline                       |
+| Actual expenditure     | Posted actual expenses                         |
+| Committed expenditure  | Approved commitments not yet posted            |
+| Available budget       | Budget less actual and applicable commitments  |
+| Budget utilisation     | Actual and commitments relative to budget      |
+| Forecast expenditure   | Expected full-period expenditure               |
+| Overrun amount         | Forecast expenditure less approved budget      |
+| Unbudgeted expenditure | Expenditure without approved budget allocation |
+
+# **3.4 UX-32 — Financial Planning, Forecasting and Valuation**
+
+**Objective:** Enable financial planning at operational, entity and group levels with monthly, annual and long-range projections.
+
+## **3.4.1 Forecast horizons**
+
+| Horizon             | Frequency                    | Purpose                                 |
+| ------------------- | ---------------------------- | --------------------------------------- |
+| 1 year              | Month-on-month               | Operational and liquidity planning      |
+| 3 years             | Year-on-year                 | Business growth and investment planning |
+| 5 years             | Year-on-year                 | Strategic and enterprise value planning |
+| Rolling 13 weeks    | Weekly                       | Treasury and working capital            |
+| 24 months           | Monthly                      | Medium-term financial planning          |
+| Financial statement | Monthly / quarterly / annual | P&L, balance sheet and cash flow        |
+
+## **3.4.2 Financial planning models**
+
+The platform should provide a model library with configurable templates.
+
+| Model                                  | Purpose                                                | Primary drivers                                |
+| -------------------------------------- | ------------------------------------------------------ | ---------------------------------------------- |
+| 1. Driver-based financial model        | Build financial projections from operational variables | Volume, price, headcount, capacity             |
+| 2. Three-statement model               | Integrated P&L, balance sheet and cash flow            | Revenue, costs, assets, liabilities            |
+| 3. Bottom-up operating model           | Forecast from individual business units                | Customers, products, teams                     |
+| 4. Top-down strategic model            | Translate strategic targets into financial goals       | Market size, growth, share                     |
+| 5. Zero-based budgeting                | Rejustify each expenditure                             | Activity and resource requirement              |
+| 6. Rolling forecast model              | Continuously update future periods                     | Actuals, run rate and assumptions              |
+| 7. Scenario and sensitivity model      | Evaluate alternative outcomes                          | Growth, price, costs, churn                    |
+| 8. Cash-flow and working capital model | Assess liquidity and funding needs                     | DSO, DPO, DIO, cash cycles                     |
+| 9. Valuation model                     | Estimate enterprise and equity value                   | DCF, multiples, WACC and cash flows            |
+| 10. Integrated risk-adjusted model     | Evaluate downside and probability-weighted outcomes    | Risk factors, probabilities and loss estimates |
+
+## **3.4.3 Forecast creation screen**
+
+| Section             | Fields / interaction                              |
+| ------------------- | ------------------------------------------------- |
+| Forecast identity   | Name, version, entity, owner                      |
+| Forecast period     | Start, end and frequency                          |
+| Forecast method     | Driver-based, run-rate, bottom-up or top-down     |
+| Actuals cut-off     | Last validated actual period                      |
+| Revenue assumptions | Volume, price, churn, retention and new customers |
+| Cost assumptions    | Variable, fixed and inflation                     |
+| Headcount           | Existing staff, recruitment and attrition         |
+| Working capital     | DSO, DPO, DIO and collection assumptions          |
+| CapEx               | Investment, depreciation and useful life          |
+| Financing           | Debt, equity, interest and repayments             |
+| Tax                 | Applicable effective and statutory assumptions    |
+| Cash                | Opening cash, inflows and outflows                |
+| Scenarios           | Base, upside, downside and custom                 |
+| Review              | Variance, sensitivity and validation              |
+| Approval            | Owner, reviewer and approver                      |
+
+## **3.4.4 Scenario planning**
+
+| Scenario        | Description                      | Typical parameters                                 |
+| --------------- | -------------------------------- | -------------------------------------------------- |
+| Base            | Most probable operating outlook  | Approved assumptions                               |
+| Upside          | Growth outperforms expectations  | Higher volume, retention and pricing               |
+| Downside        | Performance deteriorates         | Lower revenue, delayed collections                 |
+| Severe downside | Combined adverse conditions      | Revenue contraction, bad debt and funding pressure |
+| Expansion       | Business scales into new markets | CapEx, headcount and market entry                  |
+| Contraction     | Business reduces operations      | Lower headcount and operating costs                |
+| Acquisition     | Business acquires another entity | Purchase price, integration and synergies          |
+| Funding stress  | Financing unavailable or delayed | Reduced facilities and higher cost of capital      |
+| Custom          | User-defined scenario            | Editable assumptions                               |
+
+### **Scenario screen interactions**
+
+| Action            | Result                                             |
+| ----------------- | -------------------------------------------------- |
+| Create scenario   | Duplicate baseline assumptions into a new scenario |
+| Edit driver       | Recalculate affected outputs                       |
+| Compare scenarios | Show P&L, balance sheet and cash differences       |
+| Run sensitivity   | Calculate impact of selected parameter changes     |
+| Run stress test   | Evaluate predefined adverse conditions             |
+| Save scenario     | Preserve assumptions and version                   |
+| Submit for review | Route to authorised reviewer                       |
+| Approve forecast  | Approve the exact forecast version                 |
+| Archive           | Preserve historical forecast                       |
+
+## **3.4.5 Variance and trigger management**
+
+| Trigger              | Default configurable condition               | System response                   |
+| -------------------- | -------------------------------------------- | --------------------------------- |
+| Revenue variance     | Actual / forecast deviation exceeds X%       | Create variance alert             |
+| Cost variance        | Expense exceeds approved threshold           | Create cost exception             |
+| EBITDA deterioration | Margin falls below threshold                 | Escalate to CFO                   |
+| Bad debt             | Bad debt ratio rises materially              | Trigger credit review             |
+| Customer retention   | Retention falls below threshold              | Trigger revenue risk assessment   |
+| DSO                  | Collection period increases beyond threshold | Trigger collections review        |
+| DPO                  | Payment period deviates from policy          | Trigger supplier liquidity review |
+| Cash balance         | Forecast falls below reserve                 | Trigger treasury stress workflow  |
+| Working capital      | Working capital deteriorates                 | Trigger cash optimisation         |
+| Headcount            | Staff costs exceed budget                    | Trigger workforce-cost review     |
+| CapEx                | Project overrun exceeds threshold            | Trigger investment approval       |
+| Debt covenant        | Headroom falls below limit                   | Trigger lender risk escalation    |
+
+Thresholds must be configurable by entity, business unit, KPI and severity. The platform must not assume that one universal X% threshold is appropriate.
+
+## **3.4.6 Valuation workspace**
+
+| Valuation method            | Required inputs                           | Outputs                     |
+| --------------------------- | ----------------------------------------- | --------------------------- |
+| Discounted Cash Flow        | Forecast FCF, WACC, terminal growth       | Enterprise value            |
+| Comparable companies        | Peer financials, trading multiples        | Implied value range         |
+| Precedent transactions      | Transaction multiples and deal data       | Transaction-based valuation |
+| Asset-based                 | Asset values and liabilities              | Net asset value             |
+| Earnings multiple           | Normalised EBITDA / earnings and multiple | Indicative value            |
+| Scenario-weighted valuation | Probability-weighted scenarios            | Expected valuation range    |
+
+All valuations must display assumptions, methodology, source data date, sensitivity and limitations.
+
+# **3.5 UX-33 — Revenue Operations (RevOps)**
+
+**Objective:** Connect commercial activity, contracts, delivery, billing, collections and recognised revenue.
+
+## **3.5.1 RevOps lifecycle**
+
+| Stage | Activity                    | System record              |
+| ----- | --------------------------- | -------------------------- |
+| 1     | Lead / opportunity creation | CRM opportunity            |
+| 2     | Opportunity qualification   | Pipeline assessment        |
+| 3     | Commercial approval         | Deal approval              |
+| 4     | Contract execution          | Contract record            |
+| 5     | Customer onboarding         | Customer profile           |
+| 6     | Product / service delivery  | Delivery record            |
+| 7     | Billing trigger             | Billing instruction        |
+| 8     | Invoice generation          | Customer invoice           |
+| 9     | Revenue recognition         | Revenue schedule / journal |
+| 10    | Collection                  | Receipt and allocation     |
+| 11    | Customer reconciliation     | Account statement          |
+| 12    | Renewal / expansion         | Renewal opportunity        |
+
+## **3.5.2 RevOps dashboard**
+
+| KPI                          | Purpose                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------- |
+| Pipeline value               | Potential revenue                                                                             |
+| Weighted pipeline            | Probability-adjusted pipeline                                                                 |
+| Bookings                     | Contracted commercial value                                                                   |
+| Contracted recurring revenue | Contract-based recurring revenue                                                              |
+| MRR                          | Monthly recurring revenue                                                                     |
+| ARR                          | Annual recurring revenue                                                                      |
+| Revenue recognised           | Accounting revenue                                                                            |
+| Revenue billed               | Invoiced revenue                                                                              |
+| Unbilled revenue             | Earned but not billed, where applicable                                                       |
+| Deferred revenue             | Billed / received amounts not yet recognised as revenue under applicable accounting treatment |
+| Renewal rate                 | Customer contract renewal                                                                     |
+| Churn                        | Lost customers / revenue                                                                      |
+| Expansion revenue            | Existing customer growth                                                                      |
+| Collection efficiency        | Cash collected relative to eligible amounts due                                               |
+
+Each metric must have a defined basis. For example, bookings, ARR, MRR, billings and recognised revenue must not be presented as interchangeable measures.
+
+## **3.5.3 RevOps exception queue**
+
+| Exception                | Detection                           | Action                               |
+| ------------------------ | ----------------------------------- | ------------------------------------ |
+| Contract not signed      | Missing executed agreement          | Hold billing approval where required |
+| Delivery without billing | Delivery record without invoice     | Investigate unbilled value           |
+| Invoice without contract | Missing commercial evidence         | Request validation                   |
+| Incorrect pricing        | Invoice differs from approved terms | Generate correction workflow         |
+| Missing renewal          | Contract nearing expiry             | Notify commercial owner              |
+| Revenue not recognised   | Missing accounting schedule         | Create review task                   |
+| Unallocated receipt      | Cash received without allocation    | Assign to AR team                    |
+| Customer churn risk      | Retention deterioration             | Trigger account review               |
+
+# **3.6 UX-34 — Revenue Assurance**
+
+**Objective:** Ensure revenue completeness, accuracy, correct pricing, billing and accounting treatment.
+
+### **Revenue assurance control matrix**
+
+| Control               | Data comparison                           | Exception                  |
+| --------------------- | ----------------------------------------- | -------------------------- |
+| Contract-to-billing   | Contract versus invoice                   | Underbilling / overbilling |
+| Delivery-to-billing   | Delivery versus invoice                   | Unbilled service           |
+| Pricing assurance     | Contract price versus billed price        | Price discrepancy          |
+| Quantity assurance    | Delivered versus invoiced quantity        | Quantity mismatch          |
+| Discount assurance    | Approved versus applied discount          | Unauthorised discount      |
+| Renewal assurance     | Active contract versus renewal status     | Missed renewal             |
+| Revenue cut-off       | Delivery period versus recognition period | Incorrect period           |
+| Deferred revenue      | Contract billing versus recognition       | Misstatement risk          |
+| Credit note assurance | Credit note versus approval               | Unauthorised adjustment    |
+| Tax assurance         | Applicable tax treatment versus invoice   | Tax exception              |
+
+### **Screen specification**
+
+| Screen area            | Content                                        |
+| ---------------------- | ---------------------------------------------- |
+| Assurance overview     | Total revenue under monitoring                 |
+| Leakage dashboard      | Potential revenue leakage                      |
+| Contract exceptions    | Commercial deviations                          |
+| Billing exceptions     | Invoice discrepancies                          |
+| Recognition exceptions | Accounting treatment issues                    |
+| Customer exceptions    | Customer-specific anomalies                    |
+| Investigation queue    | Assigned issues                                |
+| Recovery tracker       | Amount recovered / corrected                   |
+| Evidence               | Contract, invoice, delivery and approval       |
+| Analytics              | Leakage by customer, product and business unit |
+
+### **Exception record**
+
+| Field               | Requirement                                             |
+| ------------------- | ------------------------------------------------------- |
+| Exception ID        | Unique                                                  |
+| Customer / contract | Required reference                                      |
+| Entity              | Required                                                |
+| Financial period    | Required                                                |
+| Exception category  | Controlled classification                               |
+| Expected value      | Calculated / evidenced                                  |
+| Actual value        | Source value                                            |
+| Difference          | Calculated                                              |
+| Potential impact    | Estimated monetary impact                               |
+| Confidence          | Evidence-based                                          |
+| Owner               | Assigned                                                |
+| Root cause          | Required before closure                                 |
+| Corrective action   | Required                                                |
+| Recovery status     | Open, under investigation, corrected, recovered, closed |
+| Approval            | Required for write-off or material closure              |
+
+# **3.7 UX-35 — Receivables Management**
+
+**Objective:** Manage the full lifecycle of customer invoices, outstanding balances, credit notes, adjustments, customer statements and collections handoff.
+
+## **3.7.1 Receivables dashboard**
+
+| KPI              | Description                      |
+| ---------------- | -------------------------------- |
+| Total AR         | Outstanding customer receivables |
+| Current AR       | Not yet overdue                  |
+| Overdue AR       | Outstanding past due date        |
+| 0–30 days        | Ageing bucket                    |
+| 31–60 days       | Ageing bucket                    |
+| 61–90 days       | Ageing bucket                    |
+| Above 90 days    | Ageing bucket                    |
+| DSO              | Collection period                |
+| Disputed AR      | Amount under dispute             |
+| Unallocated cash | Receipts not allocated           |
+| ECL provision    | Expected credit loss provision   |
+| Write-offs       | Approved bad debt write-offs     |
+
+## **3.7.2 Invoice management**
+
+| Screen           | User interaction       | System behaviour                        |
+| ---------------- | ---------------------- | --------------------------------------- |
+| Invoice list     | Filter and search      | Display permission-scoped invoices      |
+| Invoice creation | Enter / import invoice | Validate customer and tax data          |
+| Invoice detail   | View full invoice      | Show contract and delivery links        |
+| Approval         | Submit for review      | Apply invoice approval rules            |
+| Dispatch         | Issue invoice          | Record issue date and delivery evidence |
+| Credit note      | Create adjustment      | Link original invoice and approval      |
+| Allocation       | Allocate receipt       | Recalculate outstanding balance         |
+| Dispute          | Raise dispute          | Open case and assign owner              |
+
+### **Invoice data fields**
+
+| Field                   | Required         |
+| ----------------------- | ---------------- |
+| Invoice ID              | Yes              |
+| Legal entity            | Yes              |
+| Customer                | Yes              |
+| Invoice number          | Yes              |
+| Invoice date            | Yes              |
+| Due date                | Yes              |
+| Currency                | Yes              |
+| Contract reference      | Where applicable |
+| Purchase order          | Where applicable |
+| Tax identification      | As applicable    |
+| Tax code / rate         | As applicable    |
+| Line item               | Yes              |
+| Quantity and price      | Where relevant   |
+| Discount                | Where applicable |
+| Tax amount              | As applicable    |
+| Gross amount            | Yes              |
+| Net amount              | Yes              |
+| Revenue account mapping | Yes              |
+| Supporting evidence     | As required      |
+| Status                  | Yes              |
+
+# **3.8 UX-36 — Collections Management and Future Collection Forecast**
+
+**Objective:** Manage collections as an operational workflow while forecasting the timing and probability of future cash receipts.
+
+## **3.8.1 Collections dashboard**
+
+| KPI                      | Definition                                     |
+| ------------------------ | ---------------------------------------------- |
+| Total outstanding        | Total unpaid AR                                |
+| Due today                | Amount due on current date                     |
+| Overdue amount           | Amount past due                                |
+| Expected collections     | Predicted receipts for selected period         |
+| Collection achievement   | Actual receipts versus target                  |
+| Promise-to-pay value     | Customer commitments                           |
+| Broken promises          | Commitments not fulfilled                      |
+| Collection effectiveness | Cash collected against eligible overdue amount |
+| Disputed balance         | Amount under dispute                           |
+| High-risk customers      | Customers exceeding risk thresholds            |
+
+## **3.8.2 Collections workbench**
+
+| Column                 | Description                 |
+| ---------------------- | --------------------------- |
+| Customer               | Customer name               |
+| Invoice                | Invoice reference           |
+| Outstanding            | Remaining amount            |
+| Due date               | Contractual due date        |
+| Days overdue           | Calculated                  |
+| Risk classification    | Credit risk category        |
+| Predicted payment date | Model-estimated date        |
+| Collection probability | Model-estimated probability |
+| Expected receipt       | Expected amount and period  |
+| Collection owner       | Assigned employee           |
+| Last interaction       | Last contact                |
+| Next action            | Follow-up task              |
+| Status                 | Collection workflow state   |
+
+## **3.8.3 Collection workflow**
+
+`Invoice issued → Due notification → Reminder → Follow-up → Promise to pay → Payment monitoring → Receipt allocation → Reconciliation → Closure`
+
+Exception paths:
+
+- Customer dispute.
+- Broken promise to pay.
+- Credit hold.
+- Legal escalation.
+- Payment plan.
+- Write-off request.
+- Insolvency / recovery proceedings.
+
+## **3.8.4 Future collection prediction**
+
+| Input                    | Purpose                         |
+| ------------------------ | ------------------------------- |
+| Invoice due date         | Contractual baseline            |
+| Customer payment history | Historical payment behaviour    |
+| Invoice amount           | Exposure                        |
+| Customer risk score      | Probability adjustment          |
+| Dispute status           | Collection delay                |
+| Payment terms            | Contractual timing              |
+| Promise-to-pay history   | Customer commitment reliability |
+| Seasonality              | Historical timing patterns      |
+| Customer retention       | Relationship risk               |
+| Macroeconomic conditions | External risk, where relevant   |
+
+**Required model outputs**
+
+- Predicted collection date.
+- Expected collection amount.
+- Probability of collection.
+- Probability of delay.
+- Probability of default.
+- Confidence / data-quality indicator.
+- Model version.
+- Key influencing factors.
+
+Predicted collections must remain forecasts and must never be treated as realised cash.
+
+## **3.8.5 Collection approval controls**
+
+| Action                    | Approval requirement          |
+| ------------------------- | ----------------------------- |
+| Change payment terms      | Credit / commercial authority |
+| Offer settlement discount | Delegated financial authority |
+| Approve payment plan      | Credit authority              |
+| Suspend customer credit   | Configured authority          |
+| Release credit hold       | Configured authority          |
+| Write off debt            | DoA and accounting policy     |
+| Escalate legal recovery   | Legal and finance workflow    |
+
+# **3.9 UX-37 — Credit Risk Evaluation**
+
+**Objective:** Assess customer creditworthiness, monitor credit exposure and manage credit limits.
+
+## **3.9.1 Credit assessment screen**
+
+| Section               | Information                                      |
+| --------------------- | ------------------------------------------------ |
+| Customer profile      | Legal identity and business details              |
+| Financial information | Financial statements, turnover and profitability |
+| Payment behaviour     | Historical delays and defaults                   |
+| Existing exposure     | Outstanding AR and commitments                   |
+| Credit history        | Historical limits and decisions                  |
+| Risk indicators       | Concentration, industry and external factors     |
+| Credit score          | Model-generated or policy-calculated score       |
+| Recommended limit     | Proposed credit limit                            |
+| Review                | Evidence and reviewer comments                   |
+| Approval              | Authorised decision                              |
+
+## **3.9.2 Credit scoring model**
+
+The platform should support configurable weighted scorecards rather than hard-coded universal scores.
+
+| Assessment factor           | Example weight |
+| --------------------------- | -------------- |
+| Financial strength          | 25%            |
+| Payment history             | 20%            |
+| Existing exposure           | 15%            |
+| Business stability          | 10%            |
+| Industry risk               | 10%            |
+| Customer concentration      | 5%             |
+| External credit information | 10%            |
+| Qualitative risk factors    | 5%             |
+| **Total**                   | **100%**       |
+
+Illustrative weights only; the organisation must approve its credit policy and scoring methodology.
+
+## **3.9.3 Credit risk outputs**
+
+| Output                 | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| Credit score           | Weighted assessment                             |
+| Risk band              | Low, moderate, high, critical                   |
+| Approved credit limit  | Authorised amount                               |
+| Current exposure       | Existing receivables and applicable commitments |
+| Available credit       | Limit less eligible exposure                    |
+| Probability of default | Model estimate                                  |
+| Expected credit loss   | Applicable impairment estimate                  |
+| Review date            | Next scheduled review                           |
+| Credit decision        | Approve, reject, conditional, escalate          |
+
+## **3.9.4 Credit workflow**
+
+`Customer intake → Data verification → Financial assessment → Exposure calculation → Risk scoring → Recommendation → Review → Approval → Credit limit activation → Continuous monitoring`
+
+### **Trigger-based reassessment**
+
+| Trigger                                  | Action                                   |
+| ---------------------------------------- | ---------------------------------------- |
+| Bad debt exceeds threshold               | Reassess customer                        |
+| Payment delays increase                  | Review credit terms                      |
+| Customer financial position deteriorates | Trigger financial review                 |
+| Exposure exceeds limit                   | Restrict additional credit as configured |
+| Customer retention falls materially      | Review commercial and credit exposure    |
+| Insolvency signal                        | Immediate high-priority assessment       |
+| Credit expiry                            | Request updated assessment               |
+
+# **3.10 UX-38 — Accounts Payable**
+
+**Objective:** Capture, validate, approve and account for supplier invoices and other liabilities.
+
+## **3.10.1 AP dashboard**
+
+| KPI                  | Description                           |
+| -------------------- | ------------------------------------- |
+| Total AP             | Outstanding supplier liabilities      |
+| Due this week        | Near-term payment obligations         |
+| Overdue AP           | Past-due liabilities                  |
+| Unprocessed invoices | Awaiting capture / validation         |
+| Pending approvals    | Invoices awaiting approval            |
+| Unmatched invoices   | Missing PO / receipt match            |
+| Duplicate alerts     | Potential duplicate supplier invoices |
+| Unbilled liabilities | Identified expenses not yet invoiced  |
+| Payment forecast     | Projected outgoing cash               |
+
+## **3.10.2 Invoice processing workflow**
+
+`Invoice received → OCR / extraction → Supplier verification → Duplicate check → PO / receipt matching → Accounting and tax validation → Approval → Posting → Payment scheduling`
+
+## **3.10.3 AP invoice data fields**
+
+| Field                   | Requirement       |
+| ----------------------- | ----------------- |
+| Supplier ID             | Mandatory         |
+| Supplier invoice number | Mandatory         |
+| Invoice date            | Mandatory         |
+| Due date                | Mandatory         |
+| Legal entity            | Mandatory         |
+| Currency                | Mandatory         |
+| PO reference            | Conditional       |
+| GRN / service receipt   | Conditional       |
+| Invoice amount          | Mandatory         |
+| Tax amount              | Applicable        |
+| TDS / withholding       | Applicable        |
+| Cost centre             | As required       |
+| GL account              | Mandatory         |
+| Payment terms           | Mandatory         |
+| Supporting file         | Mandatory         |
+| Duplicate status        | Calculated        |
+| Approval status         | System-controlled |
+
+## **3.10.4 Matching and validation**
+
+| Validation        | System behaviour                                        |
+| ----------------- | ------------------------------------------------------- |
+| Two-way match     | Compare PO and invoice                                  |
+| Three-way match   | Compare PO, receipt and invoice                         |
+| Supplier identity | Validate registered supplier                            |
+| Duplicate invoice | Check supplier, number, date and amount                 |
+| Price variance    | Compare with approved PO                                |
+| Quantity variance | Compare with receipt                                    |
+| Tax validation    | Validate applicable treatment                           |
+| Budget check      | Check available budget where policy requires            |
+| Bank verification | Verify supplier bank details through controlled process |
+| Approval          | Route based on entity, amount and category              |
+
+# **3.11 UX-39 — Payment Management and Approval Centre**
+
+**Objective:** Establish one central workflow for all financial payment approvals, regardless of whether payments originate inside the platform or are discovered through ingestion.
+
+This is a critical cross-functional component of the MNC system.
+
+## **3.11.1 Payment sources**
+
+| Source             | Example                               | Treatment                                       |
+| ------------------ | ------------------------------------- | ----------------------------------------------- |
+| Accounts payable   | Supplier invoice                      | Create payment request                          |
+| Payroll            | Salary and benefits                   | Controlled batch payment                        |
+| Tax                | GST, TDS and other statutory payments | Statutory payment workflow                      |
+| Treasury           | Loan repayment and interest           | Treasury approval                               |
+| CapEx              | Equipment / asset purchase            | Capital approval                                |
+| Department expense | Reimbursement and operating expense   | Expense approval                                |
+| Procurement        | PO-based payment                      | Procurement-linked approval                     |
+| Intercompany       | Group transfer                        | Both entity references                          |
+| Banking ingestion  | Payment visible in bank statement     | Create payment evidence / reconciliation record |
+| ERP ingestion      | Existing payment instruction          | Import and match                                |
+| Manual record      | Payment made outside platform         | Capture with evidence and reconciliation status |
+
+**Important distinction:** An ingested completed payment is recorded and reconciled; it must not be treated as a newly initiated payment requiring duplicate execution.
+
+## **3.11.2 Payment centre dashboard**
+
+| KPI                    | Description                     |
+| ---------------------- | ------------------------------- |
+| Total payment requests | Number of payment requests      |
+| Awaiting approval      | Pending decisions               |
+| Approved               | Approved but not executed       |
+| Scheduled              | Future-dated payments           |
+| Processing             | Submitted to bank               |
+| Executed               | Confirmed successful payments   |
+| Failed                 | Bank-declined or failed         |
+| Unknown status         | Awaiting execution confirmation |
+| Returned               | Returned / reversed payment     |
+| Unreconciled           | Bank and ledger mismatch        |
+| Payment value          | Aggregate amount by currency    |
+
+## **3.11.3 Payment initiation screen**
+
+| Section          | Fields                                    |
+| ---------------- | ----------------------------------------- |
+| Entity           | Legal entity                              |
+| Payment type     | Supplier, payroll, tax, treasury, expense |
+| Beneficiary      | Verified beneficiary                      |
+| Bank account     | Approved source account                   |
+| Amount           | Payment amount                            |
+| Currency         | Payment currency                          |
+| Payment date     | Requested date                            |
+| Invoice / source | Source transaction reference              |
+| Cost centre      | Financial dimension                       |
+| Purpose          | Payment narration                         |
+| Attachments      | Invoice, approval, supporting evidence    |
+| Priority         | Normal / urgent, subject to policy        |
+| Approval route   | Automatically determined                  |
+| Initiator        | Authenticated user                        |
+
+## **3.11.4 Payment approval matrix**
+
+| Payment category            | Approval basis          | Typical control                          |
+| --------------------------- | ----------------------- | ---------------------------------------- |
+| Routine supplier payment    | Amount and DoA          | Budget and invoice validation            |
+| High-value supplier payment | Higher authority        | Dual approval                            |
+| Payroll                     | Payroll batch total     | Payroll and bank verification            |
+| Statutory payment           | Tax obligation          | Tax calculation and authorisation        |
+| CapEx                       | Approved project budget | CapEx DoA                                |
+| Intercompany                | Both entities           | Counterparty validation                  |
+| Foreign currency            | FX and treasury policy  | Rate and settlement validation           |
+| Emergency payment           | Exceptional authority   | Documented justification and post-review |
+
+Exact monetary limits must be configured from the approved delegation-of-authority register, not embedded in the interface.
+
+## **3.11.5 Payment state machine**
+
+| State            | Meaning                            | Permitted next states                          |
+| ---------------- | ---------------------------------- | ---------------------------------------------- |
+| Draft            | Created but not submitted          | Submitted, cancelled                           |
+| Submitted        | Awaiting validation / routing      | Pending approval, rejected                     |
+| Pending approval | Awaiting approver                  | Approved, returned, rejected                   |
+| Returned         | Correction requested               | Draft, resubmitted                             |
+| Approved         | Approved for execution             | Scheduled, processing, cancelled under control |
+| Scheduled        | Awaiting execution date            | Processing, cancelled under control            |
+| Processing       | Sent for execution                 | Executed, failed, unknown                      |
+| Unknown          | Execution confirmation unavailable | Executed, failed, investigation                |
+| Executed         | Confirmed successful               | Reconciled, exception                          |
+| Failed           | Execution unsuccessful             | Corrected and resubmitted                      |
+| Returned by bank | Payment returned                   | Investigation, replacement workflow            |
+| Reconciled       | Bank and ledger evidence matched   | Closed                                         |
+| Cancelled        | Controlled cancellation            | Terminal                                       |
+
+## **3.11.6 Mandatory payment controls**
+
+- The initiator cannot approve their own payment where segregation rules prohibit it.
+- Beneficiary changes after approval invalidate affected approval.
+- Duplicate payment detection must run before execution.
+- Payment execution must use idempotency controls.
+- An unknown bank status must not cause blind resubmission.
+- Every approval must reference the exact payment version.
+- Manual payments must be recorded with source evidence.
+- Bank-confirmed execution must be reconciled to the ledger.
+- Payment cancellation must preserve the original record.
+- Emergency exceptions must be documented and reviewed.
+
+# **3.12 UX-40 — Treasury and Cash Management**
+
+**Objective:** Provide a complete group and entity-level treasury workspace.
+
+## **3.12.1 Treasury dashboard**
+
+| KPI                | Description                           |
+| ------------------ | ------------------------------------- |
+| Total cash         | All reported cash balances            |
+| Available cash     | Unrestricted available balances       |
+| Restricted cash    | Cash subject to restriction           |
+| Pledged cash       | Cash under lien / collateral          |
+| Cash equivalents   | Qualifying cash equivalents           |
+| Net debt           | Debt less defined eligible cash       |
+| Undrawn facilities | Available committed financing         |
+| Cash runway        | Available liquidity relative to burn  |
+| Forecast shortfall | Projected funding gap                 |
+| Covenant headroom  | Available financial covenant capacity |
+
+## **3.12.2 Bank account register**
+
+| Field                 | Requirement                          |
+| --------------------- | ------------------------------------ |
+| Account ID            | Unique                               |
+| Legal entity          | Mandatory                            |
+| Bank and branch       | Mandatory                            |
+| Country               | Mandatory                            |
+| Account holder        | Mandatory                            |
+| Account number / IBAN | Securely stored and masked           |
+| Account type          | Current, savings, escrow, loan, etc. |
+| Currency              | Mandatory                            |
+| Account purpose       | Mandatory                            |
+| Signatories           | Controlled register                  |
+| Mandate reference     | Evidence                             |
+| Bank connectivity     | Connection status                    |
+| Reconciliation status | Current status                       |
+| Restriction / lien    | Classification                       |
+| Opening date          | Mandatory                            |
+| Closure date          | Conditional                          |
+
+### **Account actions**
+
+| Action             | Behaviour                                   |
+| ------------------ | ------------------------------------------- |
+| Add account        | Create draft bank record                    |
+| Verify             | Submit bank verification                    |
+| Connect            | Establish supported bank feed               |
+| Upload statement   | Import and validate                         |
+| View mandate       | Open authorised document                    |
+| Change signatories | Initiate mandate-change workflow            |
+| Suspend            | Restrict further use                        |
+| Close              | Controlled closure and final reconciliation |
+
+## **3.12.3 Cash forecast**
+
+**Default view:** 13-week cash forecast, with daily, weekly, monthly and annual alternatives.
+
+| Cash flow category   | Source                           |
+| -------------------- | -------------------------------- |
+| Opening cash         | Reconciled bank and cash records |
+| Customer collections | AR and collection forecast       |
+| Supplier payments    | AP and payment schedules         |
+| Payroll              | Payroll schedule                 |
+| Taxes                | Tax calendar and obligations     |
+| Debt service         | Facility register                |
+| Interest             | Borrowing schedules              |
+| CapEx                | Approved project plans           |
+| Intercompany         | Intercompany schedules           |
+| FX settlements       | Treasury records                 |
+| Funding drawdowns    | Approved facility assumptions    |
+| Other movements      | Documented forecast inputs       |
+
+Calculation:
+
+\\[ Closing\ Cash = Opening\ Cash + Inflows - Outflows \\]
+
+## **3.12.4 Liquidity and stress testing**
+
+| Stress scenario            | Configurable shock                        |
+| -------------------------- | ----------------------------------------- |
+| Collection delay           | 15, 30, 60 days                           |
+| Customer default           | Selected customer or exposure             |
+| Revenue decline            | 10%, 20%, 30% or custom                   |
+| Bad debt increase          | Defined percentage increase               |
+| Customer retention decline | Defined percentage decline                |
+| Margin compression         | Gross margin reduction                    |
+| Opex increase              | Cost inflation / expense shock            |
+| Interest increase          | Benchmark rate shock                      |
+| FX movement                | Currency appreciation / depreciation      |
+| Facility withdrawal        | Partial or full loss of availability      |
+| CapEx overrun              | Additional capital outflow                |
+| Combined stress            | Multiple simultaneous adverse assumptions |
+
+### **Stress-test outputs**
+
+- Minimum cash balance.
+- Date of minimum cash.
+- First reserve breach.
+- Total liquidity shortfall.
+- Funding requirement.
+- Cash runway.
+- Covenant headroom.
+- Mitigation action.
+- Estimated mitigation cost.
+- Residual risk after mitigation.
+
+## **3.12.5 Debt and facility register**
+
+| Field              | Description                                 |
+| ------------------ | ------------------------------------------- |
+| Facility ID        | Unique                                      |
+| Lender             | Financial institution / counterparty        |
+| Borrowing entity   | Legal entity                                |
+| Facility type      | Term loan, overdraft, working capital, etc. |
+| Currency           | Facility currency                           |
+| Sanctioned limit   | Approved facility                           |
+| Drawn amount       | Utilised amount                             |
+| Undrawn amount     | Remaining capacity                          |
+| Interest rate      | Fixed / floating                            |
+| Benchmark          | Applicable benchmark                        |
+| Spread             | Margin                                      |
+| Maturity date      | Contractual maturity                        |
+| Repayment schedule | Principal and interest                      |
+| Security           | Collateral / guarantees                     |
+| Covenants          | Financial and non-financial                 |
+| Renewal date       | Review date                                 |
+| Agreement          | Document reference                          |
+
+# **3.13 UX-41 — General Ledger and Chart of Accounts**
+
+**Objective:** Maintain the authoritative accounting record for every legal entity.
+
+## **3.13.1 General Ledger dashboard**
+
+| Component             | Information                        |
+| --------------------- | ---------------------------------- |
+| Trial balance         | Debit and credit balances          |
+| Journal queue         | Draft and pending journals         |
+| Unposted journals     | Journals awaiting posting          |
+| Suspense accounts     | Outstanding suspense balances      |
+| Unreconciled accounts | Accounts awaiting reconciliation   |
+| Closed periods        | Locked accounting periods          |
+| Posting exceptions    | Rejected or failed postings        |
+| Account mappings      | Local and group CoA mapping status |
+
+## **3.13.2 Chart of Accounts**
+
+| Field                | Description                                         |
+| -------------------- | --------------------------------------------------- |
+| Account code         | Unique account code                                 |
+| Account name         | Official account name                               |
+| Parent account       | Hierarchical relationship                           |
+| Account type         | Asset, liability, equity, income, expense           |
+| Subcategory          | Current asset, fixed asset, operating expense, etc. |
+| Normal balance       | Debit or credit                                     |
+| Posting status       | Posting / non-posting                               |
+| Entity applicability | Applicable entities                                 |
+| Group mapping        | Group CoA                                           |
+| Statutory mapping    | Local statutory reporting                           |
+| Tax mapping          | Applicable tax treatment                            |
+| Cash flow mapping    | Cash-flow statement classification                  |
+| Statement mapping    | Financial statement line                            |
+| Effective dates      | Validity period                                     |
+| Status               | Active / inactive                                   |
+
+### **Account management interactions**
+
+| Action             | Expected behaviour                          |
+| ------------------ | ------------------------------------------- |
+| Create account     | Validate code and hierarchy                 |
+| Edit account       | Apply effective-dated change                |
+| Map account        | Link to group and statutory classifications |
+| Deactivate account | Prevent future posting                      |
+| Merge accounts     | Controlled migration and historical mapping |
+| Import CoA         | Validate duplicate and invalid codes        |
+| Export CoA         | Generate permission-controlled register     |
+
+## **3.13.3 Journal entry screen**
+
+| Header field        | Required           |
+| ------------------- | ------------------ |
+| Journal ID          | System-generated   |
+| Entity              | Yes                |
+| Journal type        | Yes                |
+| Accounting period   | Yes                |
+| Posting date        | Yes                |
+| Document date       | Yes                |
+| Currency            | Yes                |
+| FX rate             | Where applicable   |
+| Description         | Yes                |
+| Source module       | Yes                |
+| Source reference    | Where applicable   |
+| Supporting evidence | Policy-dependent   |
+| Preparer            | System-generated   |
+| Reviewer            | Workflow-generated |
+| Approver            | Workflow-generated |
+
+### **Journal line fields**
+
+| Field                      | Requirement                   |
+| -------------------------- | ----------------------------- |
+| GL account                 | Mandatory                     |
+| Debit                      | Conditional                   |
+| Credit                     | Conditional                   |
+| Currency                   | Mandatory                     |
+| Functional currency amount | Mandatory                     |
+| Tax code                   | Applicable                    |
+| Cost centre                | Configurable                  |
+| Department                 | Configurable                  |
+| Project                    | Configurable                  |
+| Business unit              | Configurable                  |
+| Intercompany counterparty  | Where applicable              |
+| Narration                  | Mandatory for manual journals |
+
+### **Journal types**
+
+- Manual journals.
+- Accruals.
+- Prepayments.
+- Depreciation.
+- Amortisation.
+- Provisions.
+- Reclassification.
+- FX adjustment.
+- Intercompany.
+- Consolidation.
+- Opening balances.
+- Reversals.
+- System-generated journals.
+
+### **Posting validations**
+
+| Validation           | Expected behaviour                           |
+| -------------------- | -------------------------------------------- |
+| Debit-credit balance | Must balance                                 |
+| Period status        | Period must be open                          |
+| Account validity     | Account must be active                       |
+| Entity validity      | Account must be valid for entity             |
+| Currency             | Currency and exchange rate must be valid     |
+| Tax                  | Tax treatment must be valid                  |
+| Dimensions           | Mandatory dimensions must be populated       |
+| Intercompany         | Counterparty and matching reference required |
+| Evidence             | Required supporting records must exist       |
+| Duplicate            | Detect potential duplicate journal           |
+| Approval             | Required approvals must be complete          |
+
+**Control:** Posted journals are not directly editable. Corrections require controlled reversal or adjustment.
+
+# **3.14 UX-42 — Financial Reconciliation**
+
+**Objective:** Reconcile internal financial records against independent supporting records and resolve discrepancies.
+
+## **3.14.1 Reconciliation catalogue**
+
+| Reconciliation type | Source 1              | Source 2         |
+| ------------------- | --------------------- | ---------------- |
+| Bank                | Bank statement        | Cash GL          |
+| Customer            | Customer statement    | AR ledger        |
+| Supplier            | Supplier statement    | AP ledger        |
+| Tax                 | Tax records / returns | Tax GL           |
+| Payroll             | Payroll register      | Payroll GL       |
+| Fixed assets        | Asset register        | Fixed asset GL   |
+| Inventory           | Inventory register    | Inventory GL     |
+| Intercompany        | Entity A records      | Entity B records |
+| Debt                | Lender statement      | Debt GL          |
+| Revenue             | Billing system        | Revenue GL       |
+| Suspense            | Supporting records    | Suspense GL      |
+| Cash                | Treasury records      | Bank / cash GL   |
+
+## **3.14.2 Reconciliation screen**
+
+| Screen component        | Interaction                           |
+| ----------------------- | ------------------------------------- |
+| Reconciliation selector | Select entity, account and period     |
+| Source balances         | View independent balances             |
+| Ledger balances         | View GL balances                      |
+| Difference              | Calculate variance                    |
+| Matching engine         | Suggest matches                       |
+| Unmatched queue         | Investigate outstanding items         |
+| Adjustments             | Create controlled adjustment proposal |
+| Evidence                | Upload / link support                 |
+| Review                  | Submit for review                     |
+| Closure                 | Approve and close reconciliation      |
+
+### **Matching methods**
+
+| Method       | Matching criteria               |
+| ------------ | ------------------------------- |
+| Exact        | Exact amount and reference      |
+| Reference    | Bank / invoice reference        |
+| Date window  | Date tolerance                  |
+| Counterparty | Customer / supplier             |
+| Partial      | Partial receipt / payment       |
+| Aggregate    | Batch settlement                |
+| FX           | Foreign currency equivalent     |
+| Fuzzy        | Similar descriptions and values |
+
+AI matching suggestions must never silently alter ledger records.
+
+## **3.14.3 Reconciliation exception record**
+
+| Field             | Required                |
+| ----------------- | ----------------------- |
+| Exception ID      | Yes                     |
+| Reconciliation ID | Yes                     |
+| Entity            | Yes                     |
+| Period            | Yes                     |
+| Account           | Yes                     |
+| Difference        | Yes                     |
+| Currency          | Yes                     |
+| Ageing            | Calculated              |
+| Root cause        | Required before closure |
+| Owner             | Yes                     |
+| Resolution        | Yes                     |
+| Evidence          | As required             |
+| Reviewer          | Yes                     |
+| Approval          | As required             |
+| Status            | System-controlled       |
+
+## **3.14.4 Intercompany reconciliation**
+
+Support matching by:
+
+- Counterparty entity.
+- Invoice / debit note / credit note.
+- Loan reference.
+- Currency.
+- Transaction date.
+- Accounting period.
+- Transaction type.
+- Amount.
+- FX rate.
+- Settlement reference.
+
+Difference categories must include timing, FX, missing entry, incorrect amount, incorrect counterparty, unposted transaction, dispute and period mismatch.
+
+# **3.15 UX-43 — Month-end, Quarter-end and Year-end Close**
+
+**Objective:** Automate the financial closing process across all legal entities and the group.
+
+## **3.15.1 Close dashboard**
+
+| Metric                      | Description                 |
+| --------------------------- | --------------------------- |
+| Reporting period            | Current close period        |
+| Target close date           | Approved deadline           |
+| Completion percentage       | Completed mandatory tasks   |
+| Tasks outstanding           | Incomplete tasks            |
+| Tasks overdue               | Past deadline               |
+| Tasks blocked               | Dependency failure          |
+| Reconciliations outstanding | Pending reconciliations     |
+| Journals pending            | Pending posting / approval  |
+| Material exceptions         | Unresolved exceptions       |
+| Certification status        | Entity certification status |
+
+## **3.15.2 Close workstreams**
+
+| Workstream   | Mandatory activities                          |
+| ------------ | --------------------------------------------- |
+| Revenue      | Cut-off, billing completeness and recognition |
+| AR           | Ageing, reconciliation and ECL                |
+| AP           | Supplier reconciliation and accruals          |
+| Payroll      | Payroll posting and liability reconciliation  |
+| Treasury     | Bank reconciliation and cash confirmation     |
+| Fixed assets | Additions, disposals and depreciation         |
+| Inventory    | Stock reconciliation and valuation            |
+| Tax          | Tax provision and reconciliation              |
+| Intercompany | Matching and settlement                       |
+| GL           | Journals, suspense and trial balance          |
+| Reporting    | Statements and supporting schedules           |
+| Review       | Controller review and certification           |
+
+## **3.15.3 Close task interaction**
+
+| Action          | System response                       |
+| --------------- | ------------------------------------- |
+| Create close    | Generate tasks from approved template |
+| Assign task     | Assign owner and reviewer             |
+| Start task      | Change status to in progress          |
+| Attach evidence | Link document to task                 |
+| Submit          | Route to reviewer                     |
+| Return          | Send comments to owner                |
+| Approve         | Mark task complete                    |
+| Block           | Record dependency                     |
+| Escalate        | Notify designated authority           |
+| Reassign        | Preserve previous ownership           |
+| Certify         | Generate close certification          |
+| Reopen          | Apply controlled reopening workflow   |
+
+## **3.15.4 Close task states**
+
+`NOT_STARTED → IN_PROGRESS → READY_FOR_REVIEW → UNDER_REVIEW → COMPLETED`
+
+Additional states:
+
+- Blocked.
+- Overdue.
+- Changes requested.
+- Rejected.
+- Escalated.
+- Cancelled.
+- Waived under approved policy.
+
+## **3.15.5 Close certification checklist**
+
+| Area         | Required evidence                          |
+| ------------ | ------------------------------------------ |
+| Revenue      | Revenue reconciliation and cut-off         |
+| AR           | Ageing, reconciliation and ECL             |
+| AP           | Supplier balances and accrual completeness |
+| Payroll      | Payroll and liability reconciliation       |
+| Bank         | Bank statement reconciliation              |
+| Cash         | Cash position                              |
+| Assets       | Fixed asset register                       |
+| Inventory    | Valuation and stock evidence               |
+| Tax          | Tax reconciliations and workpapers         |
+| Intercompany | Counterparty reconciliation                |
+| Journals     | Approved journal register                  |
+| Suspense     | Suspense account reconciliation            |
+| Statements   | Validation report                          |
+| Estimates    | Approved estimate workpapers               |
+| Audit trail  | Supporting documents and approval history  |
+
+### **Certification data fields**
+
+| Field                   | Behaviour                                 |
+| ----------------------- | ----------------------------------------- |
+| Entity                  | Locked to close instance                  |
+| Financial period        | Locked to close instance                  |
+| Preparer                | Authenticated user                        |
+| Reviewer                | Authorised reviewer                       |
+| Certifier               | Authorised officer                        |
+| Certification statement | Approved template                         |
+| Outstanding exceptions  | Automatically displayed                   |
+| Qualifications          | Mandatory when permitted exceptions exist |
+| Evidence package        | Immutable snapshot                        |
+| Certification timestamp | System-generated                          |
+| Version                 | Immutable version                         |
+
+A certified close must not be silently edited. Reopening or correction requires documented authority and a complete audit trail.
+
+# **3.16 UX-44 — Financial Statements and Management Accounts**
+
+**Objective:** Generate accurate statutory and management reporting from controlled financial records.
+
+## **3.16.1 Statement catalogue**
+
+| Financial statement | Monthly       | Quarterly     | Annual       | Group         |
+| ------------------- | ------------- | ------------- | ------------ | ------------- |
+| Profit and Loss     | Yes           | Yes           | Yes          | Yes           |
+| Balance Sheet       | Yes           | Yes           | Yes          | Yes           |
+| Cash Flow Statement | Yes           | Yes           | Yes          | Yes           |
+| Changes in Equity   | Optional      | Yes           | Yes          | Yes           |
+| Notes to Accounts   | Selected      | As applicable | Yes          | Yes           |
+| Trial Balance       | Yes           | Yes           | Yes          | Yes           |
+| General Ledger      | Yes           | Yes           | Yes          | Yes           |
+| Management Accounts | Yes           | Yes           | Yes          | Yes           |
+| Budget vs Actual    | Yes           | Yes           | Yes          | Yes           |
+| Forecast vs Actual  | Yes           | Yes           | Yes          | Yes           |
+| Segment Reporting   | Configurable  | Configurable  | Configurable | Configurable  |
+| Tax Schedules       | As applicable | As applicable | Yes          | As applicable |
+
+## **3.16.2 Financial statement screen**
+
+| Section              | Content                               |
+| -------------------- | ------------------------------------- |
+| Header               | Entity, period, framework, currency   |
+| Statement selector   | P&L, balance sheet, cash flow, equity |
+| Main grid            | Financial statement lines             |
+| Comparatives         | Prior period, prior year              |
+| Planning             | Budget and forecast                   |
+| Supporting schedules | Linked working papers                 |
+| Validation           | Accounting and disclosure checks      |
+| Commentary           | Management explanation                |
+| Review               | Reviewer and approver                 |
+| Publication          | Approved outputs                      |
+
+## **3.16.3 Statement review grid**
+
+| Column              | Description              |
+| ------------------- | ------------------------ |
+| Statement line      | Reporting classification |
+| Current period      | Current financial value  |
+| Prior period        | Comparative value        |
+| Prior year          | Comparative value        |
+| Budget              | Approved budget          |
+| Forecast            | Approved forecast        |
+| Absolute variance   | Monetary difference      |
+| Percentage variance | Relative difference      |
+| GL mapping          | Linked accounts          |
+| Schedule            | Supporting workpaper     |
+| Validation          | Pass / warning / fail    |
+| Commentary          | Explanation              |
+| Approval            | Review status            |
+
+### **Drill-down hierarchy**
+
+`Statement → Statement line → GL account → Journal → Source transaction → Supporting evidence`
+
+## **3.16.4 Financial schedule register**
+
+| Schedule     | Required information                       | Reconciliation  |
+| ------------ | ------------------------------------------ | --------------- |
+| Revenue      | Product, customer, stream and period       | Revenue GL      |
+| Receivables  | Customer balances and ageing               | AR control      |
+| Payables     | Supplier balances and ageing               | AP control      |
+| Fixed assets | Opening, additions, disposal, depreciation | Fixed asset GL  |
+| Intangibles  | Additions, amortisation and impairment     | Intangible GL   |
+| Inventory    | Quantity and valuation                     | Inventory GL    |
+| Payroll      | Gross salary, deductions and liabilities   | Payroll GL      |
+| Tax          | Payable, receivable and provisions         | Tax GL          |
+| Borrowings   | Drawdown, repayment and interest           | Debt GL         |
+| Leases       | Lease liability and ROU movements          | Lease GL        |
+| Provisions   | Opening, additions and utilisation         | Provision GL    |
+| Accruals     | Expense, period and settlement             | Accrual GL      |
+| Prepayments  | Opening, additions and amortisation        | Prepayment GL   |
+| Equity       | Capital and reserve movements              | Equity GL       |
+| Cash         | Bank account balances and restrictions     | Cash GL         |
+| Intercompany | Counterparty and outstanding balances      | Intercompany GL |
+
+## **3.16.5 Statement validations**
+
+| ID    | Validation                                              | Severity            |
+| ----- | ------------------------------------------------------- | ------------------- |
+| FS-01 | Assets = Liabilities + Equity                           | Critical            |
+| FS-02 | Trial balance debits = credits                          | Critical            |
+| FS-03 | Opening cash + net movement = closing cash              | Critical            |
+| FS-04 | Cash flow closing cash reconciles to balance sheet cash | Critical            |
+| FS-05 | Retained earnings movement reconciles                   | High                |
+| FS-06 | Fixed asset movements reconcile                         | High                |
+| FS-07 | Debt movements reconcile                                | High                |
+| FS-08 | AR schedule reconciles to GL                            | High                |
+| FS-09 | AP schedule reconciles to GL                            | High                |
+| FS-10 | Tax schedules reconcile                                 | High                |
+| FS-11 | Intercompany balances reconcile or are explained        | High                |
+| FS-12 | FX translation follows approved policy                  | High                |
+| FS-13 | All material accounts are mapped                        | High                |
+| FS-14 | Comparative periods are consistent                      | Medium              |
+| FS-15 | Applicable disclosures are complete                     | Framework-dependent |
+
+Critical failures block approval or publication. Approved overrides must retain the exception, reason and approving authority.
+
+# **3.17 UX-45 — Group Financial Consolidation**
+
+**Objective:** Produce consolidated group financial statements from individual legal entity accounts while preserving entity-level accounting integrity.
+
+## **3.17.1 Consolidation workflow**
+
+| Step | Activity                  | Required result                    |
+| ---- | ------------------------- | ---------------------------------- |
+| 1    | Create consolidation run  | Group and period established       |
+| 2    | Entity close verification | Eligible entities identified       |
+| 3    | Trial balance submission  | Versioned entity submissions       |
+| 4    | Data validation           | Balances and dimensions checked    |
+| 5    | CoA mapping               | Local accounts mapped to group CoA |
+| 6    | FX translation            | Approved translation methodology   |
+| 7    | Intercompany matching     | Differences identified             |
+| 8    | Elimination               | Intercompany entries prepared      |
+| 9    | Ownership calculation     | Ownership and NCI calculated       |
+| 10   | Consolidation adjustments | Group-level adjustments prepared   |
+| 11   | Group validation          | Consolidated statements validated  |
+| 12   | Review and approval       | Authorised group approval          |
+| 13   | Publication               | Immutable reporting package        |
+
+## **3.17.2 Consolidation dashboard**
+
+| Component        | Required information            |
+| ---------------- | ------------------------------- |
+| Group hierarchy  | Parent and subsidiary structure |
+| Entity readiness | Close and submission status     |
+| Trial balance    | Submitted / pending / rejected  |
+| CoA mapping      | Mapping completeness            |
+| FX               | Translation status              |
+| Intercompany     | Match and difference status     |
+| Adjustments      | Draft / approved / posted       |
+| Ownership        | Parent and NCI                  |
+| Validation       | Group-level checks              |
+| Publication      | Consolidation version           |
+
+## **3.17.3 Consolidation adjustment types**
+
+| Type                            | Description                              |
+| ------------------------------- | ---------------------------------------- |
+| Revenue / expense elimination   | Remove internal trading                  |
+| AR / AP elimination             | Remove reciprocal balances               |
+| Loan elimination                | Remove intra-group loans                 |
+| Unrealised profit elimination   | Eliminate unrealised internal profit     |
+| Investment / equity elimination | Apply applicable consolidation treatment |
+| Acquisition accounting          | Record acquisition adjustments           |
+| Non-controlling interest        | Calculate external ownership interest    |
+| FX translation                  | Recognise translation differences        |
+| Group policy adjustments        | Align accounting treatments              |
+| Reclassification                | Group presentation changes               |
+| Impairment / provision          | Group-level adjustment                   |
+
+### **Adjustment record**
+
+| Field             | Requirement              |
+| ----------------- | ------------------------ |
+| Adjustment ID     | Unique                   |
+| Consolidation run | Mandatory                |
+| Category          | Mandatory                |
+| Affected entity   | Mandatory                |
+| Debit account     | Mandatory                |
+| Credit account    | Mandatory                |
+| Amount / currency | Mandatory                |
+| Counterparty      | Where relevant           |
+| Source schedule   | Where relevant           |
+| Rationale         | Mandatory                |
+| Evidence          | Policy-dependent         |
+| Preparer          | Mandatory                |
+| Reviewer          | Mandatory                |
+| Approver          | Mandatory where required |
+| Reversal period   | Where relevant           |
+| Version           | System-generated         |
+
+## **3.17.4 Consolidation outputs**
+
+| Output                     | Contents                                |
+| -------------------------- | --------------------------------------- |
+| Consolidated P&L           | Group revenue, expenses and profit      |
+| Consolidated balance sheet | Group assets, liabilities and equity    |
+| Consolidated cash flow     | Group cash flows                        |
+| Changes in equity          | Group equity movements                  |
+| Segment reports            | Business / geographic segments          |
+| Entity contribution        | Individual entity contribution          |
+| Intercompany report        | Matching and eliminations               |
+| FX report                  | Rates and translation differences       |
+| Adjustment register        | All group-level adjustments             |
+| NCI schedule               | Ownership calculations                  |
+| Management commentary      | Significant movements                   |
+| Audit package              | Source versions, approvals and evidence |
+
+# **3.18 UX-46 — Financial Risk Register and Mitigation**
+
+**Objective:** Identify, quantify, monitor and mitigate financial risks at entity, country and group levels.
+
+## **3.18.1 Risk categories**
+
+| Risk category    | Examples                                 | Primary KPI           |
+| ---------------- | ---------------------------------------- | --------------------- |
+| Liquidity        | Cash shortfall, funding constraints      | Cash runway           |
+| Credit           | Customer default, concentration          | PD, ECL               |
+| Revenue          | Revenue decline, customer churn          | Revenue variance      |
+| Collections      | Delayed receipts, broken promises        | DSO                   |
+| Cost             | Cost inflation, overruns                 | Cost variance         |
+| Working capital  | Inventory / receivables pressure         | Cash conversion cycle |
+| Foreign exchange | Currency exposure                        | Net FX exposure       |
+| Interest rate    | Borrowing cost increase                  | Interest coverage     |
+| Debt             | Covenant breach, refinancing             | Covenant headroom     |
+| Operational      | Business interruption                    | Financial impact      |
+| Compliance       | Penalty, interest, filing failure        | Exposure amount       |
+| Fraud            | Payment manipulation, fictitious vendors | Control exceptions    |
+| Concentration    | Customer / supplier dependency           | Concentration ratio   |
+| Investment       | CapEx failure, valuation impairment      | ROI / NPV             |
+
+## **3.18.2 Risk register data fields**
+
+| Field               | Description                           |
+| ------------------- | ------------------------------------- |
+| Risk ID             | Unique                                |
+| Risk title          | Name                                  |
+| Risk category       | Controlled classification             |
+| Entity / country    | Scope                                 |
+| Description         | Risk event                            |
+| Root cause          | Identified cause                      |
+| Financial exposure  | Monetary exposure                     |
+| Probability         | Likelihood                            |
+| Impact              | Financial / operational impact        |
+| Inherent risk score | Before controls                       |
+| Existing controls   | Mitigation already in place           |
+| Residual risk       | After controls                        |
+| Risk owner          | Responsible user                      |
+| Mitigation action   | Required action                       |
+| Target date         | Resolution date                       |
+| Evidence            | Supporting records                    |
+| Review frequency    | Daily / weekly / monthly / quarterly  |
+| Status              | Open / mitigating / accepted / closed |
+| Escalation          | Designated authority                  |
+
+## **3.18.3 Risk quantification methodology**
+
+A configurable starting methodology:
+
+\\[ Risk\ Score = Likelihood \times Impact \\]
+
+For financial exposure:
+
+\\[ Expected\ Loss = Probability\ of\ Event \times Financial\ Impact \\]
+
+For multiple risks:
+
+\\[ Aggregate\ Exposure \neq \sum Expected\ Loss \\]
+
+unless assumptions about dependence and overlap are appropriately addressed. The platform should support correlation and scenario analysis for material risks.
+
+### **Risk rating matrix**
+
+| Likelihood     | Impact: Low | Impact: Medium | Impact: High | Impact: Critical |
+| -------------- | ----------- | -------------- | ------------ | ---------------- |
+| Rare           | Low         | Low            | Medium       | High             |
+| Unlikely       | Low         | Medium         | Medium       | High             |
+| Possible       | Medium      | Medium         | High         | Critical         |
+| Likely         | Medium      | High           | Critical     | Critical         |
+| Almost certain | High        | High           | Critical     | Critical         |
+
+### **Mitigation action workflow**
+
+`Risk identified → Quantification → Risk owner assigned → Mitigation proposal → Cost-benefit assessment → Approval → Execution → Residual risk assessment → Review → Closure`
+
+# **3.19 UX-47 — Finance AI Agent Workspace**
+
+**Objective:** Provide controlled AI-assisted execution and decision support across Finance, Accounting and Treasury.
+
+AI must function as a governed operational layer, not as an uncontrolled replacement for finance personnel.
+
+## **3.19.1 Finance agent catalogue**
+
+| Agent                    | Responsibility                  | Permitted output                   |
+| ------------------------ | ------------------------------- | ---------------------------------- |
+| Budgeting Agent          | Budget preparation and variance | Budget proposal                    |
+| Forecast Agent           | Forecast generation             | Forecast proposal                  |
+| Revenue Agent            | Revenue analysis                | Revenue exceptions                 |
+| Revenue Assurance Agent  | Leakage identification          | Investigation cases                |
+| Receivables Agent        | AR analysis                     | Receivable exceptions              |
+| Collections Agent        | Collection prediction           | Collection recommendations         |
+| Credit Risk Agent        | Credit evaluation               | Risk assessment                    |
+| Payables Agent           | Invoice processing              | Invoice validation                 |
+| Payment Agent            | Payment preparation             | Payment request proposal           |
+| Treasury Agent           | Cash and liquidity              | Cash forecast and stress results   |
+| Accounting Agent         | Journal and classification      | Journal proposal                   |
+| Reconciliation Agent     | Transaction matching            | Suggested matches                  |
+| Close Agent              | Close task coordination         | Task and exception recommendations |
+| Reporting Agent          | Statement preparation           | Reporting draft                    |
+| Consolidation Agent      | Group reporting                 | Consolidation proposal             |
+| Compliance Finance Agent | Finance-related filing support  | Filing checklist and exception     |
+| Risk Agent               | Financial risk assessment       | Risk recommendations               |
+| Audit Agent              | Evidence and audit support      | Evidence gaps and audit package    |
+
+## **3.19.2 Agent interaction model**
+
+| Interaction      | UX requirement                            |
+| ---------------- | ----------------------------------------- |
+| Agent suggestion | Clearly labelled AI-generated             |
+| Explanation      | Show evidence and relevant factors        |
+| Confidence       | Show calibrated confidence or uncertainty |
+| Source           | Link source records                       |
+| Recommendation   | Describe proposed action                  |
+| Approval         | Identify required human authority         |
+| Execution        | Execute only within granted permissions   |
+| Override         | Capture user decision and rationale       |
+| Failure          | Show failure and escalation               |
+| History          | Retain recommendation and action trace    |
+
+## **3.19.3 AI action classification**
+
+| Action class                   | Example                                                         | Default control                  |
+| ------------------------------ | --------------------------------------------------------------- | -------------------------------- |
+| A — Read                       | Retrieve account balance                                        | Automated with access control    |
+| B — Analyse                    | Calculate variance                                              | Automated with traceability      |
+| C — Recommend                  | Suggest collection action                                       | Human review                     |
+| D — Prepare                    | Draft journal / payment                                         | Human approval                   |
+| E — Execute                    | Post journal / release payment                                  | Explicit authority and approval  |
+| F — Irreversible / high impact | Close books, release material funds, amend statutory submission | Strict approval and confirmation |
+
+## **3.19.4 Agent approval screen**
+
+| Field              | Display                           |
+| ------------------ | --------------------------------- |
+| Agent              | Name and version                  |
+| Task               | Requested activity                |
+| Source data        | Linked records                    |
+| Recommendation     | Proposed action                   |
+| Financial impact   | Amount and currency               |
+| Risk               | Potential consequences            |
+| Confidence         | Model confidence and limitations  |
+| Policy check       | Pass / fail / review              |
+| Required authority | Approver role                     |
+| Evidence           | Supporting documents              |
+| User decision      | Approve / reject / modify / defer |
+| Audit record       | Complete decision history         |
+
+## **3.19.5 Agent observability**
+
+The platform must preserve:
+
+- Agent identity and version.
+- Task ID.
+- Input references.
+- Data snapshot / version.
+- Tool invocations.
+- Decision and output.
+- Validation results.
+- Confidence and limitations.
+- Human intervention.
+- Approval.
+- Execution result.
+- Failure and recovery.
+- Timestamp and correlation ID.
+
+Sensitive internal reasoning need not be exposed; the product must provide meaningful explanations, source references and reproducible decision evidence.
+
+# **3.20 Shared financial data model**
+
+The following objects form the initial canonical data model. Engineering must define their physical schemas, types, constraints, indexes and API contracts.
+
+## **3.20.1 Core entities**
+
+| Entity                  | Primary key            | Important relationships                |
+| ----------------------- | ---------------------- | -------------------------------------- |
+| Organisation            | organisation_id        | Country, legal entities                |
+| Country                 | country_id             | Organisation, compliance configuration |
+| LegalEntity             | entity_id              | CoA, periods, bank accounts            |
+| FinancialPeriod         | period_id              | Entity, close, statements              |
+| FinancialAccount        | account_id             | Entity, journals, mappings             |
+| AccountMapping          | mapping_id             | Local and group CoA                    |
+| FinancialTransaction    | transaction_id         | Source and journal                     |
+| JournalHeader           | journal_id             | Journal lines, approval                |
+| JournalLine             | journal_line_id        | Account, dimensions                    |
+| TrialBalance            | trial_balance_id       | Entity, account, period                |
+| BudgetVersion           | budget_version_id      | Budget lines                           |
+| BudgetLine              | budget_line_id         | Account, period, dimensions            |
+| ForecastVersion         | forecast_version_id    | Assumptions and scenarios              |
+| ForecastLine            | forecast_line_id       | Forecast version and period            |
+| Scenario                | scenario_id            | Assumptions and forecasts              |
+| Assumption              | assumption_id          | Scenario and model                     |
+| Customer                | customer_id            | Invoices, credit, collections          |
+| Supplier                | supplier_id            | Invoices, payments                     |
+| CustomerInvoice         | invoice_id             | Customer, receipt                      |
+| SupplierInvoice         | supplier_invoice_id    | Supplier, payment                      |
+| Receipt                 | receipt_id             | Invoice and bank transaction           |
+| Payment                 | payment_id             | Approval and bank execution            |
+| BankAccount             | bank_account_id        | Entity and statements                  |
+| BankTransaction         | bank_transaction_id    | Bank and reconciliation                |
+| Reconciliation          | reconciliation_id      | Account and period                     |
+| CreditAssessment        | assessment_id          | Customer and credit limit              |
+| CreditLimit             | credit_limit_id        | Customer and approval                  |
+| CollectionForecast      | collection_forecast_id | Invoice and model                      |
+| CashForecast            | cash_forecast_id       | Entity and forecast lines              |
+| DebtFacility            | facility_id            | Lender and entity                      |
+| FixedAsset              | asset_id               | Asset schedule and GL                  |
+| FinancialSchedule       | schedule_id            | Account and period                     |
+| FinancialStatement      | statement_id           | Trial balance and schedules            |
+| ConsolidationRun        | consolidation_run_id   | Entity submissions                     |
+| ConsolidationAdjustment | adjustment_id          | Consolidation run                      |
+| FinancialRisk           | risk_id                | Owner and mitigation                   |
+| ApprovalRecord          | approval_id            | Record and version                     |
+| EvidenceRecord          | evidence_id            | Source record and document             |
+| AuditEvent              | event_id               | Actor and affected record              |
+
+## **3.20.2 Mandatory shared metadata**
+
+| Attribute              | Requirement                 |
+| ---------------------- | --------------------------- |
+| ID                     | Globally unique             |
+| Organisation ID        | Mandatory                   |
+| Entity ID              | Where entity-specific       |
+| Country / jurisdiction | Where applicable            |
+| Financial year         | Where period-dependent      |
+| Period ID              | Where period-dependent      |
+| Currency               | Where monetary              |
+| Source system          | For imported / derived data |
+| Source record ID       | Original source identifier  |
+| Version                | Controlled record version   |
+| Status                 | Defined state               |
+| Owner                  | Responsible user / role     |
+| Created timestamp      | System-generated            |
+| Updated timestamp      | System-generated            |
+| Evidence reference     | Where required              |
+| Audit reference        | For controlled changes      |
+
+## **3.20.3 Data integrity requirements**
+
+| Rule                     | Required behaviour                                             |
+| ------------------------ | -------------------------------------------------------------- |
+| Entity ownership         | Every entity-level transaction belongs to a valid legal entity |
+| Period validity          | Posting period must be valid                                   |
+| Journal balance          | Debits equal credits                                           |
+| Approval linkage         | Approval refers to exact record version                        |
+| Payment integrity        | Payment execution reference is unique / idempotent             |
+| Invoice integrity        | Invoice has valid counterparty and entity                      |
+| Reconciliation integrity | Source records remain unchanged                                |
+| Forecast integrity       | Forecasts retain assumption versions                           |
+| Statement integrity      | Statements reference source trial balance                      |
+| Consolidation integrity  | Consolidation references exact entity submission versions      |
+| Audit integrity          | Material actions are retained in audit history                 |
+
+# **3.21 Role-based access and segregation of duties**
+
+## **3.21.1 Functional permission matrix**
+
+Legend: R = Read, C = Create, E = Edit, S = Submit, A = Approve, X = Execute.
+
+| Function       | CFO | Controller | FP&A   | Accountant   | Treasury       | AP / AR           | Department owner   | Auditor  |
+| -------------- | --- | ---------- | ------ | ------------ | -------------- | ----------------- | ------------------ | -------- |
+| Dashboard      | R   | R          | R      | R            | R              | Scoped R          | Scoped R           | Scoped R |
+| Budget         | A   | A          | C/E    | Limited      | Limited        | —                 | Scoped C           | R        |
+| Forecast       | R   | R          | C/E    | Limited      | Cash inputs    | Collection inputs | Operational inputs | R        |
+| Scenario       | R   | R          | C/E    | —            | Treasury       | —                 | Scoped             | R        |
+| Revenue        | R   | R          | R      | C/E          | —              | Scoped            | Scoped             | R        |
+| Credit         | A   | A          | R      | Limited      | —              | C/E               | Limited            | R        |
+| Receivables    | R   | R          | R      | C/E          | R              | C/E               | Scoped             | R        |
+| Payables       | R   | R          | R      | C/E          | R              | C/E               | Scoped             | R        |
+| Payments       | A   | A          | —      | Policy-based | X / authorised | C/E               | Scoped approval    | R        |
+| Treasury       | R   | R          | R      | Limited      | C/E            | Limited           | —                  | R        |
+| GL             | R   | R          | R      | C/E          | Limited        | Limited           | —                  | R        |
+| Reconciliation | R   | A          | —      | C/E          | C/E            | —                 | —                  | R        |
+| Close          | A   | A          | Scoped | C/E          | Scoped         | Scoped            | Scoped             | R        |
+| Statements     | A   | A          | R      | C/E          | Limited        | —                 | —                  | R        |
+| Consolidation  | A   | A          | R      | C/E          | Inputs         | —                 | —                  | R        |
+| Risk           | A   | A          | C/E    | Scoped       | C/E            | Scoped            | Scoped             | R        |
+
+Permissions must be further constrained by country, entity, data sensitivity, monetary thresholds and delegation-of-authority rules.
+
+## **3.21.2 Segregation-of-duties matrix**
+
+| Potential conflict                    | Default safeguard                        |
+| ------------------------------------- | ---------------------------------------- |
+| Invoice creator / final approver      | Separate users where required            |
+| Vendor bank editor / payment approver | Independent verification                 |
+| Payment initiator / executor          | Separate users                           |
+| Journal preparer / approver           | Independent approval                     |
+| Reconciliation preparer / reviewer    | Independent review for material balances |
+| Credit assessor / limit approver      | Independent approval                     |
+| Budget owner / final approver         | Delegated authority                      |
+| Consolidation preparer / approver     | Independent approval                     |
+| Statement preparer / certifier        | Independent certification                |
+
+For small entities, authorised role overlap must be documented with compensating controls.
+
+# **3.22 Universal errors, exceptions and notifications**
+
+## **3.22.1 Standard interface states**
+
+| State              | UX treatment                                  |
+| ------------------ | --------------------------------------------- |
+| Loading            | Skeleton and progress                         |
+| Empty              | Explain missing data and next action          |
+| No permission      | Access-restricted message                     |
+| Stale              | Last refresh and warning                      |
+| Partial data       | Identify missing source                       |
+| Validation warning | Explain issue and consequence                 |
+| Validation failure | Identify blocking fields                      |
+| Pending approval   | Show current approver                         |
+| Processing         | Show processing status                        |
+| Unknown execution  | Show investigation status                     |
+| Conflict           | Request refresh and controlled reconciliation |
+| Archived           | Read-only history                             |
+| Superseded         | Link to current version                       |
+
+## **3.22.2 Finance-specific error catalogue**
+
+| ID     | Error                            | Required behaviour          |
+| ------ | -------------------------------- | --------------------------- |
+| ER-001 | Closed accounting period         | Block ordinary posting      |
+| ER-002 | Invalid account                  | Identify account and entity |
+| ER-003 | Unbalanced journal               | Display difference          |
+| ER-004 | Missing FX rate                  | Identify currency and date  |
+| ER-005 | Locked budget                    | Route to amendment          |
+| ER-006 | Stale forecast                   | Show source freshness       |
+| ER-007 | Duplicate invoice                | Show matching records       |
+| ER-008 | Unverified beneficiary           | Hold payment where required |
+| ER-009 | Invalidated approval             | Request reapproval          |
+| ER-010 | Unknown bank status              | Initiate investigation      |
+| ER-011 | Reconciliation variance          | Create exception            |
+| ER-012 | Incomplete close dependency      | Link blocking task          |
+| ER-013 | Statement validation failure     | Show affected line          |
+| ER-014 | Missing group mapping            | Identify local account      |
+| ER-015 | Intercompany mismatch            | Display both sides          |
+| ER-016 | Changed consolidation source     | Require recalculation       |
+| ER-017 | Insufficient authority           | Explain required permission |
+| ER-018 | Unreproducible AI recommendation | Raise model/data exception  |
+
+## **3.22.3 Notification catalogue**
+
+| Event                                | Recipient                | Channel               |
+| ------------------------------------ | ------------------------ | --------------------- |
+| Budget submitted                     | Approver                 | In-app / email        |
+| Budget approval overdue              | Approver and manager     | In-app / email        |
+| Forecast variance threshold breached | FP&A / CFO               | In-app / notification |
+| Payment awaiting approval            | Approver                 | In-app / email        |
+| Payment execution failed             | Treasury / AP            | Priority notification |
+| Bank status unknown                  | Treasury                 | Priority alert        |
+| Collection promise broken            | Collection owner         | In-app                |
+| Credit limit breached                | Credit manager / CFO     | Priority alert        |
+| Cash reserve breach forecast         | Treasury / CFO           | Critical alert        |
+| Close task overdue                   | Owner / reviewer         | In-app / email        |
+| Material reconciliation unresolved   | Controller               | Priority alert        |
+| Statement validation failed          | Controller               | In-app                |
+| Consolidation blocked                | Group controller         | In-app / email        |
+| Material financial risk identified   | Risk owner / CFO         | Priority alert        |
+| AI execution failure                 | Agent supervisor / owner | In-app                |
+
+# **3.23 Cross-module QA acceptance criteria**
+
+The following are minimum product acceptance tests, not a substitute for detailed accounting and regulatory UAT.
+
+| Test ID | Module         | Test                                   | Expected result                        |
+| ------- | -------------- | -------------------------------------- | -------------------------------------- |
+| QA-001  | Dashboard      | Switch legal entity                    | Correct entity figures                 |
+| QA-002  | Dashboard      | Drill into KPI                         | Traceable source records               |
+| QA-003  | Plans          | Create Plan / Current / Forecast views | Three distinct data types              |
+| QA-004  | Budget         | Copy prior year                        | New draft version                      |
+| QA-005  | Budget         | Submit incomplete budget               | Validation blocks submission           |
+| QA-006  | Budget         | Approve budget                         | Version becomes immutable              |
+| QA-007  | Forecast       | Create 12-month forecast               | Monthly periods generated              |
+| QA-008  | Forecast       | Generate 3-year and 5-year model       | Annual projections generated           |
+| QA-009  | Scenario       | Change assumptions                     | Outputs recalculate                    |
+| QA-010  | Forecast       | Attempt to post forecast as actual     | Blocked                                |
+| QA-011  | RevOps         | Compare contract and invoice           | Discrepancy identified                 |
+| QA-012  | Revenue        | Delivered but unbilled service         | Exception generated                    |
+| QA-013  | Revenue        | Resolve leakage                        | Recovery evidence retained             |
+| QA-014  | AR             | Record partial receipt                 | Correct residual balance               |
+| QA-015  | Collections    | Record promise to pay                  | Promise separate from realised receipt |
+| QA-016  | Collections    | Compare predicted and actual           | Forecast error calculated              |
+| QA-017  | Credit         | Calculate exposure                     | Correct exposure basis                 |
+| QA-018  | Credit         | Override credit score                  | Approval and rationale retained        |
+| QA-019  | AP             | Upload invoice                         | Extracted data and original retained   |
+| QA-020  | AP             | Duplicate invoice                      | Duplicate warning / block              |
+| QA-021  | Payments       | Initiate payment                       | Correct approval route                 |
+| QA-022  | Payments       | Change beneficiary                     | Previous approval invalidated          |
+| QA-023  | Payments       | Bank timeout                           | No blind retry                         |
+| QA-024  | Payments       | Bank rejects payment                   | Failure workflow                       |
+| QA-025  | Treasury       | View restricted cash                   | Excluded from available cash           |
+| QA-026  | Treasury       | Generate 13-week forecast              | Cash movements reconcile               |
+| QA-027  | Treasury       | Stress cash balance                    | Reserve breach calculated              |
+| QA-028  | GL             | Post balanced journal                  | Approved posting                       |
+| QA-029  | GL             | Post unbalanced journal                | Blocked                                |
+| QA-030  | GL             | Post to closed period                  | Controlled adjustment required         |
+| QA-031  | GL             | Reverse journal                        | Original preserved                     |
+| QA-032  | Reconciliation | Match bank transaction                 | Matching evidence retained             |
+| QA-033  | Reconciliation | Fuzzy match                            | User / policy confirmation required    |
+| QA-034  | Reconciliation | Close material difference              | Controlled exception                   |
+| QA-035  | Close          | Generate close instance                | Approved task template applied         |
+| QA-036  | Close          | Certify with open material exception   | Blocked unless authorised waiver       |
+| QA-037  | Statements     | Generate P&L                           | Correct account mapping                |
+| QA-038  | Statements     | Fail accounting equation               | Critical validation                    |
+| QA-039  | Statements     | Publish unapproved statement           | Blocked                                |
+| QA-040  | Consolidation  | Submit trial balance                   | Validation performed                   |
+| QA-041  | Consolidation  | Run elimination                        | Entity ledgers unchanged               |
+| QA-042  | Consolidation  | Change ownership                       | Effective-dated NCI recalculated       |
+| QA-043  | Consolidation  | Receive late adjustment                | New group version                      |
+| QA-044  | Access         | Access unauthorised entity             | Denied                                 |
+| QA-045  | Audit          | Review financial changes               | Before/after history                   |
+| QA-046  | AI             | Generate journal proposal              | Not posted automatically               |
+| QA-047  | AI             | Override recommendation                | Decision history retained              |
+| QA-048  | Export         | Export sensitive data                  | Permissions and masking applied        |
+| QA-049  | Integration    | Import same transaction twice          | No duplicate financial posting         |
+| QA-050  | Recovery       | Restart during payment processing      | Execution status recovered safely      |
+
+# **3.24 Figma and Engineering handoff requirements**
+
+## **3.24.1 Figma screen inventory**
+
+| Screen group           | Screens to design                                               |
+| ---------------------- | --------------------------------------------------------------- |
+| Finance Command Centre | Overview, KPI drill-down, entity comparison                     |
+| Plans                  | Plan, Current, Forecast comparison                              |
+| Budget                 | Creation wizard, budget grid, assumptions, approval             |
+| FP&A                   | Forecast, scenario builder, sensitivity, valuation              |
+| RevOps                 | Pipeline, contract-to-cash, performance                         |
+| Revenue Assurance      | Overview, exception list, investigation                         |
+| Receivables            | Invoice list, invoice detail, ageing                            |
+| Collections            | Workbench, prediction, follow-up, disputes                      |
+| Credit                 | Customer profile, assessment, limit approval                    |
+| Payables               | Invoice intake, matching, validation, approval                  |
+| Payments               | Initiation, approval inbox, execution, exceptions               |
+| Treasury               | Bank accounts, cash position, forecast, facilities, stress test |
+| GL                     | CoA, journals, trial balance                                    |
+| Reconciliation         | Bank, balance sheet, intercompany                               |
+| Close                  | Close dashboard, tasks, exceptions, certification               |
+| Statements             | P&L, balance sheet, cash flow, schedules, approval              |
+| Consolidation          | Entity intake, mappings, adjustments, group reports             |
+| Risk                   | Risk register, assessment, mitigation                           |
+| AI                     | Agent workspace, recommendation, approval, audit history        |
+
+## **3.24.2 Engineering specification inventory**
+
+| Deliverable               | Minimum contents                                |
+| ------------------------- | ----------------------------------------------- |
+| API specification         | Endpoints, methods, payloads, errors            |
+| Data dictionary           | Attributes, types, validation and relationships |
+| Workflow definitions      | State machines and transition rules             |
+| Permission model          | Roles, actions, scopes and DoA                  |
+| Accounting specification  | Posting and accounting validation               |
+| Approval engine           | Authority, delegation and segregation           |
+| Integration specification | ERP, banking, CRM, payroll, tax                 |
+| Calculation catalogue     | KPI formulas and rounding                       |
+| Audit specification       | Events, retention and immutability              |
+| Reporting specification   | Statements, schedules and exports               |
+| AI specification          | Model version, lineage, controls and overrides  |
+| QA specification          | Test cases and expected outcomes                |
+
+# **3.25 Part 3 — Final completeness and sign-off matrix**
+
+| Coverage                  | Expected deliverable              | Acceptance condition                |
+| ------------------------- | --------------------------------- | ----------------------------------- |
+| Finance dashboard         | KPI and drill-down                | All financial figures traceable     |
+| Plan / Current / Forecast | Three financial views             | No cross-over of data types         |
+| Budget                    | Budget lifecycle                  | Version and approval controls       |
+| FP&A                      | 1Y, 3Y, 5Y models                 | Reproducible assumptions            |
+| Scenario planning         | Base / upside / downside / stress | Comparable outputs                  |
+| RevOps                    | Commercial-to-cash                | End-to-end lifecycle                |
+| Revenue assurance         | Leakage controls                  | Exceptions traceable                |
+| Receivables               | Invoice and AR                    | Complete customer balances          |
+| Collections               | Future collection forecast        | Predicted versus realised separated |
+| Credit risk               | Score and limits                  | Controlled assessment               |
+| AP                        | Invoice-to-liability              | Evidence and validation             |
+| Payments                  | All payment sources               | One central approval workflow       |
+| Treasury                  | Cash and debt                     | Correct liquidity classification    |
+| Cash stress               | Liquidity scenarios               | Breach and funding gap              |
+| GL                        | Accounting ledger                 | Balanced and controlled postings    |
+| Reconciliation            | All major balance categories      | Independent evidence                |
+| Financial close           | Month / quarter / year            | Certified close                     |
+| Financial statements      | Entity reporting                  | Validated and approved              |
+| Consolidation             | Group reporting                   | Entity traceability                 |
+| Risk management           | Risk and mitigation               | Quantified residual exposure        |
+| AI                        | Finance agents                    | Controlled actions and auditability |
+| Data                      | Canonical data model              | Referential integrity               |
+| Access                    | RBAC and SoD                      | No unauthorised actions             |
+| QA                        | Cross-module tests                | Passed functional and control tests |
+
+## **3.26 Definition of Done**
+
+Part 3 is ready for formal UX and engineering sign-off when:
+
+1. Every module has a defined purpose, user roles and screen inventory.
+2. Every primary interaction has a defined action and system response.
+3. Every material financial object has a data definition and source.
+4. Every approval has an authority and segregation-of-duties rule.
+5. Every financial calculation has a documented formula and data lineage.
+6. Every workflow has defined states, transitions and exception paths.
+7. Every AI recommendation has a source, explanation and governance route.
+8. Every critical action has an audit record.
+9. Every financial report has validation and publication controls.
+10. All critical QA scenarios pass in entity-level and group-level testing.
+
+**Important implementation boundary:** The product specification is globally extensible, but Indian statutory accounting, MCA, GST, TDS, Companies Act, SEBI, RBI and other applicable obligations must be configured against the specific entity type and current legal requirements. Product-level workflows must not be treated as a substitute for statutory applicability determination.
+
+**Part 3 completion:** Finance, Accounting, Financial Operations, Planning, Treasury, Reporting, Consolidation, Risk and Finance AI.
+
+**Part 4:** Compliance management, statutory registers, tax workflows, MCA and SEBI obligations, filing documentation, DSC, audit management, evidence repository and compliance workflow builder.

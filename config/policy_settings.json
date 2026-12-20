@@ -1,0 +1,140 @@
+{
+  "editable_by": "policy_administrator",
+  "settings": [
+    {
+      "key": "finance_max.observe",
+      "label": "Monitoring tasks: highest autonomy",
+      "file": "policies/ai_pair.yaml",
+      "yaml_key": "observe",
+      "value": "A3",
+      "approved_limit": "A3",
+      "options": [
+        "A0",
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "key": "finance_max.analyse",
+      "label": "Analysis tasks: highest autonomy",
+      "file": "policies/ai_pair.yaml",
+      "yaml_key": "analyse",
+      "value": "A3",
+      "approved_limit": "A3",
+      "options": [
+        "A0",
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "key": "finance_max.prepare",
+      "label": "Draft-preparation tasks: highest autonomy",
+      "file": "policies/ai_pair.yaml",
+      "yaml_key": "prepare",
+      "value": "A2",
+      "approved_limit": "A2",
+      "options": [
+        "A0",
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "key": "finance_max.execute",
+      "label": "Execution tasks (payments, filings): highest autonomy",
+      "file": "policies/ai_pair.yaml",
+      "yaml_key": "execute",
+      "value": "A1",
+      "approved_limit": "A1",
+      "options": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "key": "escalation_sla_minutes",
+      "label": "Time allowed to escalate or halt a task (minutes)",
+      "file": "policies/ai_pair.yaml",
+      "yaml_key": "escalation_sla_minutes",
+      "value": "customer_configured",
+      "min": 1,
+      "max": 1440,
+      "allow_unset": true
+    },
+    {
+      "key": "benefit_review_days",
+      "label": "Days until an improvement's benefit is reviewed",
+      "file": "policies/improvement_loop.yaml",
+      "yaml_key": "benefit_review_days",
+      "value": 90,
+      "min": 30,
+      "max": 365
+    },
+    {
+      "key": "stop_rule",
+      "label": "When to stop an improvement that costs more than it returns",
+      "file": "policies/improvement_loop.yaml",
+      "yaml_key": "stop_rule",
+      "value": "benefit_below_cost_for_two_cycles",
+      "options": [
+        "benefit_below_cost_for_one_cycle",
+        "benefit_below_cost_for_two_cycles",
+        "benefit_below_cost_for_three_cycles"
+      ]
+    }
+  ],
+  "locked": [
+    {
+      "rule": "A5 full autonomy is prohibited",
+      "why": "Framework autonomy L4 is prohibited."
+    },
+    {
+      "rule": "Autonomy above the approved limits, including A4",
+      "why": "Needs a policy change through WF40."
+    },
+    {
+      "rule": "Every automated task has one named human owner",
+      "why": "Core of the AI-pair policy."
+    },
+    {
+      "rule": "Nobody approves their own improvement",
+      "why": "Segregation of duties."
+    },
+    {
+      "rule": "The judge model differs from the generator model",
+      "why": "Prevents self-preference."
+    },
+    {
+      "rule": "Regulatory, AI-pair, human-oversight and data-residency constraints (K-05, K-06, K-07, K-09)",
+      "why": "The Improvement Plan never allows them to be relaxed."
+    },
+    {
+      "rule": "Phase 2 (dreaming and simulation) stays off",
+      "why": "Waits until the Phase 1 gate is live."
+    }
+  ],
+  "approvals": [
+    {
+      "item": "policies/ai_pair.yaml",
+      "decision": "approved",
+      "by": "Salil Mishra",
+      "on": "2026-12-20"
+    },
+    {
+      "item": "policies/improvement_loop.yaml",
+      "decision": "approved",
+      "by": "Salil Mishra",
+      "on": "2026-12-20"
+    },
+    {
+      "item": "maturity/policy/ai_pair_finance_overlay.json",
+      "decision": "approved, one point to confirm",
+      "by": "Salil Mishra",
+      "on": "2026-12-20",
+      "note": "The approval question said every finance action stays at A1 or lower. The file limits execution to A1, but allows drafts up to A2 and monitoring or analysis up to A3. Those two limits await confirmation."
+    }
+  ]
+}

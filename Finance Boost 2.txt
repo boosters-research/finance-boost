@@ -1,0 +1,2080 @@
+# UX Handoff Pack — Result 2 of 5
+
+## Onboarding, organisation setup, entity management, user access, documents, configuration and progressive intake
+
+(Part 2 of 5) (Screen-by-screen specifications) (India-first / globally expandable)
+
+This part converts the onboarding and organisation-management architecture into implementation-ready screen specifications.
+
+It is intended for:
+
+- UX/UI designers creating Figma screens and interactive prototypes.
+- Product managers defining functional requirements.
+- Frontend and backend engineers implementing forms, workflows and validation.
+- Finance, legal and compliance teams defining country and entity requirements.
+- QA teams preparing screen-level and end-to-end acceptance tests.
+
+**Core design principle:** collect the minimum information needed to establish the organisation and its operating structure. Request additional information progressively, when a user action, legal requirement, financial workflow or compliance rule makes it necessary.
+
+---
+
+# 1. Onboarding experience architecture
+
+## 1.1 Onboarding objectives
+
+The onboarding experience must:
+
+1. Create or join an organisation.
+2. Establish the group, country and legal-entity hierarchy.
+3. Capture essential company information.
+4. Identify the organisation's operating profile and complexity.
+5. Determine which additional setup information is relevant.
+6. Register formal documents and evidence.
+7. Configure financial and reporting foundations.
+8. Establish banking and payment-control information.
+9. Configure Delegation of Authority (DoA).
+10. Invite users and assign appropriate access.
+11. Connect external systems or import data.
+12. Review the setup and activate the organisation.
+
+The user should not have to complete every setup area before accessing the platform. The system should distinguish between:
+
+- **Essential setup:** needed to establish the organisation and its basic operating context.
+- **Operational setup:** needed before activating particular finance and workflow functions.
+- **Formal setup:** needed when a legal, statutory, contractual or governance process requires it.
+- **Advanced setup:** needed for more complex planning, consolidation, automation or AI functionality.
+
+## 1.2 Onboarding architecture
+
+**Access and organisation entry**
+
+Create organisation / Join organisation
+
+**Essential organisation profile**
+
+Name · Country · Legal form · Activity · FY · Currency
+
+**Group and entity structure**
+
+Parent · Subsidiaries · Countries · Entity relationships
+
+**Progressive setup**
+
+Regulatory profile · Documents · Finance · Banking · DoA · Users
+
+**Data connection and setup validation**
+
+Import · Connect · Verify · Resolve exceptions
+
+**Organisation activated**
+
+Home · My Work · Organisation dashboard
+
+## 1.3 Progressive intake levels
+
+| Level | Name        | Purpose                                           | When required                             |
+| ----- | ----------- | ------------------------------------------------- | ----------------------------------------- |
+| M0    | Essential   | Establish organisation identity and context       | Initial onboarding                        |
+| M1    | Operational | Enable finance and operating workflows            | Before relevant features are activated    |
+| M2    | Formal      | Verify legal, statutory and governance records    | When relevant to entity or obligation     |
+| M3    | Advanced    | Configure sophisticated group and AI capabilities | As required by complexity and feature use |
+
+### M0 — Essential intake
+
+- Organisation name.
+- Country of primary establishment.
+- Legal form.
+- Principal business activity.
+- Operating countries.
+- Financial year.
+- Functional/reporting currency.
+- Revenue band.
+- Employee/staff band.
+- Corporate structure category.
+- Primary finance contact.
+- Responsible executive or administrator.
+
+### M1 — Operational intake
+
+- Entity bank accounts and banking relationships.
+- Chart of Accounts.
+- Cost centres and business units.
+- Finance and accounting owners.
+- Approval authority and DoA.
+- Reporting requirements.
+- Basic budgets and forecasts.
+- Core data integrations.
+
+### M2 — Formal intake
+
+- Incorporation or registration documents.
+- Constitutional documents.
+- Licence and regulatory approvals.
+- Directors and authorised signatories.
+- Shareholding and ownership records.
+- Bank mandates.
+- Filed statutory returns.
+- Approved financial statements.
+- Tax registrations and certificates.
+
+### M3 — Advanced intake
+
+- Consolidation policies.
+- Intercompany accounting.
+- Group reporting rules.
+- Treasury and funding policies.
+- Advanced risk parameters.
+- Model assumptions.
+- Agent permissions.
+- Cross-country data governance.
+- Advanced financial planning.
+
+**Important:** M0–M3 are product-intake levels, not legal-compliance classifications. Legal applicability must be determined independently using the applicable jurisdiction, entity type, activity and effective rules.
+
+---
+
+# 2. Common screen interaction standards
+
+Every onboarding screen must follow the same interaction principles.
+
+## 2.1 Persistent header
+
+| Element           | Behaviour                                                        |
+| ----------------- | ---------------------------------------------------------------- |
+| Product logo      | Returns to the appropriate organisation landing screen           |
+| Organisation name | Shows current organisation                                       |
+| Setup progress    | Shows overall completion without implying statutory completeness |
+| Help              | Opens contextual guidance                                        |
+| Save status       | Shows Saved, Saving or Unsaved changes                           |
+| User menu         | Profile, security, sign out                                      |
+| Exit setup        | Saves progress and returns to the application                    |
+
+## 2.2 Persistent footer
+
+- Back.
+- Save and continue.
+- Save and exit.
+- Skip for now, only when permitted.
+- Help / learn more.
+
+Do not show a Skip option where the information is legally or operationally essential to the action being performed.
+
+## 2.3 Form interaction rules
+
+- Use one logical subject per screen.
+- Show required fields clearly.
+- Hide irrelevant conditional fields.
+- Prefill only from an authorised source.
+- Display source and last-updated date for prefilled data.
+- Allow “Not sure” for non-mandatory fields.
+- Explain why sensitive information is requested.
+- Validate fields inline and at submission.
+- Preserve entered information after validation failure.
+- Avoid asking for the same information again if it already exists and remains valid.
+- Distinguish “Not applicable” from “Not known”.
+- Distinguish “Not yet available” from “Not provided”.
+
+## 2.4 Save and completion states
+
+| State            | Meaning                                                       |
+| ---------------- | ------------------------------------------------------------- |
+| Not started      | No information submitted                                      |
+| In progress      | Some information captured                                     |
+| Saved            | Information saved as draft                                    |
+| Submitted        | Information submitted for review                              |
+| Needs correction | Reviewer requested changes                                    |
+| Verified         | Evidence or source validated                                  |
+| Approved         | Required authority approved                                   |
+| Complete         | Defined setup requirement satisfied                           |
+| Blocked          | Cannot proceed until dependency is resolved                   |
+| Not applicable   | Requirement does not apply, with recorded reason where needed |
+
+---
+
+# 3. Screen-by-screen specifications
+
+## UX-01 — Login and sign-up
+
+**Objective:** Authenticate users securely and provide organisation entry.
+
+### Layout
+
+| Area                | Components                                 |
+| ------------------- | ------------------------------------------ |
+| Main panel          | Product identity and sign-in form          |
+| Secondary panel     | Product explanation or onboarding guidance |
+| Footer              | Privacy, terms, support and language       |
+| Authentication area | Email, password, SSO and MFA flows         |
+
+### Fields and controls
+
+| Field             | Type           | Required       | Behaviour                      |
+| ----------------- | -------------- | -------------- | ------------------------------ |
+| Work email        | Email input    | Yes            | Validate email format          |
+| Password          | Password input | Yes unless SSO | Secure entry                   |
+| Remember device   | Checkbox       | Optional       | Subject to security policy     |
+| Sign in           | Button         | Yes            | Authenticate                   |
+| Forgot password   | Link           | —              | Recovery workflow              |
+| Sign in with SSO  | Button         | Conditional    | Organisation identity provider |
+| Create account    | Link           | —              | Registration flow              |
+| Accept invitation | Link           | Conditional    | Invitation validation          |
+
+### Interactions
+
+1. User enters email and password or uses SSO.
+2. System authenticates.
+3. MFA challenge is presented when required.
+4. System checks organisation memberships and active invitations.
+5. User is directed to organisation selection or onboarding.
+
+### Validation and error states
+
+- Invalid credentials.
+- Unverified email.
+- MFA failure.
+- Expired invitation.
+- Disabled account.
+- Locked account.
+- SSO configuration failure.
+- Suspicious authentication event.
+- Password reset required.
+
+### Security requirements
+
+- Never expose whether a sensitive account exists through an unauthorised recovery response.
+- Rate-limit authentication attempts.
+- Use secure password recovery.
+- Record authentication events.
+- Do not include sensitive information in login error messages.
+
+---
+
+## UX-02 — Welcome: Create or Join Organisation
+
+**Objective:** Establish whether the user is creating a new organisation or joining an existing one.
+
+### Screen layout
+
+## Welcome to your organisation workspace
+
+Create a new organisation or join one to which you have been invited.
+
+**Create organisation**
+
+Set up a new corporate group or standalone entity.
+
+**Join organisation**
+
+Accept an invitation from an existing organisation.
+
+### Interaction specification
+
+| Element             | Behaviour                            |
+| ------------------- | ------------------------------------ |
+| Create organisation | Starts UX-03                         |
+| Join organisation   | Opens invitation lookup              |
+| Invitation code     | Accepts a valid invitation reference |
+| Work email          | Must match invitation policy         |
+| Request access      | Starts access-request workflow       |
+| Back                | Returns to login                     |
+
+### Business rules
+
+- A user may belong to multiple organisations.
+- The user must not automatically receive administrator access.
+- Invitation permissions must be determined by the invitation and organisation policy.
+- Organisation creation may require a verified email or other identity assurance.
+- Duplicate organisation creation should be detected where possible.
+
+### Success state
+
+User proceeds to organisation setup or the invited organisation's landing page.
+
+---
+
+## UX-03 — Organisation Profile
+
+**Objective:** Capture the minimum information required to create an organisation record.
+
+### Layout
+
+1. Organisation identity.
+2. Primary country.
+3. Legal structure.
+4. Business activity.
+5. Reporting preferences.
+6. Responsible contact.
+
+### Field specification
+
+| Field                     | Type                | Required    | Validation / behaviour                                  |
+| ------------------------- | ------------------- | ----------- | ------------------------------------------------------- |
+| Organisation display name | Text                | Yes         | 2–150 characters                                        |
+| Registered legal name     | Text                | Conditional | Exact registered name where applicable                  |
+| Organisation type         | Select              | Yes         | Corporate group, standalone company, partnership, other |
+| Primary country           | Country selector    | Yes         | Drives country-specific configuration                   |
+| Legal form                | Select              | Yes         | Country-specific choices                                |
+| Business activity         | Searchable taxonomy | Yes         | Primary activity                                        |
+| Secondary activities      | Multi-select        | Optional    | Multiple allowed                                        |
+| Website                   | URL                 | Optional    | Valid URL                                               |
+| Establishment date        | Date                | Optional    | Cannot be future-dated without exception                |
+| Financial year start      | Month/date selector | Yes         | Country default suggested, user confirms                |
+| Functional currency       | Currency selector   | Yes         | Valid ISO currency                                      |
+| Reporting currency        | Currency selector   | Optional    | May differ from functional currency                     |
+| Revenue band              | Select              | Yes         | Management segmentation                                 |
+| Staff band                | Select              | Yes         | Management segmentation                                 |
+| Primary finance contact   | User/contact        | Yes         | Must have valid contact information                     |
+| Responsible executive     | User/contact        | Yes         | Accountable person                                      |
+
+### Legal form options
+
+The list must be country-dependent. For India, initial product categories should include:
+
+- Partnership / unlimited liability arrangement.
+- Limited Liability Partnership.
+- Private Limited Company.
+- Public Limited Company.
+- Listed Mainboard Company.
+- Listed SME Company.
+- Financial SPV.
+- Other legally recognised form.
+
+The UI should not treat a listed company as a separate incorporation type where the legal form and listing status are separate concepts. Capture them independently.
+
+### Conditional fields
+
+When a user selects a listed entity:
+
+- Stock exchange.
+- Listing segment.
+- Security identifiers, if relevant.
+- Listing status and effective date.
+
+When a user selects a financial SPV:
+
+- SPV purpose.
+- Sponsor.
+- Financial activity type.
+- Funding arrangement.
+
+### Validation
+
+- Registered legal name may differ from display name.
+- Country must be selected before legal form.
+- Legal form options must be filtered by country.
+- Reporting currency must be valid for the organisation configuration.
+- Revenue and staff bands must not be used to infer statutory applicability.
+- Financial year must be explicit even where a default is suggested.
+
+### Completion
+
+The system creates an organisation profile in `DRAFT` or `SETUP_IN_PROGRESS` state.
+
+---
+
+## UX-04 — Group and Entity Structure
+
+**Objective:** Build the organisation's legal and operating structure.
+
+### Layout
+
+- Left: entity hierarchy tree.
+- Centre: selected entity profile.
+- Right: actions and entity relationships.
+- Top: group/country/entity context.
+
+### Entity hierarchy
+
+**Group / Parent Organisation**
+
+**India**
+
+Private Limited Co.
+
+LLP
+
+**International**
+
+Foreign Subsidiary
+
+Financial SPV
+
+Illustrative hierarchy. Legal ownership and reporting relationships are maintained separately.
+
+### Entity list fields
+
+| Field                  | Type                     | Required    |
+| ---------------------- | ------------------------ | ----------- |
+| Entity display name    | Text                     | Yes         |
+| Registered legal name  | Text                     | Conditional |
+| Entity ID              | System-generated         | Yes         |
+| Country                | Country selector         | Yes         |
+| Legal form             | Country-specific select  | Yes         |
+| Registration number    | Text                     | Conditional |
+| Parent entity          | Entity selector          | Conditional |
+| Ownership relationship | Relationship type        | Conditional |
+| Ownership percentage   | Percentage               | Conditional |
+| Effective date         | Date                     | Conditional |
+| Functional currency    | Currency selector        | Yes         |
+| Financial year         | Date/month configuration | Yes         |
+| Entity status          | Select                   | Yes         |
+| Consolidation status   | Select                   | Conditional |
+
+### Entity relationship types
+
+Do not assume all relationships are simple parent-subsidiary relationships. Support:
+
+- Parent/subsidiary.
+- Direct ownership.
+- Indirect ownership.
+- Associate.
+- Joint venture.
+- Controlled entity.
+- Financial SPV relationship.
+- Branch.
+- Establishment.
+- Operational relationship.
+- Consolidation relationship.
+- Other governed relationship.
+
+### User actions
+
+- Add entity.
+- Edit entity profile.
+- Move entity within hierarchy, subject to permissions.
+- Add relationship.
+- Add country.
+- Import entity structure.
+- Mark entity inactive.
+- Request entity closure.
+- View entity history.
+
+### Validation and controls
+
+- Prevent circular ownership relationships where prohibited.
+- Require effective dates for ownership changes.
+- Preserve previous hierarchy versions.
+- Do not delete entities with linked financial or statutory records.
+- Deactivation must not erase historical data.
+- Ownership and consolidation relationships must not be treated as identical.
+
+### Permissions
+
+Only authorised organisation administrators or corporate governance users may create or alter formal entity structures.
+
+---
+
+## UX-05 — Regulatory and Operating Profile
+
+**Objective:** Collect only the additional details needed to determine which modules, workflows and compliance assessments may be relevant.
+
+### Layout
+
+1. Operating footprint.
+2. Regulated activity.
+3. Corporate structure.
+4. Listing and market status.
+5. Financial activity.
+6. Tax and registration indicators.
+7. Review and confirmation.
+
+### Fields
+
+| Field                                | Type                      | Required    |
+| ------------------------------------ | ------------------------- | ----------- |
+| Operating countries                  | Multi-select              | Yes         |
+| Principal operating country          | Country select            | Yes         |
+| Regulated activity                   | Yes/No/Unsure             | Yes         |
+| Regulator                            | Conditional selector/text | Conditional |
+| Licence status                       | Select                    | Conditional |
+| Licence number                       | Text                      | Conditional |
+| Listed status                        | Yes/No                    | Yes         |
+| Listing exchange                     | Conditional select        | Conditional |
+| Foreign investment                   | Yes/No/Unsure             | Conditional |
+| Intercompany transactions            | Yes/No/Unsure             | Yes         |
+| Import/export activity               | Yes/No/Unsure             | Yes         |
+| Financial services activity          | Yes/No/Unsure             | Yes         |
+| Client or third-party money          | Yes/No/Unsure             | Conditional |
+| Payroll in multiple countries        | Yes/No                    | Yes         |
+| Branches or permanent establishments | Yes/No/Unsure             | Yes         |
+
+### Conditional logic
+
+- If regulated activity = Yes, request the regulator and activity category.
+- If licence status = Licensed, request licence details and evidence.
+- If listed = Yes, request exchange and listing details.
+- If intercompany = Yes, enable intercompany setup.
+- If foreign operations = Yes, prompt for country-specific entity setup.
+- If import/export = Yes, prompt for relevant trade registration and customs details.
+- If client money = Yes, flag the need for specialised controls and applicable rule assessment.
+
+### Critical rule
+
+This screen collects indicators. It must not make a definitive legal conclusion solely from user responses.
+
+Applicability should be assessed by the jurisdiction-specific compliance engine and reviewed by an authorised compliance or legal owner when necessary.
+
+### Output
+
+- Operating profile.
+- Potential applicability indicators.
+- Additional setup requirements.
+- Recommended modules.
+- Outstanding verification tasks.
+
+---
+
+## UX-06 — Setup Checklist
+
+**Objective:** Give the user a single view of setup progress and dependencies.
+
+### Layout
+
+| Section           | Example tasks                            |
+| ----------------- | ---------------------------------------- |
+| Organisation      | Profile, operating countries, legal form |
+| Entities          | Parent, subsidiaries, legal details      |
+| Corporate records | MoA/AoA, registration evidence           |
+| Finance           | Currency, FY, CoA, cost centres          |
+| Banking           | Bank accounts, mandates                  |
+| Authority         | DoA and approval roles                   |
+| Users             | Finance, approver, compliance            |
+| Data              | Accounting integration, imports          |
+| Compliance        | Initial applicability review             |
+| Workflows         | Activate monthly and periodic tasks      |
+
+### Task card fields
+
+- Task name.
+- Description.
+- Entity scope.
+- Responsible owner.
+- Priority.
+- Dependency.
+- Status.
+- Due date, if relevant.
+- Evidence requirement.
+- Completion action.
+
+### Interactions
+
+- Open task.
+- Assign owner.
+- Mark not applicable with reason.
+- Upload evidence.
+- Request help.
+- View dependencies.
+- Resume setup.
+- View completion history.
+
+### Business rules
+
+- Do not make optional setup appear mandatory.
+- Do not block the entire organisation because one optional document is missing.
+- Do block the relevant feature when a mandatory dependency is absent.
+- Statutory obligations must be determined from applicable rules, not the generic onboarding checklist.
+- A completed setup task is not necessarily equivalent to a verified legal record.
+
+### Progress indicators
+
+Show separate measures:
+
+- Organisation profile completion.
+- Entity configuration completion.
+- Finance readiness.
+- Banking readiness.
+- User and authority readiness.
+- Compliance assessment readiness.
+- Workflow readiness.
+
+Do not show one overall percentage that implies the organisation is legally compliant.
+
+---
+
+## UX-07 — Documents and Evidence
+
+**Objective:** Upload, classify, verify and manage formal and operational records.
+
+### Main layout
+
+- Left: document categories.
+- Centre: document register.
+- Right: selected document metadata and preview.
+- Top: upload, import and search.
+
+### Document categories
+
+1. Corporate identity.
+2. Incorporation and registration.
+3. Constitutional documents.
+4. Ownership and beneficial ownership.
+5. Directors and governance.
+6. Banking and mandates.
+7. Tax registrations.
+8. Licences and regulatory permissions.
+9. Financial statements.
+10. Audit reports.
+11. Accounting policies.
+12. Contracts and agreements.
+13. Compliance filings.
+14. Insurance.
+15. Internal policies.
+16. Other evidence.
+
+### Upload fields
+
+| Field               | Type                   | Required    |
+| ------------------- | ---------------------- | ----------- |
+| Document name       | Text                   | Yes         |
+| Document category   | Select                 | Yes         |
+| Entity              | Entity selector        | Yes         |
+| Country             | Derived/select         | Yes         |
+| Document type       | Select                 | Yes         |
+| Document number     | Text                   | Conditional |
+| Issue date          | Date                   | Conditional |
+| Effective date      | Date                   | Conditional |
+| Expiry date         | Date                   | Conditional |
+| Issuing authority   | Text/select            | Conditional |
+| Version             | System/user controlled | Yes         |
+| Confidentiality     | Select                 | Yes         |
+| File                | Upload                 | Yes         |
+| Related record      | Record selector        | Optional    |
+| Notes               | Text                   | Optional    |
+| Verification status | System-controlled      | Yes         |
+
+### Document states
+
+`UPLOADED → CLASSIFICATION_PENDING → CLASSIFIED → VERIFICATION_PENDING → VERIFIED`
+
+Exceptions:
+
+- `REJECTED`
+- `SUPERSEDED`
+- `EXPIRED`
+- `ARCHIVED`
+- `QUARANTINED`
+- `ACCESS_RESTRICTED`
+
+### Document actions
+
+- Upload.
+- Preview.
+- Download, if permitted.
+- Replace with new version.
+- Link to entity or workflow.
+- Request verification.
+- Assign reviewer.
+- Mark superseded.
+- Archive.
+- View history.
+
+### Critical document controls
+
+- Do not overwrite formal documents.
+- New versions must preserve prior versions.
+- File hash and metadata should be retained.
+- Record who uploaded, changed classification or verified a document.
+- Expiry reminders must be configurable.
+- Sensitive files require restricted access.
+- A document uploaded by a user is not automatically verified.
+- OCR-extracted fields must be labelled as extracted and require validation where material.
+
+### Document register columns
+
+| Column               | Description                    |
+| -------------------- | ------------------------------ |
+| Document ID          | Unique record ID               |
+| Name                 | Document title                 |
+| Entity               | Linked legal entity            |
+| Category             | Document classification        |
+| Issue/effective date | Relevant date                  |
+| Expiry date          | If applicable                  |
+| Version              | Current version                |
+| Verification         | Status                         |
+| Owner                | Responsible person             |
+| Access class         | Confidentiality                |
+| Updated              | Last modification              |
+| Linked records       | Related transactions/workflows |
+
+---
+
+## UX-08 — Finance Configuration
+
+**Objective:** Establish the minimum financial settings required for finance and accounting operations.
+
+### Configuration tabs
+
+1. Financial year and periods.
+2. Currency.
+3. Accounting basis.
+4. Chart of Accounts.
+5. Cost centres.
+6. Business units.
+7. Budget dimensions.
+8. Reporting mappings.
+9. Accounting controls.
+
+### Fields
+
+| Field                   | Type          | Required                |
+| ----------------------- | ------------- | ----------------------- |
+| Functional currency     | Currency      | Yes                     |
+| Reporting currency      | Currency      | Conditional             |
+| Financial year start    | Date/month    | Yes                     |
+| Financial year end      | Date/month    | Yes                     |
+| Accounting framework    | Select        | Yes                     |
+| Accounting basis        | Select        | Yes                     |
+| Accounting software     | Select/text   | Optional                |
+| Chart of Accounts       | Import/create | Yes before GL operation |
+| Cost centres            | Import/create | Conditional             |
+| Business units          | Import/create | Conditional             |
+| Department structure    | Import/create | Optional                |
+| Consolidation method    | Select        | Conditional             |
+| Period lock policy      | Configuration | Yes                     |
+| Journal approval policy | Policy link   | Yes                     |
+
+### Accounting framework choices
+
+Country- and entity-dependent configuration should support relevant frameworks such as:
+
+- Ind AS.
+- Indian Accounting Standards where applicable.
+- IFRS.
+- Local GAAP.
+- Other recognised reporting frameworks.
+
+The platform must not automatically assign an accounting framework solely based on country or legal form without applicability validation.
+
+### Chart of Accounts setup
+
+Options:
+
+- Create from approved template.
+- Import from accounting software.
+- Upload CSV/XLSX.
+- Map an existing CoA.
+- Manually create accounts.
+
+### CoA fields
+
+| Field                       | Required    |
+| --------------------------- | ----------- |
+| Account code                | Yes         |
+| Account name                | Yes         |
+| Account type                | Yes         |
+| Parent account              | Conditional |
+| Normal balance              | Yes         |
+| Financial statement mapping | Yes         |
+| Tax mapping                 | Conditional |
+| Cost-centre requirement     | Yes/No      |
+| Intercompany flag           | Yes/No      |
+| Active status               | Yes         |
+| Effective date              | Yes         |
+
+### Validation
+
+- Duplicate account codes.
+- Invalid account hierarchy.
+- Missing statement mappings.
+- Unbalanced mapping structure.
+- Invalid account types.
+- Inactive accounts with new postings.
+- Mapping conflicts across group entities.
+
+### Important controls
+
+- CoA changes must be versioned.
+- Existing posted transactions cannot be silently remapped.
+- Mapping changes require controlled approval.
+- Group reporting mappings must remain separate from local statutory account structures where necessary.
+
+---
+
+## UX-09 — Banking Setup
+
+**Objective:** Register banking relationships and configure bank data connections and payment controls.
+
+### Banking overview
+
+- Bank list.
+- Bank account register.
+- Bank connectivity.
+- Bank statement import.
+- Bank mandates.
+- Signatory information.
+- Account purpose.
+- Restricted/operating account classification.
+
+### Bank account fields
+
+| Field                     | Type              | Required    |
+| ------------------------- | ----------------- | ----------- |
+| Entity                    | Entity selector   | Yes         |
+| Bank name                 | Select/text       | Yes         |
+| Branch/country            | Text/select       | Conditional |
+| Account nickname          | Text              | Yes         |
+| Account type              | Select            | Yes         |
+| Currency                  | Currency          | Yes         |
+| Account number            | Secure input      | Yes         |
+| IFSC / routing identifier | Text              | Conditional |
+| SWIFT/BIC                 | Text              | Conditional |
+| Account holder            | Text              | Yes         |
+| Purpose                   | Select            | Yes         |
+| Restricted status         | Yes/No            | Yes         |
+| Signatory mandate         | Document/link     | Conditional |
+| Bank connection           | Integration       | Optional    |
+| Verification status       | System-controlled | Yes         |
+
+### Account purpose categories
+
+- Operating.
+- Payroll.
+- Tax/statutory.
+- Collections.
+- Escrow.
+- Restricted.
+- Client/third-party money.
+- Debt servicing.
+- Investment.
+- Foreign currency.
+- Project-specific.
+- Other.
+
+### Bank account states
+
+`DRAFT → VERIFICATION_PENDING → VERIFIED → ACTIVE`
+
+Exceptions:
+
+- `REJECTED`
+- `SUSPENDED`
+- `CLOSED`
+- `RESTRICTED`
+- `VERIFICATION_EXPIRED`
+
+### Controls
+
+- Bank account details must be masked by default.
+- Changes require controlled verification.
+- New or modified beneficiary bank details must trigger applicable payment controls.
+- A user-entered bank account is not automatically verified.
+- Bank connectivity and account ownership verification are distinct.
+- Restricted cash must not automatically be treated as available cash.
+- Bank mandates and signatory permissions should be stored as formal evidence.
+
+### Banking actions
+
+- Add bank.
+- Add account.
+- Upload mandate.
+- Verify account.
+- Connect bank feed.
+- Import statement.
+- Suspend account.
+- Close account.
+- Review access and signatories.
+
+---
+
+## UX-10 — Delegation of Authority (DoA)
+
+**Objective:** Configure the organisation's approval authority and segregation-of-duties framework.
+
+### Screen structure
+
+- Approval policy summary.
+- Authority matrix.
+- Approval categories.
+- Monetary thresholds.
+- Entity scope.
+- Approver assignments.
+- Delegation and substitute approvers.
+- Segregation-of-duties rules.
+- Version and effective date.
+
+### DoA rule fields
+
+| Field                | Type                | Required    |
+| -------------------- | ------------------- | ----------- |
+| Policy ID            | System-generated    | Yes         |
+| Policy name          | Text                | Yes         |
+| Entity scope         | Entity/multi-entity | Yes         |
+| Transaction category | Select              | Yes         |
+| Minimum amount       | Currency amount     | Conditional |
+| Maximum amount       | Currency amount     | Conditional |
+| Currency basis       | Select              | Yes         |
+| Approver role/user   | Selector            | Yes         |
+| Approval sequence    | Sequential/parallel | Yes         |
+| Required approvals   | Number/rule         | Yes         |
+| Escalation owner     | User/role           | Conditional |
+| Substitute approver  | User/role           | Conditional |
+| Effective date       | Date                | Yes         |
+| Expiry/review date   | Date                | Conditional |
+| Policy status        | System-controlled   | Yes         |
+
+### Transaction categories
+
+- Supplier invoice.
+- Supplier payment.
+- Advance.
+- Payroll.
+- Tax/statutory payment.
+- Employee reimbursement.
+- CapEx.
+- Treasury transfer.
+- Debt servicing.
+- Intercompany.
+- Refund.
+- Dividend/distribution.
+- Emergency payment.
+- Foreign currency payment.
+- Contract approval.
+- Credit limit.
+- Journal approval.
+- Budget approval.
+
+### Approval logic
+
+The route may depend on:
+
+- Entity.
+- Transaction type.
+- Amount and currency.
+- Budget availability.
+- Cost centre.
+- Counterparty risk.
+- Bank detail changes.
+- Jurisdiction.
+- Funding source.
+- Exception status.
+- Required independent review.
+
+### Critical controls
+
+- Thresholds must be configured from approved policy, not hardcoded.
+- Initiator cannot approve their own transaction where prohibited.
+- Payment executor should be distinct from payment approver where required.
+- Approval must bind to the exact transaction version.
+- Material changes invalidate affected approvals.
+- Delegation must have an effective period and scope.
+- A substitute approver cannot receive broader authority than the original authority unless explicitly authorised.
+- A missing approver must trigger an exception, not silent bypass.
+
+### DoA states
+
+`DRAFT → UNDER_REVIEW → APPROVED → ACTIVE → SUPERSEDED`
+
+Changes create new versions. Existing approvals remain associated with the policy version under which they were granted, subject to policy and law.
+
+---
+
+## UX-11 — User and Role Setup
+
+**Objective:** Invite users, assign role-based access and configure entity-level scope.
+
+### User management tabs
+
+1. Users.
+2. Invitations.
+3. Roles.
+4. Permission matrix.
+5. Entity access.
+6. Approval authority.
+7. Access review.
+8. Deactivated users.
+
+### Invite fields
+
+| Field              | Type                 | Required    |
+| ------------------ | -------------------- | ----------- |
+| Name               | Text                 | Yes         |
+| Work email         | Email                | Yes         |
+| Organisation       | Organisation         | Yes         |
+| Role               | Role selector        | Yes         |
+| Entity scope       | Entity multi-select  | Yes         |
+| Country scope      | Country multi-select | Conditional |
+| Department         | Select               | Optional    |
+| Reporting manager  | User selector        | Optional    |
+| Access start date  | Date                 | Yes         |
+| Access expiry date | Date                 | Conditional |
+| Approval authority | Policy-controlled    | Conditional |
+| Invitation note    | Text                 | Optional    |
+
+### Default role catalogue
+
+| Role                  | Primary access                              |
+| --------------------- | ------------------------------------------- |
+| Organisation owner    | Organisation administration                 |
+| Group administrator   | Group structure and administration          |
+| Country administrator | Country-level administration                |
+| Entity administrator  | Entity-level setup                          |
+| CEO / executive       | Executive reporting and permitted decisions |
+| CFO                   | Finance oversight and authorised approvals  |
+| Financial controller  | Accounting control and close                |
+| FP&A manager          | Budget and forecast                         |
+| Treasury manager      | Cash and banking                            |
+| Accounts payable      | Supplier invoices and AP                    |
+| Accounts receivable   | Billing, AR and collections                 |
+| Tax manager           | Tax workpapers and filing                   |
+| Compliance manager    | Obligation and filing management            |
+| Department manager    | Department submissions and budget           |
+| Approver              | Specific approval authority                 |
+| Auditor               | Controlled read-only audit access           |
+| External advisor      | Restricted assigned access                  |
+| Employee              | Limited employee workflows                  |
+
+### Permission model
+
+Permissions must combine:
+
+1. Role.
+2. Entity scope.
+3. Country scope.
+4. Function.
+5. Record-level access.
+6. Data sensitivity.
+7. Approval authority.
+8. Segregation-of-duties constraints.
+
+### Access controls
+
+- Least privilege by default.
+- No automatic CFO or administrator access from invitation.
+- Approval authority must be separately assigned.
+- External auditors receive time-bound and scoped access.
+- Sensitive information may be masked even for users with general module access.
+- Deactivation must revoke access without deleting historical approval records.
+- Periodic access review must be supported.
+
+### Invitation lifecycle
+
+`CREATED → SENT → ACCEPTED → ACTIVE`
+
+Exceptions:
+
+- `EXPIRED`
+- `REVOKED`
+- `DECLINED`
+- `DELIVERY_FAILED`
+- `ACCESS_SUSPENDED`
+
+---
+
+## UX-12 — Data Connections and Imports
+
+**Objective:** Connect external systems or import financial and corporate data.
+
+### Connector categories
+
+- Accounting / ERP.
+- Banking.
+- CRM.
+- Payroll.
+- Procurement.
+- Billing.
+- Tax.
+- Document management.
+- Identity / SSO.
+- Data warehouse.
+- Other APIs.
+
+### Connector setup flow
+
+1. Select system.
+2. Read permissions and data scope.
+3. Authenticate.
+4. Select entities and accounts.
+5. Map fields.
+6. Preview data.
+7. Validate.
+8. Run test import.
+9. Review exceptions.
+10. Activate synchronisation.
+
+### Import options
+
+- API connection.
+- Secure file upload.
+- CSV/XLSX.
+- Scheduled file import.
+- Webhook/event ingestion.
+- Manual entry.
+
+### Import fields
+
+| Field                | Description                         |
+| -------------------- | ----------------------------------- |
+| Source system        | Originating system                  |
+| Connection ID        | Unique connector                    |
+| Entity               | Destination entity                  |
+| Data category        | GL, AP, AR, bank, payroll etc.      |
+| Import frequency     | Manual, daily, weekly, event-driven |
+| Mapping version      | Approved mapping                    |
+| Last sync            | Timestamp                           |
+| Last successful sync | Timestamp                           |
+| Error count          | Failed records                      |
+| Duplicate count      | Duplicate records                   |
+| Data status          | Current, stale, failed, partial     |
+
+### Import preview
+
+Before import, show:
+
+- Number of records.
+- Total amount, if financial.
+- Date range.
+- Entity scope.
+- Currency.
+- Duplicates.
+- Invalid fields.
+- Missing mandatory values.
+- Unmapped accounts.
+- Reconciliation status.
+- Import impact.
+
+### Critical controls
+
+- Imports must be idempotent.
+- Duplicate events must be detected.
+- Imported actuals must not silently overwrite verified financial records.
+- Failed imports must preserve original source data and error details.
+- Financial totals must be reconcilable to the source.
+- Data access must be limited to authorised entities.
+- Connector tokens and credentials must not be exposed in the UI.
+
+### Connector states
+
+`NOT_CONNECTED → AUTHENTICATION_PENDING → CONNECTED → TESTING → ACTIVE`
+
+Exceptions:
+
+- `EXPIRED`
+- `DISCONNECTED`
+- `SYNC_FAILED`
+- `PARTIAL_SYNC`
+- `PERMISSION_REVOKED`
+- `CONFIGURATION_ERROR`
+
+---
+
+## UX-13 — Workflow Activation
+
+**Objective:** Enable the organisation's first recurring finance and compliance workflows.
+
+### Screen structure
+
+- Recommended workflows.
+- Workflow catalogue.
+- Frequency.
+- Owner.
+- Reviewer.
+- Approver.
+- First due date.
+- Entity scope.
+- Activation status.
+
+### Recommended initial workflows
+
+| Workflow                    | Frequency             | Typical owner       |
+| --------------------------- | --------------------- | ------------------- |
+| Daily cash position         | Daily                 | Treasury            |
+| Payment review              | Event-driven          | Finance approver    |
+| Receivables follow-up       | Daily/weekly          | AR                  |
+| Payables review             | Weekly                | AP                  |
+| Bank reconciliation         | Daily/weekly/monthly  | Treasury/accounting |
+| Monthly management accounts | Monthly               | Controller          |
+| Budget variance review      | Monthly               | FP&A                |
+| Tax reconciliation          | Monthly/quarterly     | Tax                 |
+| Compliance calendar         | Event-driven/periodic | Compliance          |
+| Risk review                 | Quarterly             | Risk/Finance        |
+| Financial forecast          | Monthly/quarterly     | FP&A                |
+| Annual budget               | Annual                | CFO/FP&A            |
+
+The user may select only the workflows relevant to their organisation.
+
+### Activation fields
+
+- Workflow.
+- Entity scope.
+- Frequency.
+- Start date.
+- Timezone.
+- Owner.
+- Reviewer.
+- Approver.
+- Reminder settings.
+- Escalation rules.
+- Required evidence.
+- Activation authority.
+
+### Validation
+
+- Owner must be an active user with appropriate access.
+- Reviewer and approver roles must satisfy workflow policy.
+- Statutory due dates must be derived from the applicable rule catalogue.
+- A workflow cannot be activated with unresolved mandatory dependencies.
+- Activation must create a versioned workflow definition.
+
+### Actions
+
+- Activate.
+- Save as draft.
+- Preview schedule.
+- Assign owner.
+- Configure participants.
+- View dependency.
+- Request approval.
+
+---
+
+## UX-14 — Setup Review and Organisation Activation
+
+**Objective:** Confirm the organisation's setup state and activate the workspace.
+
+### Review sections
+
+1. Organisation profile.
+2. Group/entity structure.
+3. Operating and regulatory profile.
+4. Documents and evidence.
+5. Finance configuration.
+6. Banking.
+7. DoA.
+8. Users and access.
+9. Data connections.
+10. Workflow activation.
+
+### Review table
+
+| Area                  | Status               | Action              |
+| --------------------- | -------------------- | ------------------- |
+| Organisation profile  | Complete             | View                |
+| Entity structure      | Complete             | View                |
+| Regulatory profile    | Review required      | Review              |
+| Corporate documents   | Partial              | Upload missing      |
+| Finance configuration | Complete             | View                |
+| Banking               | Pending verification | Verify              |
+| DoA                   | Draft                | Submit for approval |
+| User access           | Complete             | View                |
+| Data connections      | Not connected        | Configure           |
+| Workflows             | Draft                | Activate            |
+
+### Activation rules
+
+The platform should support two distinct concepts:
+
+- **Workspace activation:** users can start operating in the platform.
+- **Operational readiness:** a specific module or process has satisfied its prerequisites.
+
+For example, the organisation may activate its workspace before bank connectivity is established. Payment execution must remain unavailable until banking and payment-control requirements are satisfied.
+
+### Confirmation screen
+
+Show:
+
+- Organisation name.
+- Number of entities.
+- Operating countries.
+- Active users.
+- Configured workflows.
+- Outstanding setup tasks.
+- Blocked modules.
+- Outstanding verification requirements.
+
+### Actions
+
+- Activate workspace.
+- Return to setup.
+- Assign outstanding tasks.
+- Download setup summary.
+- Invite more users.
+
+### Post-activation destination
+
+User lands on the organisation Home dashboard with:
+
+- Setup completion summary.
+- Outstanding tasks.
+- Recommended next actions.
+- My Work.
+- Entity selector.
+- Recent activity.
+
+---
+
+# 4. Organisation management screens after onboarding
+
+Onboarding creates the organisation. These screens support its ongoing maintenance.
+
+## UX-15A — Organisation Overview
+
+**Objective:** Provide a central profile of the organisation and its operational state.
+
+### Content
+
+- Organisation identity.
+- Registered details.
+- Operating countries.
+- Legal entity count.
+- Business activities.
+- Group hierarchy.
+- Primary contacts.
+- Financial year and currency.
+- Organisation status.
+- Setup/readiness status.
+- Linked documents.
+- Recent changes.
+
+### Actions
+
+- Edit permitted profile fields.
+- Request controlled change.
+- Add country.
+- Add entity.
+- View corporate documents.
+- Review access.
+- View audit history.
+
+### Editable classifications
+
+| Classification       | Behaviour                                               |
+| -------------------- | ------------------------------------------------------- |
+| E1 User-maintained   | Direct edit where authorised                            |
+| E2 Controlled change | Change request, review and approval                     |
+| E3 Formal record     | Original retained; controlled correction or replacement |
+
+## UX-15B — Entity Detail
+
+**Objective:** Display and maintain a single legal entity's profile.
+
+### Tabs
+
+1. Overview.
+2. Legal identity.
+3. Ownership.
+4. Directors and officers.
+5. Corporate documents.
+6. Finance configuration.
+7. Banking.
+8. Compliance.
+9. Users and permissions.
+10. Workflows.
+11. Financial statements.
+12. Audit history.
+
+### Entity status
+
+- Draft.
+- Active.
+- Dormant.
+- Suspended.
+- Under restructuring.
+- Closing.
+- Closed.
+- Deregistered.
+
+Status changes must not erase historic records or automatically terminate obligations without a reviewed applicability determination.
+
+## UX-15C — Country Workspace
+
+**Objective:** Manage jurisdiction-specific settings across all entities in a country.
+
+### Content
+
+- Country profile.
+- Local entities.
+- Local currencies.
+- Financial year settings.
+- Country-specific accounting and tax settings.
+- Regulatory catalogue.
+- Local filing calendar.
+- Local advisors and service providers.
+- Local bank relationships.
+- Local policies.
+- Country-specific data residency settings.
+
+### Rules
+
+- Country-level configuration must not override entity-specific legal requirements.
+- A group-level policy may provide a baseline, but local rules must take precedence where applicable.
+- Conflicts between group policy and local law must be surfaced for review.
+
+---
+
+# 5. Corporate registers and governance configuration
+
+## UX-42A — Corporate Registers
+
+**Objective:** Maintain core legal and governance registers at group and entity level.
+
+### Register catalogue
+
+| Register                    | Core information                                          |
+| --------------------------- | --------------------------------------------------------- |
+| Directors and officers      | Name, appointment, cessation, role, effective dates       |
+| Shareholders / members      | Holder, class, holding, effective date                    |
+| Share capital               | Authorised, issued and paid-up capital where relevant     |
+| Beneficial ownership        | Beneficial owner, nature and extent of interest, evidence |
+| Registered office           | Address, effective period                                 |
+| Licences                    | Licence, authority, validity and restrictions             |
+| Banking partners            | Bank, accounts and services                               |
+| Authorised signatories      | Mandate, authority, effective dates                       |
+| Resolutions                 | Type, date, approval and evidence                         |
+| Related-party relationships | Parties, relationship and effective period                |
+| Corporate events            | Incorporation, merger, restructuring, closure             |
+
+### Common register fields
+
+- Record ID.
+- Entity.
+- Register type.
+- Subject/party.
+- Relevant dates.
+- Source/evidence.
+- Status.
+- Owner.
+- Reviewer.
+- Last verified.
+- Effective from/to.
+- Version.
+- Related records.
+
+### Important behaviour
+
+- Formal register entries cannot be silently overwritten.
+- Corrections must retain the original.
+- Effective dates must be distinguished from entry dates.
+- Historical records must remain available to authorised users.
+- The register should support country-specific required fields.
+
+## UX-42B — Directors and Officers
+
+### Fields
+
+- Full legal name.
+- Role or designation.
+- Appointment date.
+- Cessation date.
+- Appointment authority.
+- Relevant registration/identifier fields where lawful and necessary.
+- Residential/contact details with restricted access.
+- Board/committee memberships.
+- Signatory authority.
+- Related resolution.
+- Evidence.
+- Status.
+
+### Actions
+
+- Add appointment.
+- Record cessation.
+- Change role.
+- Link resolution.
+- Link signatory mandate.
+- Request verification.
+- View appointment history.
+
+## UX-42C — Shareholders and Ownership
+
+### Fields
+
+- Holder name/type.
+- Entity.
+- Share/class type.
+- Number or percentage held.
+- Holding effective date.
+- Ownership type: direct/indirect.
+- Parent/underlying holder.
+- Beneficial owner relationship.
+- Evidence.
+- Verification status.
+
+Support ownership chains without confusing legal shareholder, ultimate beneficial owner and economic beneficiary.
+
+## UX-42D — Banking Partners and Services
+
+Maintain:
+
+- Bank relationship.
+- Service type.
+- Entity scope.
+- Account list.
+- Facility and borrowing relationships.
+- Treasury service.
+- Bank contacts.
+- Mandate.
+- Contract/service document.
+- Renewal date.
+- Relationship owner.
+
+---
+
+# 6. Progressive intake decision engine
+
+The onboarding experience should use a configurable rule engine to determine which additional questions and setup tasks are required.
+
+## 6.1 Input dimensions
+
+| Dimension           | Values                                  |
+| ------------------- | --------------------------------------- |
+| Revenue             | R1–R5                                   |
+| Staff count         | S1–S5                                   |
+| Regulatory profile  | G0–G3, multiple selections permitted    |
+| Corporate structure | C1–C5, overlapping categories permitted |
+| Country count       | Single / Multiple                       |
+| Entity count        | Single / Multiple                       |
+| Business activity   | Configurable taxonomy                   |
+| Foreign operations  | Yes / No / Unknown                      |
+| Intercompany        | Yes / No / Unknown                      |
+| Listing status      | Listed / Unlisted / Unknown             |
+| Financial services  | Yes / No / Unknown                      |
+| Client money        | Yes / No / Unknown                      |
+
+### Revenue segmentation defaults
+
+| Band          | Annual revenue         |
+| ------------- | ---------------------- |
+| R1 Micro      | Below ₹1 crore         |
+| R2 Small      | ₹1–10 crore            |
+| R3 Medium     | ₹10–100 crore          |
+| R4 Large      | ₹100–1,000 crore       |
+| R5 Enterprise | ₹1,000 crore and above |
+
+### Staff segmentation defaults
+
+| Band | Staff       |
+| ---- | ----------- |
+| S1   | 1–10        |
+| S2   | 11–50       |
+| S3   | 51–250      |
+| S4   | 251–1,000   |
+| S5   | Above 1,000 |
+
+These bands are management-oriented product defaults, not statutory thresholds.
+
+## 6.2 Complexity profiles
+
+| Profile                | Typical setup depth                                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| Micro/simple           | Essential profile, basic finance, simple approval and document setup                |
+| Small/growing          | Cost centres, AP/AR, budget, bank controls, monthly review                          |
+| Medium/complex         | Departmental finance, fixed assets, close, tax, intercompany where applicable       |
+| Regulated/licensed     | Licence, regulatory reporting, capital/liquidity and governance workflows           |
+| Domestic multi-entity  | Entity-specific configuration and consolidation                                     |
+| International MNC      | Local entity and country settings, currencies, FX, intercompany and restricted cash |
+| Listed/public-interest | Board, disclosure, exchange and investor reporting controls                         |
+| Financial SPV          | Sponsor, purpose, funding, security, cash waterfall and special reporting           |
+
+### Rule-engine output
+
+For each profile, the engine should produce:
+
+- Required intake questions.
+- Recommended setup tasks.
+- Potential compliance assessment tasks.
+- Relevant modules.
+- Required evidence.
+- Responsible owner.
+- Dependencies.
+- Priority.
+- Reason for requirement.
+- Rule version and effective date.
+
+The user should be able to see *why* an additional question or document is being requested.
+
+## 6.3 Conditional-question example
+
+**Example: Does the organisation have operations outside its home country?**
+
+Yes
+
+No
+
+Not sure
+
+Illustrative conditional interaction.
+
+---
+
+# 7. Field editability and change-control specification
+
+Every field should be classified before implementation.
+
+## 7.1 E1 — User-maintained
+
+Examples:
+
+- Organisation description.
+- Business activity notes.
+- Department labels.
+- Management targets.
+- Forecast assumptions.
+- Non-formal contact preferences.
+
+**Behaviour:** direct edit, with ordinary change history where appropriate.
+
+## 7.2 E2 — Controlled change
+
+Examples:
+
+- Financial year.
+- Functional currency.
+- Ownership relationships.
+- DoA.
+- Bank account status.
+- Credit limit.
+- Accounting policy.
+- Budget baseline.
+- Compliance owner.
+- Signatory assignments.
+
+**Behaviour:**
+
+1. User selects Edit / Request change.
+2. System shows current value.
+3. User enters proposed value.
+4. Reason is captured.
+5. Evidence is attached where required.
+6. Reviewer/approver is determined.
+7. Change is approved or rejected.
+8. New version is created if approved.
+9. Dependencies are updated.
+10. Previous version remains available.
+
+## 7.3 E3 — Formal record
+
+Examples:
+
+- Incorporation certificate.
+- MoA and AoA.
+- Filed statutory returns.
+- Executed contracts.
+- Approved financial statements.
+- Board resolutions.
+- Statutory registers.
+- Bank mandates.
+- Regulatory licences.
+
+**Behaviour:**
+
+- Original is preserved.
+- New version or correction is added.
+- Verification status is explicit.
+- Old version remains traceable.
+- No silent overwrite or deletion.
+- Formal correction is not represented as a change to the original issued or filed document.
+
+## 7.4 Change request screen
+
+**UX-CR01 — Controlled Change Request**
+
+| Field          | Behaviour                                      |
+| -------------- | ---------------------------------------------- |
+| Record         | Select affected record                         |
+| Field          | Select affected attribute                      |
+| Existing value | Read-only                                      |
+| Proposed value | Editable                                       |
+| Reason         | Required                                       |
+| Effective date | Required where relevant                        |
+| Evidence       | Conditional                                    |
+| Dependencies   | System-generated                               |
+| Reviewer       | Determined by policy                           |
+| Status         | Draft, submitted, reviewed, approved, rejected |
+
+### Change lifecycle
+
+`DRAFT → SUBMITTED → UNDER_REVIEW → APPROVED / REJECTED → IMPLEMENTED → VERIFIED`
+
+Changes requiring a formal record update must include the new evidence and preserve the old record.
+
+---
+
+# 8. Setup dashboard and operational readiness
+
+## 8.1 Setup readiness dashboard
+
+The setup dashboard should be accessible after initial organisation creation.
+
+### Main cards
+
+- Organisation profile.
+- Entity structure.
+- Corporate documents.
+- Finance configuration.
+- Banking.
+- DoA.
+- Users and permissions.
+- Data connections.
+- Compliance assessment.
+- Workflow activation.
+
+### Readiness statuses
+
+| Status           | Meaning                                   |
+| ---------------- | ----------------------------------------- |
+| Not started      | No setup activity                         |
+| In progress      | Setup being completed                     |
+| Ready for review | Submitted for review                      |
+| Verified         | Required information verified             |
+| Active           | Feature available                         |
+| Blocked          | Required dependency absent                |
+| Not applicable   | Requirement not relevant, with reason     |
+| Review required  | Existing configuration needs reassessment |
+
+### Feature-specific readiness
+
+Do not use one global “100% ready” indicator.
+
+Example:
+
+| Module               | Readiness                   |
+| -------------------- | --------------------------- |
+| Organisation profile | (Ready)                     |
+| Document register    | (Ready)                     |
+| General ledger       | (CoA required)              |
+| Payment execution    | (Bank verification pending) |
+| Compliance           | (Applicability review)      |
+| AI assistant         | (Data permissions pending)  |
+
+---
+
+# 9. Screen state and validation matrix
+
+The following requirements apply across UX-01 to UX-14.
+
+| Screen                   | Empty state        | Validation                       | Permission restriction        | Key exception                    |
+| ------------------------ | ------------------ | -------------------------------- | ----------------------------- | -------------------------------- |
+| UX-01 Login              | No session         | Credentials/MFA                  | Disabled account              | Authentication failure           |
+| UX-02 Create/Join        | No organisation    | Invitation/email                 | Invitation authority          | Expired invitation               |
+| UX-03 Profile            | Blank profile      | Required identity fields         | Restricted profile edit       | Duplicate organisation           |
+| UX-04 Entity structure   | First entity       | Country/legal form/relationships | Structure edit restriction    | Circular or invalid relationship |
+| UX-05 Regulatory profile | No indicators      | Conditional completeness         | Compliance review restriction | Applicability uncertain          |
+| UX-06 Checklist          | No tasks           | Dependencies                     | Task assignment restriction   | Blocked dependency               |
+| UX-07 Documents          | No documents       | File type/size/metadata          | Restricted documents          | Upload/verification failure      |
+| UX-08 Finance setup      | No CoA             | Account/mapping validity         | Controlled configuration      | Invalid mapping                  |
+| UX-09 Banking            | No accounts        | Bank details                     | Restricted bank data          | Verification failure             |
+| UX-10 DoA                | No authority rules | Threshold/approver validity      | Authority approval            | Missing/overlapping route        |
+| UX-11 Users              | No users           | Email/role/scope                 | Admin only                    | Invitation failure               |
+| UX-12 Connections        | No connectors      | Authentication/mapping           | Integration admin             | Partial sync                     |
+| UX-13 Workflow           | No workflows       | Owner/dependencies               | Activation authority          | Missing required approver        |
+| UX-14 Activation         | Incomplete setup   | Readiness rules                  | Activation authority          | Critical blocker                 |
+
+---
+
+# 10. Data model and system dependencies
+
+## 10.1 Core onboarding data objects
+
+| Data object               | Purpose                                        |
+| ------------------------- | ---------------------------------------------- |
+| OrganisationProfile       | Organisation-level information                 |
+| OrganisationLocation      | Registered and operating locations             |
+| OrganisationContact       | Contact details                                |
+| OrganisationStatus        | Organisation lifecycle                         |
+| CountryProfile            | Country-specific configuration                 |
+| LegalEntity               | Registered legal entity                        |
+| EntityRelationship        | Ownership, control and reporting relationships |
+| EntityStatus              | Entity lifecycle                               |
+| OwnershipRecord           | Shareholding and ownership                     |
+| BeneficialOwnershipRecord | Beneficial ownership                           |
+| DirectorRecord            | Directors and officers                         |
+| CorporateRegisterEntry    | Formal governance records                      |
+| DocumentRecord            | Document metadata                              |
+| DocumentVersion           | Versioned document storage reference           |
+| EvidenceRecord            | Evidence and verification                      |
+| FinancialConfiguration    | FY, currency and accounting basis              |
+| ChartOfAccount            | Account structure                              |
+| CostCentre                | Cost-centre structure                          |
+| BankAccount               | Entity bank account                            |
+| BankMandate               | Signatory and authority mandate                |
+| ApprovalPolicy            | DoA policy                                     |
+| ApprovalRule              | Approval routing rule                          |
+| UserProfile               | Platform user                                  |
+| Role                      | Role definition                                |
+| PermissionAssignment      | Access permission                              |
+| UserEntityScope           | Entity access                                  |
+| IntegrationConnection     | External connector                             |
+| ImportJob                 | Import execution                               |
+| WorkflowDefinition        | Workflow configuration                         |
+| SetupTask                 | Onboarding task                                |
+| ChangeRequest             | Controlled change                              |
+| AuditEvent                | Audit record                                   |
+
+## 10.2 Primary relationships
+
+\#chatgpt-mermaid-\_r_7gg\_{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;fill:rgb(26, 28, 31);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_7gg\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_7gg\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_7gg\_ .error-icon{fill:rgba(255, 255, 255, 0.9607843137254902);}#chatgpt-mermaid-\_r_7gg\_ .error-text{fill:rgb(26, 28, 31);stroke:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_7gg\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_7gg\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_7gg\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_7gg\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_7gg\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_7gg\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_7gg\_ .marker{fill:rgba(26, 28, 30, 0.49411764705882355);stroke:rgba(26, 28, 30, 0.49411764705882355);}#chatgpt-mermaid-\_r_7gg\_ .marker.cross{stroke:rgba(26, 28, 30, 0.49411764705882355);}#chatgpt-mermaid-\_r_7gg\_ svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_7gg\_ p{margin:0;}#chatgpt-mermaid-\_r_7gg\_ .entityBox{fill:rgb(224, 237, 254);stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_7gg\_ .relationshipLabelBox{fill:rgba(255, 255, 255, 0.9607843137254902);opacity:0.7;background-color:rgba(255, 255, 255, 0.9607843137254902);}#chatgpt-mermaid-\_r_7gg\_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-\_r_7gg\_ .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#chatgpt-mermaid-\_r_7gg\_ .edgeLabel{background-color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_7gg\_ .edgeLabel .label rect{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_7gg\_ .edgeLabel .label text{fill:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_7gg\_ .edgeLabel .label{fill:rgb(83, 154, 248);font-size:14px;}#chatgpt-mermaid-\_r_7gg\_ .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_7gg\_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-\_r_7gg\_ .node rect,#chatgpt-mermaid-\_r_7gg\_ .node circle,#chatgpt-mermaid-\_r_7gg\_ .node ellipse,#chatgpt-mermaid-\_r_7gg\_ .node polygon{fill:rgb(224, 237, 254);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_7gg\_ .relationshipLine{stroke:rgba(26, 28, 30, 0.49411764705882355);stroke-width:1px;fill:none;}#chatgpt-mermaid-\_r_7gg\_ .marker{fill:none!important;stroke:rgba(26, 28, 30, 0.49411764705882355)!important;stroke-width:1;}#chatgpt-mermaid-\_r_7gg\_ [data-look=neo].labelBkg{background-color:rgba(255, 255, 255, 0.5);}#chatgpt-mermaid-\_r_7gg\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_7gg\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_7gg\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_7gg\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_7gg\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_7gg\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_7gg\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_7gg\_ :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}ORGANISATIONCOUNTRY_PROFILELEGAL_ENTITYENTITY_RELATIONSHIPDOCUMENT_RECORDDOCUMENT_VERSIONOWNERSHIP_RECORDDIRECTOR_RECORDFINANCIAL_CONFIGURATIONBANK_ACCOUNTBANK_MANDATEAPPROVAL_POLICYAPPROVAL_RULEUSER_PROFILEPERMISSION_ASSIGNMENTUSER_ENTITY_SCOPEINTEGRATION_CONNECTIONSETUP_TASKCHANGE_REQUESTAUDIT_EVENToperates_incontainsparticipates_inownshasrecordsrecordshasmaintainsgoverned_bygoverned_bycontainshasreceivesscoped_byconnectsrequiressubject_torecords
+
+## 10.3 System dependencies
+
+| Screen | Backend dependency                                    |
+| ------ | ----------------------------------------------------- |
+| UX-01  | Identity and authentication                           |
+| UX-02  | Organisation membership and invitations               |
+| UX-03  | Organisation profile and country taxonomy             |
+| UX-04  | Entity registry and relationship engine               |
+| UX-05  | Activity taxonomy and regulatory applicability engine |
+| UX-06  | Setup task engine                                     |
+| UX-07  | Document management and evidence                      |
+| UX-08  | Accounting configuration service                      |
+| UX-09  | Banking and bank connectivity                         |
+| UX-10  | DoA and approval policy engine                        |
+| UX-11  | Identity, roles and permissions                       |
+| UX-12  | Integration gateway and import service                |
+| UX-13  | Workflow orchestration                                |
+| UX-14  | Readiness and activation service                      |
+
+---
+
+# 11. Onboarding notifications and events
+
+## 11.1 User notifications
+
+- Organisation successfully created.
+- Invitation sent.
+- Invitation accepted.
+- Entity added.
+- Document uploaded.
+- Document verification requested.
+- Document rejected.
+- Banking verification pending.
+- DoA submitted for approval.
+- User access granted.
+- User access request pending.
+- Integration connection failed.
+- Import validation failed.
+- Workflow activation completed.
+- Setup blocker identified.
+- Organisation activated.
+
+## 11.2 System events
+
+Examples of event names:
+
+```
+organisation.created
+organisation.profile.updated
+entity.created
+entity.relationship.changed
+country.added
+document.uploaded
+document.verified
+document.superseded
+financial.configuration.updated
+bank.account.created
+bank.account.verified
+approval.policy.submitted
+approval.policy.activated
+user.invited
+user.activated
+permission.assigned
+integration.connected
+import.completed
+import.failed
+workflow.activated
+setup.task.completed
+change.request.approved
+organisation.activated
+```
+
+Every event should carry:
+
+- Event ID.
+- Organisation ID.
+- Entity ID where relevant.
+- User/system actor.
+- Timestamp.
+- Source.
+- Correlation ID.
+- Object reference.
+- Version.
+- Outcome.
+- Relevant audit reference.
+
+---
+
+# 12. Acceptance criteria for Part 2
+
+## 12.1 Onboarding
+
+- User can create an organisation.
+- User can join through a valid invitation.
+- User can save and resume onboarding.
+- Essential intake can be completed without unnecessary documents.
+- Conditional questions appear only when relevant.
+- Country determines available legal forms and configuration options.
+- Revenue and staff bands do not determine legal applicability.
+- User can mark an answer as unknown where allowed.
+- Setup progress is visible.
+- Organisation activation is separate from module readiness.
+
+## 12.2 Entity management
+
+- User can create a parent and subsidiary structure.
+- User can create multiple countries.
+- Legal ownership is distinguishable from consolidation relationships.
+- Ownership effective dates are supported.
+- Invalid circular relationships are prevented where applicable.
+- Entity status changes preserve historical data.
+- Formal identity fields require controlled changes.
+
+## 12.3 Documents
+
+- User can upload and classify documents.
+- Documents are linked to entities.
+- Document versions are retained.
+- Verification is separate from upload.
+- Expiry reminders can be configured.
+- Sensitive documents are permission-restricted.
+- OCR data is not automatically treated as verified.
+
+## 12.4 Finance and banking
+
+- User can configure currency and financial year.
+- User can import or create a CoA.
+- Account mappings are validated.
+- CoA changes are versioned.
+- Bank details are masked.
+- Bank verification is distinct from bank connection.
+- Restricted accounts are identified.
+- Bank mandates are linked to formal evidence.
+
+## 12.5 DoA and user access
+
+- DoA can be configured by entity and transaction category.
+- Approval thresholds are configurable.
+- Approver authority is separate from general role permissions.
+- Approval routes respect segregation of duties.
+- Delegation has effective dates and scope.
+- Invitations can be revoked or expire.
+- User permissions are entity-scoped.
+- Access removal preserves historical approvals and audit records.
+
+## 12.6 Integrations and activation
+
+- Connectors use secure authentication.
+- Import preview identifies invalid and duplicate records.
+- Imports preserve source references.
+- Failed imports can be safely retried.
+- Workflow activation checks prerequisites.
+- Activation does not falsely imply legal compliance.
+- Workspace activation can occur while noncritical setup remains incomplete.
+- Feature-specific blockers are clearly explained.
+
+---
+
+# 13. Design handoff checklist for Part 2
+
+The design team should produce the following screens and prototypes.
+
+| Screen ID | Deliverable                      | Priority |
+| --------- | -------------------------------- | -------- |
+| UX-01     | Login and authentication         | P0       |
+| UX-02     | Create or join organisation      | P0       |
+| UX-03     | Organisation profile             | P0       |
+| UX-04     | Group and entity structure       | P0       |
+| UX-05     | Regulatory and operating profile | P0       |
+| UX-06     | Setup checklist                  | P0       |
+| UX-07     | Document register and upload     | P0       |
+| UX-08     | Finance configuration            | P0       |
+| UX-09     | Banking setup                    | P0       |
+| UX-10     | DoA configuration                | P0       |
+| UX-11     | User and role management         | P0       |
+| UX-12     | Data connections and imports     | P0       |
+| UX-13     | Workflow activation              | P0       |
+| UX-14     | Setup review and activation      | P0       |
+| UX-15A    | Organisation overview            | P0       |
+| UX-15B    | Entity detail                    | P0       |
+| UX-15C    | Country workspace                | P1       |
+| UX-42A    | Corporate registers              | P1       |
+| UX-42B    | Directors and officers           | P1       |
+| UX-42C    | Shareholders and ownership       | P1       |
+| UX-42D    | Banking partners and services    | P1       |
+| UX-CR01   | Controlled change request        | P0       |
+
+### Required Figma states for each screen
+
+- Default.
+- Empty.
+- Loading.
+- Validation error.
+- Permission restricted.
+- Saving.
+- Saved.
+- Submitted.
+- Review pending.
+- Approved.
+- Rejected.
+- Conflict.
+- Mobile layout.
+- Tablet layout.
+
+---
+
+# 14. Part 2 completeness audit
+
+## Onboarding and organisation setup coverage
+
+Organisation creation and identity (Covered)
+
+Group and entity hierarchy (Covered)
+
+Progressive regulatory intake (Covered)
+
+Setup checklist and activation (Covered)
+
+Document management and evidence (Covered)
+
+Financial configuration (Covered)
+
+Banking and mandates (Covered)
+
+Delegation of Authority (Covered)
+
+Users, roles and permissions (Covered)
+
+Data connections and imports (Covered)
+
+Corporate registers (Covered)
+
+Controlled change and versioning (Covered)
+
+Data objects and dependencies (Covered)
+
+Error states and acceptance criteria (Covered)
+
+## Remaining implementation dependencies
+
+The following must be finalised before production release:
+
+1. Country-specific legal-form and registration taxonomies.
+2. Official regulatory and filing rule catalogue.
+3. Final accounting framework and CoA templates by entity type.
+4. Approved DoA thresholds and substitution rules.
+5. Bank connectivity and account verification providers.
+6. Identity provider and SSO configuration.
+7. Document retention, archival and legal-hold policies.
+8. Country-specific data residency and cross-border data rules.
+9. Integration provider coverage and API contracts.
+10. Final user-role and permission matrix.
+
+These are controlled business and technical dependencies—not reasons to make onboarding longer. The UX should allow the organisation to proceed with non-dependent setup while these items are resolved.
+
+---
+
+## Part 2 — Definition of done
+
+Part 2 is ready for design-to-engineering handoff when:
+
+- All 14 onboarding screens have approved layouts and interactions.
+- Organisation and entity data models are agreed.
+- Conditional intake rules are mapped to a versioned rule engine.
+- E1/E2/E3 editability is defined for every field.
+- Document upload, verification and versioning are specified.
+- Banking and DoA controls are mapped to the payment workflow.
+- User access is scoped to group, country and entity.
+- Integration and import exceptions are defined.
+- Workspace activation and feature readiness are separate.
+- All core screens have desktop, tablet and mobile specifications.
+- UAT scenarios cover normal, exception and recovery paths.
+
+**Next in the five-part pack:** Part 3 — Finance, FP&A, accounting, treasury, payments, approvals, reconciliations and financial close, with detailed screen-level interaction specifications.

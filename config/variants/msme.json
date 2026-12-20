@@ -1,0 +1,67 @@
+{
+  "tier": "msme",
+  "status": "first draft for redesign",
+  "focus": "Books, bank, cash and tax. People release payments themselves; there is no payment agent.",
+  "gates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "autonomy_limits": "Same for every tier: maturity/policy/ai_pair_finance_overlay.json",
+  "agents": [
+    "A01",
+    "A02",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A13",
+    "A14",
+    "A17",
+    "A18",
+    "A19",
+    "A23",
+    "A28",
+    "A29",
+    "A31",
+    "A32",
+    "A36",
+    "A45"
+  ],
+  "people": {
+    "Director": [
+      "Group CFO",
+      "Authorised Signatory"
+    ],
+    "Finance Manager": [
+      "Group Controller",
+      "Group Treasurer",
+      "Head of FP&A",
+      "FP&A Manager",
+      "AI Platform Owner"
+    ],
+    "Accountant": [
+      "Entity Controller",
+      "AP Manager",
+      "AR Manager",
+      "Treasury Accountant",
+      "Records Manager",
+      "Data Steward",
+      "Implementation Lead"
+    ],
+    "External accountant": [
+      "Head of Tax",
+      "Head of Compliance",
+      "Internal Audit Lead",
+      "Head of Internal Control"
+    ],
+    "Independent adviser": [
+      "Framework Owner"
+    ]
+  }
+}

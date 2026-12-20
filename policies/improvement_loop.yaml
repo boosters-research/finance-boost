@@ -1,0 +1,32 @@
+# Framework self-improvement loop (Improvement Plan D24 IMP, D25 ASM; AFIP).
+# Status: approved by Salil Mishra, 2026-12-20. Editable values: config/policy_settings.json (scripts/policy_settings.py).
+improvement_loop:
+  version: 1.0.0
+  owner: Framework Owner
+  approver: Finance AI Governance Committee
+  build_order:
+    phase_1_enabled: [D24_IMP, D25_ASM]
+    phase_2_disabled_until_gate_live: [D22_DRM_dreaming, D23_SIM_simulation]
+    rule: phase_2_ships_only_when_D24_D25_can_consume_and_gate_its_candidates
+  generator_judge_separation:
+    required: true
+    judge_model_must_differ_from_generator: true
+    self_preference_bias_check: required
+    record: IMP-09
+  evaluation:
+    sealed_held_out_battery: required
+    finance_regression_suite: required   # evaluations/EVALUATION_PLAN.md
+  promotion_gate:
+    outcomes: [promote, canary, reject]
+    requires: [scorecard, safety_case, compliance_review, valid_human_approval]
+    self_approval: prohibited
+    promote_if: [probability_of_improvement_at_least_1_minus_alpha, expected_net_value_positive, safety_case_pass]
+  canary:
+    rollback_armed: true
+    production_finance_writes_in_canary: prohibited
+  non_relaxable_constraints: [K-05_regulatory_exclusion, K-06_ai_pair_coverage, K-07_human_oversight, K-09_data_residency]
+  decision_record: ASM-30
+  ledger: IMP-16_append_only
+  benefit_review_days: 90
+  stop_rule: benefit_below_cost_for_two_cycles
+  change_contract: contracts/improvement_change.schema.json

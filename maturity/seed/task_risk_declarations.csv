@@ -1,0 +1,49 @@
+task_id,name,pair_owner_role,regulatory_tier,irreversibility,data_sensitivity,blast_radius,novelty,risk_score,risk_ceiling,assigned_autonomy,planned_control,sample_rate,review_cadence
+T-A01,Capture organisation and source-system baseline,Implementation Lead,1,0,2,1,1,0.95,A4,A3,Read-only with internal alerts; owner reviews a sample,25%,per_cycle
+T-A02,Prioritise CFO work plan and decision briefs,Group CFO,2,1,3,3,2,2.1,A3,A3,Read-only with internal alerts; owner reviews a sample,25%,weekly
+T-A03,Coordinate accounting close and statements,Group Controller,2,1,3,3,1,2.0,A3,A3,Read-only with internal alerts; owner reviews a sample,25%,weekly
+T-A04,Coordinate budget forecast and scenarios,Head of FP&A,1,1,2,2,1,1.35,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A05,Coordinate liquidity banking and FX,Group Treasurer,3,1,4,3,1,2.5,A2,A2,Read-only with internal alerts; owner reviews a sample,25%,weekly
+T-A06,Prepare draft journals,Entity Controller,3,2,3,3,1,2.55,A2,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_run
+T-A07,Prepare supplier invoices and AP exceptions,AP Manager,2,2,3,2,1,2.1,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,weekly
+T-A08,Prepare receivables and ageing actions,AR Manager,2,1,3,2,1,1.85,A3,A2,Owner is notified of every draft; nothing is posted without approval,10%,weekly
+T-A09,Propose bank-to-ledger matches,Treasury Accountant,2,0,4,1,0,1.55,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,per_run
+T-A10,Track close checklist and reconciliations,Group Controller,3,1,3,3,1,2.3,A3,A3,Read-only with internal alerts; owner reviews a sample,25%,per_cycle
+T-A11,Prepare financial statements draft,Group Controller,4,2,3,4,1,3.0,A2,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_cycle
+T-A12,Prepare operating budget draft,Head of FP&A,1,1,2,2,1,1.35,A4,A2,Owner is notified of every draft; nothing is posted without approval,25%,per_cycle
+T-A13,Prepare rolling forecast,Head of FP&A,1,0,2,2,2,1.2,A4,A2,Owner is notified of every draft; nothing is posted without approval,25%,monthly
+T-A14,Detect and explain variances,FP&A Manager,1,0,2,1,1,0.95,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A15,Analyse cost and margin,FP&A Manager,1,0,2,1,1,0.95,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A16,Prepare capex and asset entries,Fixed Asset Accountant,2,2,2,2,1,1.9,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,monthly
+T-A17,Monitor working capital,Group Treasurer,1,0,2,1,1,0.95,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A18,Prepare tax workpapers,Head of Tax,4,3,4,3,2,3.4,A1,A1,Human approval before the output is used,100%,per_run
+T-A19,Track obligations and prepare filing packs,Head of Compliance,4,3,3,3,2,3.2,A1,A1,Human approval before the output is used,100%,per_run
+T-A20,Prepare consolidation and eliminations,Group Reporting Lead,3,2,3,4,2,2.8,A2,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_cycle
+T-A21,Match intercompany balances,Group Reporting Lead,2,2,3,3,1,2.25,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,monthly
+T-A22,Maintain financial risk analysis,Chief Risk Officer,2,0,3,2,2,1.7,A3,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A23,Assemble audit evidence packs,Internal Audit Lead,3,1,3,2,1,2.15,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,per_run
+T-A24,Monitor procurement spend,Procurement Head,1,0,2,1,1,0.95,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A25,Reconcile payroll liabilities,Payroll Controller,3,2,4,3,1,2.75,A2,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_cycle
+T-A26,Validate employee expenses,Expense Controller,1,1,3,1,1,1.4,A4,A2,Owner is notified of every draft; nothing is posted without approval,10%,weekly
+T-A27,Produce management reports,Reporting Lead,1,0,3,2,1,1.3,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A28,Profile and validate finance data,Data Steward,1,0,3,2,1,1.3,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,weekly
+T-A29,Check agent actions against policy,Head of Internal Control,3,0,3,3,1,2.05,A3,A3,Read-only with internal alerts; owner reviews a sample,25%,weekly
+T-A30,Manage workflow tasks and escalations,Finance Operations Lead,1,1,2,2,1,1.35,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,weekly
+T-A31,Classify and extract evidence documents,Records Manager,2,0,4,1,2,1.75,A3,A3,Read-only with internal alerts; owner reviews a sample,10%,weekly
+T-A32,Monitor agent traces and failures,AI Platform Owner,1,0,3,2,1,1.3,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,weekly
+T-A33,Detect revenue leakage,Revenue Assurance Lead,2,0,3,2,2,1.7,A3,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A34,Validate billing against contracts,Billing Manager,2,2,3,2,1,2.1,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,weekly
+T-A35,Propose customer credit limits,Credit Manager,3,2,4,2,2,2.7,A2,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_run
+T-A36,Forecast customer collections,AR Manager,1,0,3,1,2,1.25,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,weekly
+T-A37,Prepare ECL and bad debt estimates,Group Controller,4,2,3,3,2,2.95,A2,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_cycle
+T-A38,Monitor retention and churn,Revenue Assurance Lead,1,0,3,1,1,1.15,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A39,Monitor financial stability,Group Treasurer,2,0,3,3,2,1.85,A3,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A40,Run cash stress scenarios,Group Treasurer,2,0,3,3,2,1.85,A3,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A41,Maintain risk register entries,Chief Risk Officer,2,1,2,2,1,1.65,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,monthly
+T-A42,Detect threshold breaches and open SOPs,FP&A Manager,2,0,2,2,1,1.4,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,weekly
+T-A43,Model scenarios and contingency plans,Head of FP&A,1,0,2,2,2,1.2,A4,A3,Read-only with internal alerts; owner reviews a sample,10%,monthly
+T-A44,Project integrated financial statements,Head of FP&A,2,1,3,3,2,2.1,A3,A2,Owner is notified of every draft; nothing is posted without approval,25%,monthly
+T-A45,Run EA-TRL maturity assessment cycle,Framework Owner,2,0,2,2,2,1.5,A3,A2,Read-only with internal alerts; owner reviews a sample,100%,per_cycle
+T-A46,Propose framework improvement candidates,Framework Owner,2,2,2,3,3,2.25,A3,A2,Owner is notified of every draft; nothing is posted without approval,100%,per_cycle
+T-A05-X,Release approved payment batch,Group Treasurer,3,4,4,3,1,3.25,A1,A1,Stay disabled until L3 is enabled; then human approval before every run and a check afterwards,100%,per_run
+T-A19-X,Submit approved statutory filing,Authorised Signatory,4,4,3,3,2,3.45,A1,A1,Stay disabled until L3 is enabled; then human approval before every run and a check afterwards,100%,per_run

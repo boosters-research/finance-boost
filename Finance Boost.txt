@@ -1,0 +1,1922 @@
+# **Product Specification: Adaptive Client Intake, Plan–Current–Forecast and Periodic Governance Workflow Builder**
+
+**Module family:** Corporate Finance, Accounting, Compliance and Governance Platform\
+**Design principle:** Minimum necessary intake, progressive disclosure, user-maintained information, evidence-based compliance and controlled approvals.\
+**Initial jurisdiction:** India, with configurable country packs for global expansion.
+
+## **1. Product objective**
+
+Create one simple, adaptive system through which an organisation can:
+
+1. Provide its minimum corporate and financial information once.
+2. Receive an intake format appropriate to its size, complexity, regulated status and corporate structure.
+3. Maintain three distinct views of its information:
+   - **Plan:** What the organisation intends or is authorised to do.
+   - **Current:** What is actually true as of a defined date.
+   - **Forecast:** What the organisation expects to happen.
+4. Update information periodically without repeatedly completing lengthy questionnaires.
+5. Route updates to multiple stakeholders for review, acknowledgement or approval.
+6. Initiate payment approvals from the workflow builder or record approvals received through external systems.
+7. Maintain a reliable history of who submitted, changed, reviewed, acknowledged, approved and executed each item.
+8. Identify which information is user-editable and which requires formal evidence, authorised approval or a legally prescribed record.
+
+The system must not force a small, simple organisation to complete the same intake as a complex, regulated multinational group.
+
+**Core design rule:** Ask only what is needed for the organisation's current scenario. Ask additional questions only when an answer, entity type, activity, threshold, event or jurisdiction makes them relevant.
+
+# **2. MECE client segmentation**
+
+## **2.1 Segmentation dimensions**
+
+Use four independent dimensions. Do not create dozens of fixed organisation types by combining them manually. The platform should calculate the applicable intake from the intersection of these dimensions.
+
+| Dimension           | Segmentation                                                                                                        | Why it matters                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Revenue             | Micro / Small / Medium / Large / Enterprise                                                                         | Financial reporting, planning, materiality and review depth            |
+| Staff count         | 1–10 / 11–50 / 51–250 / 251–1,000 / 1,000+                                                                          | Payroll, HR controls, delegation and workforce planning                |
+| Regulated status    | Not regulated / Regulated / Licensed or supervised / Listed or market-facing                                        | Regulatory obligations, approvals, reporting and evidence              |
+| Corporate structure | Single entity / Multi-entity domestic / International group / Listed group / Special-purpose or financial structure | Consolidation, intercompany, governance and entity-specific compliance |
+
+These are **operating segments**, not universal legal classifications. The system must separately maintain statutory thresholds and legal definitions by country, entity type and financial year.
+
+### **Revenue bands**
+
+Suggested default bands for intake design:
+
+| Segment         | Annual revenue                   |
+| --------------- | -------------------------------- |
+| R1 — Micro      | Below ₹1 crore                   |
+| R2 — Small      | ₹1 crore to below ₹10 crore      |
+| R3 — Medium     | ₹10 crore to below ₹100 crore    |
+| R4 — Large      | ₹100 crore to below ₹1,000 crore |
+| R5 — Enterprise | ₹1,000 crore and above           |
+
+These are configurable platform defaults, not declarations of MSME, tax, audit or other statutory status.
+
+### **Staff bands**
+
+| Segment         | Total staff     |
+| --------------- | --------------- |
+| S1 — Micro      | 1–10            |
+| S2 — Small      | 11–50           |
+| S3 — Medium     | 51–250          |
+| S4 — Large      | 251–1,000       |
+| S5 — Enterprise | More than 1,000 |
+
+Capture employees and contractors separately where material to payroll, labour, tax or regulatory applicability.
+
+### **Regulated-status bands**
+
+| Segment                          | Definition                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| G0 — Not identified as regulated | No regulated activity or status declared                                                                |
+| G1 — Regulated activity          | Organisation performs an activity subject to a regulatory regime                                        |
+| G2 — Licensed / supervised       | Holds a licence, registration, authorisation or is supervised by a regulator                            |
+| G3 — Listed / market-facing      | Listed issuer, securities-market participant or other entity subject to enhanced disclosure obligations |
+
+An organisation may belong to more than one category. Do not force a mutually exclusive selection where several statuses apply.
+
+### **Corporate structure bands**
+
+| Segment | Structure                                                                           |
+| ------- | ----------------------------------------------------------------------------------- |
+| C1      | Single legal entity                                                                 |
+| C2      | Multiple entities in one country                                                    |
+| C3      | International group                                                                 |
+| C4      | Listed group or group with public-interest reporting requirements                   |
+| C5      | Financial SPV, fund structure, holding structure or other special-purpose structure |
+
+A group may have several structures simultaneously. Each legal entity must still have its own profile, books, obligations and approval authority.
+
+## **2.2 Adaptive complexity score**
+
+The platform may calculate a complexity indicator to select the default intake depth.
+
+| Factor       | Suggested complexity points |
+| ------------ | --------------------------- |
+| Revenue R1   | 0                           |
+| Revenue R2   | 1                           |
+| Revenue R3   | 2                           |
+| Revenue R4   | 3                           |
+| Revenue R5   | 4                           |
+| Staff S1     | 0                           |
+| Staff S2     | 1                           |
+| Staff S3     | 2                           |
+| Staff S4     | 3                           |
+| Staff S5     | 4                           |
+| Regulated G0 | 0                           |
+| Regulated G1 | 2                           |
+| Regulated G2 | 3                           |
+| Regulated G3 | 4                           |
+| Structure C1 | 0                           |
+| Structure C2 | 2                           |
+| Structure C3 | 3                           |
+| Structure C4 | 4                           |
+| Structure C5 | 4                           |
+
+The score is used only to recommend an intake depth. It must never decide statutory applicability.
+
+- **0–2:** Minimal intake.
+- **3–6:** Standard intake.
+- **7–10:** Enhanced intake.
+- **11+:** Group or regulated intake.
+
+Mandatory legal and regulatory requirements override the recommended depth.
+
+# **3. Adaptive intake architecture**
+
+## **3.1 Four layers of intake**
+
+Layer 1 — Required for everyone
+
+**Basic organisation profile**
+
+Name, country, legal form, reporting currency, financial year, business activity, primary contact and responsible person.
+
+Layer 2 — Conditional
+
+**Size and operating profile**
+
+Revenue band, staff band, number of entities, regulated status, locations, major business lines and banking footprint.
+
+Layer 3 — Triggered by scenario
+
+**Additional finance and compliance details**
+
+Listing status, foreign investment, financial services activity, intercompany transactions, statutory audit, special-purpose entities, complex tax registrations and relevant licences.
+
+Layer 4 — Evidence and formal records
+
+**Documentary verification**
+
+Incorporation records, licences, statutory filings, board or partner approvals, bank mandates and other documents required by law, policy, contract or risk controls.
+
+The user should see Layer 1 first. The remaining layers appear only when relevant, with a visible explanation of why the information is requested.
+
+## **3.2 Universal minimum intake**
+
+The first intake should be short enough to complete in approximately 3–5 minutes for a simple organisation.
+
+| Field                          | Required? | User editable?         | Evidence requirement                                       |
+| ------------------------------ | --------- | ---------------------- | ---------------------------------------------------------- |
+| Organisation name              | Yes       | Yes, controlled update | Formal evidence where legal name verification is required  |
+| Country of incorporation       | Yes       | Controlled             | Incorporation record where required                        |
+| Legal form                     | Yes       | Controlled             | Incorporation / registration record                        |
+| Operating country or countries | Yes       | Yes                    | Usually no document for initial declaration                |
+| Main business activity         | Yes       | Yes                    | Licence or registration if regulated                       |
+| Financial year start and end   | Yes       | Yes, effective-dated   | Evidence if prescribed by law or formal resolution         |
+| Reporting currency             | Yes       | Yes, controlled        | Accounting policy / formal decision where required         |
+| Revenue band                   | Yes       | Yes                    | Accounts or management records if verification is required |
+| Staff band                     | Yes       | Yes                    | HR/payroll records where relevant                          |
+| Regulated status               | Yes       | Controlled             | Licence, registration or regulator record if applicable    |
+| Corporate structure            | Yes       | Controlled             | Entity records for each legal entity                       |
+| Primary finance contact        | Yes       | Yes                    | Identity/access verification                               |
+| Responsible executive          | Yes       | Yes                    | Authority evidence if acting as formal signatory           |
+| Number of legal entities       | Yes       | Yes                    | Entity register / official records where required          |
+
+**Do not request** detailed shareholder biographies, every employee's information, full bank credentials, complete tax return history or every historical financial statement in the initial intake. Request these later only if a relevant workflow requires them.
+
+## **3.3 Conditional intake triggers**
+
+| User response or event          | Additional intake                                                                         |
+| ------------------------------- | ----------------------------------------------------------------------------------------- |
+| More than one legal entity      | Entity register, ownership relationships, intercompany structure                          |
+| Foreign subsidiary or branch    | Country, entity form, tax residence, foreign investment and reporting details             |
+| Listed status                   | Exchange, security type, listing date, disclosure and governance requirements             |
+| Financial services activity     | Regulator, licence, permitted activities, prudential reporting and control requirements   |
+| Employees in a new jurisdiction | Employment/payroll jurisdiction, payroll provider and relevant registrations              |
+| Cross-border transactions       | Countries, currencies, transaction types, transfer-pricing and withholding-tax indicators |
+| Financial SPV                   | Purpose, sponsor, ownership, underlying assets, funding and servicing arrangements        |
+| External borrowing              | Lender, facility, repayment terms, security and covenant information                      |
+| Customer credit exposure        | Credit policy, limits, ageing and collection data                                         |
+| Payment initiation enabled      | Bank accounts, mandates, approval matrix and execution integration                        |
+| Statutory filing enabled        | Obligation-specific data, signatory and filing evidence                                   |
+
+The user should be able to select “Not applicable” where legally permissible. The system must retain the reason when the question is mandatory for a particular obligation.
+
+# **4. Three definitive information formats: Plan, Current and Forecast**
+
+The system must maintain three separate records for every material business or financial subject.
+
+| View     | Question answered               | Record meaning                                                        |
+| -------- | ------------------------------- | --------------------------------------------------------------------- |
+| Plan     | What do we intend or authorise? | Approved target, budget, strategy, policy or commitment               |
+| Current  | What is true now?               | Actual state supported by available records                           |
+| Forecast | What do we expect?              | Estimated future outcome based on assumptions and current information |
+
+These must not be merged into one editable value.
+
+## **4.1 Universal Plan–Current–Forecast record**
+
+Every subject should use this common structure:
+
+```
+subject_id: unique_id
+entity_id: legal_entity_id
+subject_type: revenue | staff | cash | expense | compliance | payment | risk
+period:
+  start_date: YYYY-MM-DD
+  end_date: YYYY-MM-DD
+  as_of_date: YYYY-MM-DD
+
+plan:
+  value: null
+  unit: null
+  approved_by: null
+  approval_date: null
+  version: 1
+  status: draft
+
+current:
+  value: null
+  unit: null
+  source: user | system | document | integration
+  as_of_date: null
+  evidence_reference: null
+  verification_status: unverified
+
+forecast:
+  value: null
+  unit: null
+  forecast_date: null
+  scenario: base
+  assumptions: []
+  confidence: null
+  model_version: null
+
+variance:
+  absolute: null
+  percentage: null
+  explanation: null
+
+metadata:
+  owner_id: null
+  last_updated_by: null
+  last_updated_at: null
+  reviewer_id: null
+  acknowledgement_status: pending
+```
+
+## **4.2 Plan format**
+
+Plan information should be captured at the level appropriate to the organisation.
+
+**Minimum plan fields:**
+
+| Field             | Example                      |
+| ----------------- | ---------------------------- |
+| Plan period       | FY 2027–28                   |
+| Plan category     | Revenue                      |
+| Target            | ₹25 crore                    |
+| Unit              | INR                          |
+| Frequency         | Annual                       |
+| Owner             | Finance Head                 |
+| Approval status   | Draft / Submitted / Approved |
+| Basis             | Management estimate          |
+| Version           | 1.0                          |
+| Supporting record | Optional unless required     |
+
+A plan becomes an approved baseline only after the designated approval. Editing an approved plan creates a new version; it does not overwrite the historical baseline.
+
+## **4.3 Current format**
+
+**Minimum current fields:**
+
+| Field              | Example                           |
+| ------------------ | --------------------------------- |
+| Subject            | Revenue                           |
+| Actual value       | ₹8.4 crore                        |
+| Measurement period | April–September                   |
+| As-of date         | 30 September                      |
+| Source             | ERP / GL / user submission        |
+| Evidence           | Ledger or management report       |
+| Verification       | Verified / Unverified / Exception |
+| Submitted by       | Finance Manager                   |
+| Reviewed by        | Controller                        |
+
+The user may correct a user-entered current value. A value originating from a posted ledger, bank statement, statutory filing or locked record must be corrected through the source system or an approved adjustment process, with the original retained.
+
+## **4.4 Forecast format**
+
+**Minimum forecast fields:**
+
+| Field            | Example                                   |
+| ---------------- | ----------------------------------------- |
+| Forecast subject | Revenue                                   |
+| Forecast period  | October–March                             |
+| Expected value   | ₹18 crore                                 |
+| Scenario         | Base                                      |
+| Assumption       | Existing pipeline conversion              |
+| Forecast date    | 1 October                                 |
+| Owner            | FP&A                                      |
+| Confidence       | High / Medium / Low                       |
+| Model            | Manual / Driver-based / AI-assisted       |
+| Approval         | Not required / Review / Approved baseline |
+
+Forecasts are not actuals and must not be presented as actual financial results. Preserve each submitted forecast version to allow accuracy measurement.
+
+# **5. Scenario-specific minimum intake formats**
+
+The system should select a template based on the four segmentation dimensions. The following templates are minimum formats, not separate products.
+
+## **5.1 Template A — Micro / simple organisation**
+
+
+
+Minimal
+
+**Typical profile:** R1–R2, S1–S2, G0, C1.
+
+
+
+**Purpose:** Get the organisation operational without unnecessary governance overhead.
+
+| Information          | Plan            | Current          | Forecast              |
+| -------------------- | --------------- | ---------------- | --------------------- |
+| Annual revenue       | Target          | Actual YTD       | Full-year estimate    |
+| Operating expenses   | Budget          | Actual YTD       | Full-year estimate    |
+| Staff count          | Planned         | Actual           | Expected              |
+| Cash balance         | Minimum target  | Latest balance   | Expected closing cash |
+| Customer receivables | Target          | Outstanding      | Expected collection   |
+| Supplier payables    | Planned         | Outstanding      | Expected payment      |
+| Tax/compliance       | Filing calendar | Filing status    | Upcoming obligations  |
+| Business activity    | Planned changes | Current activity | Expected changes      |
+
+**Initial documents:** Incorporation/registration record if applicable, latest available financial summary if needed, bank account ownership evidence if payment workflows are activated, and any mandatory registration or licence.
+
+**Interaction model:** One finance owner may submit the information. A second reviewer is optional unless a legal, contractual or policy requirement applies.
+
+## **5.2 Template B — Small / growing organisation**
+
+
+
+Standard
+
+**Typical profile:** R2–R3, S2–S3, G0 or G1, C1 or C2.
+
+
+
+Add the following fields to Template A:
+
+| Area            | Additional information                                               |
+| --------------- | -------------------------------------------------------------------- |
+| Revenue         | Business-line revenue, customer concentration, recurring vs one-time |
+| Expenses        | Fixed vs variable, major vendors, committed spend                    |
+| Workforce       | Department-wise headcount and payroll cost                           |
+| Working capital | DSO, DPO, inventory if relevant                                      |
+| Banking         | Bank accounts, facilities, payment signatories                       |
+| Governance      | Delegation of authority and approval limits                          |
+| Compliance      | Applicable registrations, licences and filing owners                 |
+| Forecast        | Monthly revenue, expense and cash forecast                           |
+| Risk            | Top five financial or operational risks                              |
+
+**Documents:** Latest financial statements or management accounts where available, approved authority matrix, applicable registrations, bank mandate evidence and key contracts where relevant.
+
+## **5.3 Template C — Medium / complex organisation**
+
+
+
+Enhanced
+
+**Typical profile:** R3–R4, S3–S4, G1–G2, C2.
+
+
+
+Add:
+
+- Department and business-unit budgets.
+- Cost centres and profit centres.
+- Monthly management accounts.
+- Entity-level and consolidated financial reporting.
+- Customer and supplier credit exposures.
+- Fixed asset and CapEx registers.
+- Debt facilities and covenant reporting.
+- Tax reconciliations and filing workpapers.
+- Intercompany balances and settlement plans.
+- Detailed approval matrix by transaction type.
+- Financial risk register and mitigation plans.
+- Monthly close calendar and control certifications.
+
+**Required review:** Finance owner, Controller and relevant functional owners. Tax and compliance reviewers are included when their subject matter is affected.
+
+## **5.4 Template D — Regulated / licensed organisation**
+
+
+
+Regulatory controls
+
+**Typical profile:** G1–G2, regardless of revenue or staff count.
+
+
+
+Do not make the intake large merely because an organisation is regulated. Add only the information relevant to its licence and regulated activities.
+
+| Area                 | Minimum additional information                                  |
+| -------------------- | --------------------------------------------------------------- |
+| Regulator            | Authority name and jurisdiction                                 |
+| Licence              | Licence/registration number, type and effective dates           |
+| Permitted activity   | Declared activity categories and restrictions                   |
+| Regulatory reporting | Obligation, period, due date, owner and signatory               |
+| Capital / liquidity  | Applicable requirements and reporting basis                     |
+| Governance           | Key management and required control functions                   |
+| Risk                 | Regulatory, conduct, operational and financial risks            |
+| Outsourcing          | Material outsourced service providers                           |
+| Incident reporting   | Trigger, escalation owner and reporting workflow                |
+| Evidence             | Licence, returns, regulator communications and acknowledgements |
+
+The system must distinguish:
+
+- User-declared regulatory status.
+- Verified licence or registration status.
+- System-derived obligation applicability.
+- Human-approved compliance determination.
+
+## **5.5 Template E — Multi-entity domestic group**
+
+
+
+Group structure
+
+**Typical profile:** C2.
+
+
+
+**Group intake:**
+
+- Parent entity and group reporting currency.
+- List of subsidiaries and their legal forms.
+- Ownership percentages and effective dates.
+- Entity reporting currencies and financial years.
+- Consolidation method.
+- Intercompany transaction types.
+- Group approval authority.
+- Shared services and cost allocation.
+- Group banking and cash pooling arrangements, where applicable.
+- Group-level and entity-level compliance responsibilities.
+
+**Per-entity intake:**
+
+- Legal name and registration identifiers.
+- Country/state and legal form.
+- Financial year and functional currency.
+- Tax registrations and applicable obligations.
+- Directors, authorised signatories and key officers.
+- Bank accounts and mandates.
+- Entity-level finance owner.
+- Local approval matrix.
+
+One parent-level entry may populate common group information, but it must not automatically replace the legal entity's own records.
+
+## **5.6 Template F — International group / MNC**
+
+
+
+Cross-border
+
+**Typical profile:** C3 or C4.
+
+
+
+Add only country-specific fields to the country intake:
+
+| Group level              | Country / entity level                    |
+| ------------------------ | ----------------------------------------- |
+| Ultimate parent          | Local legal entity                        |
+| Consolidation currency   | Functional currency                       |
+| Group accounting policy  | Local statutory accounting basis          |
+| Group financial year     | Local financial year, if different        |
+| Group DoA                | Local delegated authority                 |
+| Group risk framework     | Local risk and compliance register        |
+| Group treasury policy    | Local bank mandates and restrictions      |
+| Group tax strategy       | Local tax registrations and returns       |
+| Group consolidation      | Local trial balance and reporting package |
+| Group reporting calendar | Local filing calendar                     |
+
+Required capabilities:
+
+- Entity and ownership hierarchy.
+- Effective-dated ownership changes.
+- Country-specific compliance packs.
+- Intercompany reconciliation.
+- Currency translation.
+- Local statutory versus group reporting.
+- Restricted cash and local capital controls.
+- Country-level approval and signatory rules.
+
+## **5.7 Template G — Listed / public-interest organisation**
+
+
+
+Enhanced governance
+
+**Typical profile:** G3 or C4.
+
+
+
+Additional intake:
+
+- Exchange and listing category.
+- Security and issuer identifiers.
+- Listing date and applicable market.
+- Board and committee structure.
+- Company secretary / compliance officer details.
+- Disclosure approval authority.
+- Financial results approval calendar.
+- Insider-information and restricted-access processes, where applicable.
+- Related-party transaction controls.
+- Material event escalation.
+- Investor reporting calendar.
+- Applicable exchange and securities regulator obligations.
+
+Documents and formal records are required where prescribed by law, exchange rules, board decisions or internal governance policy.
+
+## **5.8 Template H — Financial SPV / special-purpose structure**
+
+
+
+Purpose-specific
+
+**Typical profile:** C5.
+
+
+
+Minimum additional fields:
+
+- SPV purpose and permitted activities.
+- Sponsor / originator.
+- Ownership and beneficial ownership.
+- Assets, receivables or projects held.
+- Funding sources.
+- Debt and equity instruments.
+- Security, guarantees and covenants.
+- Servicer, trustee or administrator, if applicable.
+- Cash waterfall or distribution rules.
+- Restricted accounts and reserves.
+- Reporting obligations.
+- Winding-up or termination conditions.
+
+An SPV must not inherit the parent's unrestricted cash, risk or approval assumptions. Its own purpose, assets, liabilities, restrictions and governance must be recorded.
+
+# **6. User-editable information versus formally controlled records**
+
+This distinction is central to keeping intake minimal.
+
+## **6.1 Three editability classes**
+
+| Class                  | Meaning                                                               | User interaction                                                                          |
+| ---------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| E1 — User maintained   | Ordinary management information                                       | User can edit directly                                                                    |
+| E2 — Controlled change | Information affects governance, finance or compliance                 | User submits a change; system versions it and may require review                          |
+| E3 — Formal record     | A legally prescribed, externally verified or formally approved record | Original retained; correction or replacement requires evidence and an authorised workflow |
+
+### **E1 — User maintained**
+
+Examples:
+
+- Business description.
+- Management assumptions.
+- Internal contact details.
+- Non-statutory revenue targets.
+- Internal forecast assumptions.
+- Internal departmental names.
+- Voluntary update frequency.
+- Internal risk commentary.
+
+The user can edit directly. The system records the change history.
+
+### **E2 — Controlled change**
+
+Examples:
+
+- Reporting currency.
+- Financial year settings.
+- Entity ownership relationships.
+- Delegation of authority.
+- Budget baseline.
+- Credit limits.
+- Bank account status.
+- Compliance owner.
+- Risk rating.
+- Materiality thresholds.
+
+The user can initiate the change, but the system may require a reviewer or approver according to policy.
+
+### **E3 — Formal record**
+
+Examples, subject to applicable law and circumstances:
+
+- Certificate of incorporation or registration.
+- Statutory licence or regulatory authorisation.
+- Filed statutory return.
+- Approved financial statements.
+- Board or shareholder resolutions.
+- Prescribed registers and statutory books.
+- Bank mandates and authorised signatory records.
+- Executed contracts where relied upon as evidence.
+- Official filing acknowledgements.
+
+The system must preserve the original, record the source, effective date and verification status, and use a controlled correction or replacement process.
+
+**Important:** E3 does not mean that every user edit requires a lawyer or external approval. It means the system cannot silently overwrite a formal record or represent an unverified edit as an official record.
+
+## **6.2 Record correction workflow**
+
+1. User selects the record.
+2. User selects “Request correction”.
+3. System displays the existing value and its source.
+4. User enters the proposed value.
+5. User selects a reason.
+6. User attaches evidence if required.
+7. System determines the required reviewer and approver.
+8. Reviewer checks evidence and effective date.
+9. Approver accepts or rejects.
+10. System creates a new version.
+11. Prior version remains retained.
+12. Dependent records are flagged for review if affected.
+
+A correction must not automatically rewrite historical financial transactions, submitted filings or past approvals.
+
+# **7. Periodic update and stakeholder workflow builder**
+
+## **7.1 Purpose**
+
+The workflow builder is the organisation's recurring information collection and governance engine.
+
+It must support:
+
+- Daily, weekly, monthly, quarterly and annual submissions.
+- One-off event-driven submissions.
+- Multiple stakeholders and departments.
+- Different submission forms for different stakeholders.
+- Review, acknowledgement, approval and rejection as distinct actions.
+- Automated reminders and escalations.
+- Document and data ingestion.
+- Payment approval workflows.
+- Consolidated dashboards and audit trails.
+
+## **7.2 Workflow builder: user experience**
+
+## **Create a recurring workflow**
+
+Illustrative builder layout — fields become active as the user configures the workflow.
+
+Workflow name
+
+Frequency
+
+Daily
+
+Weekly
+
+Monthly
+
+Quarterly
+
+Annual
+
+Event-driven / one-off
+
+Scope
+
+One legal entity
+
+Group / multiple entities
+
+Department / function
+
+Project / cost centre
+
+Submission ownerFinance Manager
+
+ReviewerController
+
+Due day (for monthly or quarterly workflows)
+
+Stakeholder acknowledgement
+
+Required
+
+Only for assigned stakeholders
+
+Not required
+
+Require supporting evidence where relevant
+
+**Workflow summary**
+
+Name: Monthly Finance Update
+
+Frequency: monthly
+
+Scope: entity
+
+Submitter: Finance Manager
+
+Reviewer: Controller
+
+Acknowledgement: required
+
+Evidence: Required where relevant
+
+Generate workflow specification
+
+This is a configuration preview. In production, the builder must resolve named roles to actual users, validate the organisation's approval policies and confirm the schedule before activation.
+
+## **7.3 Workflow configuration fields**
+
+| Field             | Required?   | Description                                           |
+| ----------------- | ----------- | ----------------------------------------------------- |
+| Workflow ID       | System      | Unique immutable identifier                           |
+| Workflow name     | Yes         | Plain-language name                                   |
+| Business purpose  | Yes         | Why information is collected                          |
+| Entity scope      | Yes         | Entity, group, department, project                    |
+| Frequency         | Yes         | Daily / weekly / monthly / quarterly / annual / event |
+| Start date        | Yes         | First cycle                                           |
+| End date          | Optional    | Expiry date                                           |
+| Time zone         | Yes         | Local submission deadline                             |
+| Form template     | Yes         | Data fields requested                                 |
+| Submission owner  | Yes         | Person or role                                        |
+| Reviewers         | Conditional | Required reviewers                                    |
+| Acknowledgers     | Conditional | Stakeholders who must acknowledge                     |
+| Approvers         | Conditional | Formal approval authorities                           |
+| Evidence rules    | Conditional | Required document types                               |
+| Reminder policy   | Yes         | Reminder schedule                                     |
+| Escalation policy | Yes         | Overdue escalation                                    |
+| Closure condition | Yes         | Completion criteria                                   |
+| Version           | System      | Configuration version                                 |
+| Status            | System      | Draft / Active / Paused / Retired                     |
+
+## **7.4 Frequency and default schedules**
+
+Suggested defaults should be configurable per entity and workflow.
+
+| Frequency | Typical submission                                                              | Default due rule                    | Typical reviewer                   |
+| --------- | ------------------------------------------------------------------------------- | ----------------------------------- | ---------------------------------- |
+| Daily     | Cash position, collections, payments, critical incidents                        | Same day or next business day       | Finance / Treasury                 |
+| Weekly    | Cash forecast, overdue receivables, payment outlook, operational risks          | First business day after period end | Finance Head                       |
+| Monthly   | Management accounts, budget variance, compliance status, payroll reconciliation | Configurable day after month-end    | Controller                         |
+| Quarterly | Forecast refresh, risk review, compliance certification, board reporting        | Configurable period-end deadline    | CFO / Compliance Head              |
+| Annual    | Budget, annual financial statements, annual compliance and governance review    | Approved annual calendar            | CFO / Board / authorised signatory |
+
+Do not impose a universal statutory due date. Statutory due dates must be sourced from the applicable country, entity, obligation and period rule.
+
+## **7.5 Workflow lifecycle**
+
+```
+DRAFT
+  → CONFIGURED
+  → VALIDATED
+  → APPROVED_FOR_ACTIVATION
+  → ACTIVE
+  → CYCLE_OPEN
+  → SUBMISSION_IN_PROGRESS
+  → SUBMITTED
+  → UNDER_REVIEW
+  → CHANGES_REQUESTED
+  → RESUBMITTED
+  → ACKNOWLEDGED
+  → APPROVED
+  → CLOSED
+```
+
+Additional terminal or exception states:
+
+```
+REJECTED
+OVERDUE
+ESCALATED
+CANCELLED
+PAUSED
+EXPIRED
+```
+
+**Important distinction:**
+
+- `SUBMITTED` means the owner has provided the requested information.
+- `ACKNOWLEDGED` means a stakeholder confirms receipt or awareness.
+- `REVIEWED` means a reviewer has examined the submission.
+- `APPROVED` means an authorised person has accepted the submission for its defined purpose.
+- `CLOSED` means all configured completion conditions have been met.
+
+Acknowledgement must never be treated as approval.
+
+## **7.6 Multi-stakeholder workflow model**
+
+A workflow can contain multiple independent tasks.
+
+Example: Monthly finance update.
+
+| Stakeholder        | Submission / review                        | Action                           |
+| ------------------ | ------------------------------------------ | -------------------------------- |
+| Sales Head         | Revenue, pipeline, churn                   | Submit                           |
+| Operations Head    | Delivery, utilisation, operational costs   | Submit                           |
+| HR Head            | Headcount, payroll, hiring forecast        | Submit                           |
+| Procurement Head   | Purchase commitments and supplier exposure | Submit                           |
+| Treasury Manager   | Cash, banking, debt, payments              | Submit                           |
+| Finance Manager    | GL, AP, AR, accruals, budget variance      | Submit and consolidate           |
+| Compliance Officer | Filing status and notices                  | Submit                           |
+| Controller         | Reconciliation and financial review        | Review                           |
+| CFO                | Management summary and material exceptions | Approve / acknowledge as defined |
+
+The workflow should not block all participants because one participant is late. Each task has its own status, due date, owner and escalation. Consolidation can proceed with explicit missing-data warnings, but the final approval must follow its configured completion rules.
+
+## **7.7 Submission and review interaction**
+
+Each stakeholder sees a concise task card:
+
+**Monthly Revenue Update**
+
+Awaiting submission
+
+Entity: Example India Pvt Ltd · Period: November 2026
+
+**Required fields**
+
+- Actual revenue for period
+- Revenue plan versus actual
+- Forecast for remaining year
+- Material customer or contract changes
+- Supporting report, where available
+
+  **Available actions**
+
+  Save draft
+
+  Submit
+
+  Request extension
+
+  Mark not applicable
+
+  Submission is not approval. After submission, the configured reviewer is notified.
+
+After submission, the reviewer sees:
+
+- Submitted values.
+- Previous period values.
+- Plan versus current versus forecast.
+- Variance and exception flags.
+- Source and evidence.
+- Changes since last submission.
+- Other stakeholders' related submissions.
+- Missing or overdue dependencies.
+
+Available reviewer actions:
+
+1. Accept / acknowledge receipt.
+2. Approve.
+3. Request changes.
+4. Reject with reason.
+5. Escalate.
+6. Reassign within permitted roles.
+7. Record a comment or evidence reference.
+
+## **7.8 Reminders and escalations**
+
+Suggested default schedule:
+
+- Initial task notification at cycle opening.
+- Reminder at 50% of available time.
+- Reminder at 80% of available time.
+- Due-date notification.
+- Overdue notification after the deadline.
+- Escalation to the supervisor after a configured grace period.
+- Escalation to the function head for material or critical overdue items.
+
+Users should be able to configure reminders, but cannot remove mandatory statutory or critical-control escalations where policy prohibits it.
+
+# **8. Payment approval workflow catalogue**
+
+All payment approvals must be mapped to a common payment control framework. They must be available through both:
+
+1. **Workflow initiation:** A user or authorised system creates a payment request in the platform.
+2. **Ingestion and recording:** A payment request or approval event originates in ERP, bank portal, procurement platform, email-to-record, API or another connected system and is ingested into the platform.
+
+The platform must be the approval and evidence control plane even where payment execution occurs externally.
+
+## **8.1 Payment categories**
+
+| Category                        | Examples                             | Typical workflow                                      |
+| ------------------------------- | ------------------------------------ | ----------------------------------------------------- |
+| P01 — Supplier invoice          | Trade payable, service invoice       | Invoice → validation → approval → payment             |
+| P02 — Purchase advance          | Supplier advance, mobilisation       | PO/contract → advance request → approval              |
+| P03 — Employee reimbursement    | Travel, expense, out-of-pocket       | Claim → manager → finance → payment                   |
+| P04 — Payroll                   | Salary, bonus, statutory deductions  | Payroll register → reconciliation → approval → bank   |
+| P05 — Tax and statutory payment | GST, TDS, income tax, fees           | Tax workpaper → review → sign-off → payment           |
+| P06 — Treasury transfer         | Own-account transfer, sweep          | Transfer request → treasury controls                  |
+| P07 — Debt servicing            | Interest, principal, facility fee    | Facility schedule → validation → approval             |
+| P08 — CapEx                     | Equipment, project investment        | Business case → budget check → DoA → payment          |
+| P09 — Intercompany payment      | Settlement, recharge, loan           | Counterparty reconciliation → approval                |
+| P10 — Dividend / distribution   | Dividend or authorised distribution  | Corporate approval → legal/tax checks → payment       |
+| P11 — Refund / customer credit  | Customer refund, deposit return      | Credit/refund validation → approval                   |
+| P12 — Petty cash / cash advance | Cash float, employee advance         | Request → approval → settlement                       |
+| P13 — Regulated / client money  | Client funds, safeguarded funds      | Applicable regulatory controls → authorised execution |
+| P14 — Emergency payment         | Urgent critical supplier or incident | Emergency exception workflow                          |
+| P15 — Foreign currency payment  | Overseas supplier, remittance        | Invoice → FX / tax / regulatory checks → approval     |
+
+A payment category can have multiple subtypes and country-specific conditions.
+
+## **8.2 Universal payment request record**
+
+```
+payment_request:
+  payment_id: unique_id
+  entity_id: legal_entity_id
+  payment_category: P01
+  source_system: platform | ERP | bank | procurement | other
+  source_reference: null
+
+  beneficiary:
+    counterparty_id: null
+    legal_name: null
+    bank_account_id: null
+    bank_verification_status: null
+
+  amount:
+    gross_amount: 0
+    currency: INR
+    tax_amount: 0
+    withholding_amount: 0
+    net_payment_amount: 0
+
+  purpose:
+    description: null
+    invoice_reference: null
+    purchase_order_reference: null
+    contract_reference: null
+    cost_centre: null
+    budget_line: null
+
+  dates:
+    requested_date: null
+    due_date: null
+    proposed_value_date: null
+
+  control:
+    duplicate_check: pending
+    budget_check: pending
+    vendor_check: pending
+    tax_check: pending
+    approval_policy_version: null
+
+  approval:
+    required_approvals: []
+    completed_approvals: []
+    approval_status: pending
+
+  execution:
+    execution_status: not_submitted
+    bank_reference: null
+    settlement_date: null
+
+  evidence:
+    invoice_document_id: null
+    supporting_documents: []
+    approval_evidence: []
+```
+
+## **8.3 Universal approval decision logic**
+
+The workflow engine must calculate required approvals using:
+
+- Legal entity.
+- Payment category.
+- Amount and currency.
+- Transaction purpose.
+- Budget status.
+- Cost centre / department.
+- Counterparty risk.
+- New or changed bank details.
+- Country and regulatory conditions.
+- Payment method.
+- Emergency or exception status.
+- Applicable delegation of authority version.
+
+Illustrative approval structure:
+
+| Condition                              | Required control                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| Routine payment within delegated limit | Designated business approver                                           |
+| Above first approval band              | Additional authorised approver                                         |
+| Above second approval band             | Finance head / CFO                                                     |
+| Material or exceptional payment        | CFO or delegated executive                                             |
+| New beneficiary                        | Independent beneficiary verification                                   |
+| Changed bank account                   | Separate vendor-master verification                                    |
+| Related-party payment                  | Conflict and related-party review                                      |
+| Unbudgeted payment                     | Budget exception approval                                              |
+| Foreign payment                        | Applicable tax, FX and regulatory review                               |
+| Regulated / client funds               | Applicable specialist authorisation                                    |
+| Emergency payment                      | Documented exception approval and retrospective review where permitted |
+
+The exact amounts and roles must be configured in the entity's approved delegation of authority. The platform must not hard-code universal monetary thresholds.
+
+## **8.4 Segregation of duties**
+
+The system must prevent the same individual from performing incompatible roles where required by policy.
+
+At minimum, evaluate separation between:
+
+- Request initiator.
+- Vendor/customer master-data maintainer.
+- Invoice validator.
+- Budget owner.
+- Payment approver.
+- Payment executor.
+- Bank reconciler.
+- Final reviewer.
+
+An individual may hold multiple roles in a small organisation, but the platform must identify the conflict and apply an approved compensating control if policy permits. It must not silently waive segregation.
+
+## **8.5 Payment approval state machine**
+
+```
+CREATED
+  → VALIDATING
+  → VALIDATED
+  → PENDING_APPROVAL
+  → PARTIALLY_APPROVED
+  → FULLY_APPROVED
+  → READY_FOR_EXECUTION
+  → SUBMITTED_TO_BANK
+  → BANK_ACCEPTED
+  → SETTLED
+  → RECONCILED
+  → CLOSED
+```
+
+Exception states:
+
+```
+VALIDATION_FAILED
+REJECTED
+ON_HOLD
+CANCELLED
+EXPIRED
+BANK_REJECTED
+UNKNOWN_BANK_STATUS
+PARTIALLY_SETTLED
+RETURNED
+REQUIRES_REVIEW
+```
+
+A rejected or cancelled payment must not be revived by simply changing its status. A new request or formally authorised reactivation workflow must be used.
+
+## **8.6 Payment initiation through the platform**
+
+1. User selects “New payment”.
+2. Selects legal entity.
+3. Selects payment category.
+4. Selects beneficiary.
+5. Enters amount, currency and purpose.
+6. Links invoice, PO, contract or other source record.
+7. Uploads supporting evidence or links existing records.
+8. System performs duplicate, budget, vendor, bank and policy checks.
+9. System displays validation results.
+10. User submits.
+11. Approval engine calculates the required approval chain.
+12. Approvers receive tasks.
+13. Approvers review the exact payment version.
+14. Required approvals are recorded.
+15. System verifies no material data changed after approval.
+16. Payment becomes eligible for execution.
+17. Treasury or authorised execution service submits it.
+18. Bank response is ingested.
+19. Settlement is confirmed.
+20. Bank reconciliation closes the record.
+
+## **8.7 Payment approval ingestion from external systems**
+
+The platform must ingest payment records and approval events without pretending that an external approval is valid merely because an event was received.
+
+### **Ingestion sources**
+
+- ERP payment proposals.
+- Procurement and AP platforms.
+- Banking portals.
+- Payment gateways.
+- Payroll systems.
+- Tax payment portals.
+- Expense management tools.
+- API/webhook integrations.
+- Secure document or email ingestion, where supported.
+
+### **Ingestion steps**
+
+1. Receive external event or record.
+2. Record source system and external identifier.
+3. Validate event signature/authentication where supported.
+4. Identify legal entity and payment.
+5. Match against existing payment request.
+6. Deduplicate using external ID and event fingerprint.
+7. Retrieve approval details.
+8. Verify approver identity and authority mapping.
+9. Verify approval timestamp and approved payment version.
+10. Verify approval has not been revoked or superseded.
+11. Store original external evidence.
+12. Map external state to the platform state.
+13. Flag unverified or incomplete approvals.
+14. Notify the relevant finance owner.
+15. Reconcile final bank status.
+
+### **External approval mapping**
+
+| External evidence                                     | Platform result                                                        |
+| ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| Authenticated approval event with mapped authority    | Eligible to be recorded as approved                                    |
+| Approval event without identity mapping               | `REQUIRES_REVIEW`                                                      |
+| Email stating “approved” without verifiable authority | Recorded as evidence, not automatically approved                       |
+| Bank payment execution without prior platform request | Ingested as executed payment; control exception raised                 |
+| External approval for different amount or beneficiary | Approval invalid for current payment version                           |
+| Approval from an expired authority                    | Not accepted                                                           |
+| Missing approval trail                                | Control exception                                                      |
+| Bank confirms settlement                              | Execution status updated; approval status remains separately evidenced |
+
+**Never infer approval from payment settlement.** A payment may have settled while the organisation's internal control process was breached.
+
+## **8.8 Payment version lock**
+
+Approvals must attach to an exact payment version.
+
+If any of these change after approval, invalidate the affected approvals and recalculate the approval chain:
+
+- Beneficiary.
+- Bank account.
+- Amount beyond permitted tolerance.
+- Currency.
+- Legal entity.
+- Payment purpose.
+- Invoice or contract reference.
+- Value date where materially relevant.
+- Payment category.
+
+Minor changes may be permitted only under an explicitly approved tolerance policy.
+
+# **9. Periodic workflow catalogue**
+
+The platform should offer ready-made templates so users do not need to build every workflow from scratch.
+
+| ID   | Workflow                          | Frequency           | Primary owner      | Reviewer / approver  |
+| ---- | --------------------------------- | ------------------- | ------------------ | -------------------- |
+| PW01 | Daily cash position               | Daily               | Treasury           | Finance Head         |
+| PW02 | Daily payment status              | Daily               | Treasury           | Finance Manager      |
+| PW03 | Collections and overdue invoices  | Daily / weekly      | AR                 | Collections Manager  |
+| PW04 | Revenue and sales update          | Weekly / monthly    | Sales              | Finance              |
+| PW05 | Expense and purchase commitments  | Weekly / monthly    | Department Heads   | Finance              |
+| PW06 | Bank reconciliation               | Daily / monthly     | Treasury           | Controller           |
+| PW07 | AP ageing and payment forecast    | Weekly              | AP                 | Finance Head         |
+| PW08 | Payroll and headcount update      | Monthly             | HR                 | Finance              |
+| PW09 | Monthly management accounts       | Monthly             | Finance            | Controller           |
+| PW10 | Budget versus actual              | Monthly             | Budget Owners      | FP&A / CFO           |
+| PW11 | Rolling forecast                  | Monthly / quarterly | FP&A               | CFO                  |
+| PW12 | Tax reconciliation                | Monthly / quarterly | Tax                | Controller           |
+| PW13 | Statutory compliance status       | Monthly / quarterly | Compliance         | Compliance Head      |
+| PW14 | Risk register review              | Monthly / quarterly | Risk Owners        | CFO / Risk Head      |
+| PW15 | Customer credit review            | Monthly / event     | Credit Manager     | Finance Head         |
+| PW16 | Vendor master review              | Quarterly           | AP / Procurement   | Controller           |
+| PW17 | Bank mandate and signatory review | Quarterly / annual  | Treasury           | CFO                  |
+| PW18 | Delegation of authority review    | Annual / event      | Finance Governance | CFO / Board          |
+| PW19 | Annual budget and business plan   | Annual              | FP&A               | CFO / Board          |
+| PW20 | Annual financial statements       | Annual              | Finance            | Controller / Board   |
+| PW21 | Annual compliance certification   | Annual              | Compliance         | Authorised signatory |
+| PW22 | Payment approval review           | Quarterly           | Treasury / Finance | Controller           |
+| PW23 | Entity profile confirmation       | Annual / event      | Entity Owner       | Compliance           |
+| PW24 | Insurance and risk coverage       | Annual              | Risk / Admin       | CFO                  |
+| PW25 | Regulatory licence review         | Annual / event      | Compliance         | Compliance Head      |
+
+A workflow may run at more than one frequency. For example, daily cash updates can feed the weekly liquidity review and monthly financial stability report without asking the user to enter the same information again.
+
+# **10. Workflow builder: advanced functionality**
+
+## **10.1 Workflow components**
+
+A workflow is built from reusable components:
+
+| Component       | Purpose                                     |
+| --------------- | ------------------------------------------- |
+| Trigger         | Starts the workflow                         |
+| Form            | Collects data                               |
+| Ingestion       | Retrieves data from another system          |
+| Validation      | Checks completeness and correctness         |
+| Calculation     | Calculates KPIs, variances or limits        |
+| Condition       | Routes based on a rule                      |
+| Task            | Assigns work to a user or role              |
+| Review          | Requires examination                        |
+| Acknowledgement | Records awareness                           |
+| Approval        | Records formal authorisation                |
+| Execution       | Initiates an authorised action              |
+| Evidence        | Stores supporting material                  |
+| Reminder        | Sends notifications                         |
+| Escalation      | Routes overdue or critical matters          |
+| Reconciliation  | Confirms the outcome against source records |
+| Closure         | Completes the workflow                      |
+
+## **10.2 Example workflow: monthly finance reporting**
+
+\#chatgpt-mermaid-\_r_15t\_{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;fill:rgb(26, 28, 31);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_15t\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_15t\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_15t\_ .error-icon{fill:rgba(255, 255, 255, 0.9607843137254902);}#chatgpt-mermaid-\_r_15t\_ .error-text{fill:rgb(26, 28, 31);stroke:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_15t\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_15t\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_15t\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_15t\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_15t\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_15t\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_15t\_ .marker{fill:rgba(26, 28, 30, 0.49411764705882355);stroke:rgba(26, 28, 30, 0.49411764705882355);}#chatgpt-mermaid-\_r_15t\_ .marker.cross{stroke:rgba(26, 28, 30, 0.49411764705882355);}#chatgpt-mermaid-\_r_15t\_ svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_15t\_ p{margin:0;}#chatgpt-mermaid-\_r_15t\_ .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_15t\_ .cluster-label text{fill:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_15t\_ .cluster-label span{color:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_15t\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_15t\_ .label text,#chatgpt-mermaid-\_r_15t\_ span{fill:rgb(26, 28, 31);color:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_15t\_ .node rect,#chatgpt-mermaid-\_r_15t\_ .node circle,#chatgpt-mermaid-\_r_15t\_ .node ellipse,#chatgpt-mermaid-\_r_15t\_ .node polygon,#chatgpt-mermaid-\_r_15t\_ .node path{fill:rgb(224, 237, 254);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_15t\_ .rough-node .label text,#chatgpt-mermaid-\_r_15t\_ .node .label text,#chatgpt-mermaid-\_r_15t\_ .image-shape .label,#chatgpt-mermaid-\_r_15t\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_15t\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_15t\_ .rough-node .label,#chatgpt-mermaid-\_r_15t\_ .node .label,#chatgpt-mermaid-\_r_15t\_ .image-shape .label,#chatgpt-mermaid-\_r_15t\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_15t\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_15t\_ .root .anchor path{fill:rgba(26, 28, 30, 0.49411764705882355)!important;stroke-width:0;stroke:rgba(26, 28, 30, 0.49411764705882355);}#chatgpt-mermaid-\_r_15t\_ .arrowheadPath{fill:rgba(26, 28, 30, 0.49411764705882355);}#chatgpt-mermaid-\_r_15t\_ .edgePath .path{stroke:rgba(26, 28, 30, 0.49411764705882355);stroke-width:1px;}#chatgpt-mermaid-\_r_15t\_ .flowchart-link{stroke:rgba(26, 28, 30, 0.49411764705882355);fill:none;}#chatgpt-mermaid-\_r_15t\_ .edgeLabel{background-color:rgb(255, 255, 255);text-align:center;}#chatgpt-mermaid-\_r_15t\_ .edgeLabel p{background-color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_15t\_ .edgeLabel rect{opacity:0.5;background-color:rgb(255, 255, 255);fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_15t\_ .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#chatgpt-mermaid-\_r_15t\_ .cluster rect{fill:rgba(255, 255, 255, 0.9607843137254902);stroke:rgba(26, 28, 31, 0.08);stroke-width:1px;}#chatgpt-mermaid-\_r_15t\_ .cluster text{fill:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_15t\_ .cluster span{color:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_15t\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.9607843137254902);border:1px solid rgba(26, 28, 31, 0.08);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_15t\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_15t\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_15t\_ .icon-shape,#chatgpt-mermaid-\_r_15t\_ .image-shape{background-color:rgb(255, 255, 255);text-align:center;}#chatgpt-mermaid-\_r_15t\_ .icon-shape p,#chatgpt-mermaid-\_r_15t\_ .image-shape p{background-color:rgb(255, 255, 255);padding:2px;}#chatgpt-mermaid-\_r_15t\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_15t\_ .image-shape .label rect{opacity:0.5;background-color:rgb(255, 255, 255);fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_15t\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_15t\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_15t\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_15t\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_15t\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_15t\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_15t\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_15t\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_15t\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_15t\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_15t\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_15t\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_15t\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_15t\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_15t\_ .node rect,#chatgpt-mermaid-\_r_15t\_ .node circle,#chatgpt-mermaid-\_r_15t\_ .node ellipse,#chatgpt-mermaid-\_r_15t\_ .node polygon,#chatgpt-mermaid-\_r_15t\_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_15t\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_15t\_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_15t\_ .edgePaths .flowchart-link{stroke:rgba(26, 28, 30, 0.494);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_15t\_ .marker{fill:rgba(26, 28, 30, 0.494);stroke:rgba(26, 28, 30, 0.494);}#chatgpt-mermaid-\_r_15t\_ :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}Open monthly cycleRetrieve ERP and bank dataOpen stakeholder tasksSales submits revenue updateHR submits headcount andpayrollOperations submits cost anddeliveryTreasury submits cash anddebtCompliance submits filingstatusValidate and consolidateMissing or invalid data?Request correction or escalatePrepare management accountsController reviewMaterial exceptions?Create incidents and actionsCFO review and approvalPublish and archiveYesNoYesNo
+
+## **10.3 Conditional routing examples**
+
+| Condition                                   | Routing                                      |
+| ------------------------------------------- | -------------------------------------------- |
+| Revenue variance exceeds approved threshold | FP&A → Business Head → CFO if material       |
+| Cash forecast falls below reserve           | Treasury → CFO → Risk Committee if critical  |
+| Missing bank reconciliation                 | Treasury → Controller                        |
+| New vendor bank details                     | Vendor Master Control → Independent reviewer |
+| Payment exceeds authority band              | Additional approver according to DoA         |
+| Filing deadline approaching                 | Compliance owner → Compliance Head           |
+| Regulatory licence expires                  | Licence owner → Compliance Head              |
+| Material risk has no mitigation             | Risk owner → CFO                             |
+| Forecast materially differs from plan       | Budget owner → FP&A → CFO                    |
+
+Thresholds must be configurable, effective-dated and approved. The workflow builder must display the rule that caused each routing decision.
+
+# **11. Notifications, acknowledgements and evidence**
+
+## **11.1 Notification channels**
+
+The platform should support configurable notification channels:
+
+- In-app notification.
+- Email.
+- Mobile push notification.
+- Approved collaboration application.
+- API/webhook to an external task system.
+
+A notification is not evidence that a task was completed.
+
+## **11.2 Acknowledgement record**
+
+```
+StakeholderAcknowledgement(
+  id,
+  workflow_instance_id,
+  task_id,
+  stakeholder_id,
+  acknowledgement_type,
+  acknowledged_at,
+  response,
+  comment,
+  evidence_reference,
+  source_channel,
+  identity_verification_status
+)
+```
+
+Permitted acknowledgement types:
+
+- `RECEIVED`
+- `REVIEWED`
+- `AWARE`
+- `NO_OBJECTION`
+- `ACTION_REQUIRED`
+- `UNABLE_TO_CONFIRM`
+
+`NO_OBJECTION` must not be interpreted as formal approval unless a specific policy expressly defines it that way.
+
+## **11.3 Evidence rules**
+
+Evidence requirements should be configurable by workflow and record type.
+
+| Evidence class           | Examples                                                    |
+| ------------------------ | ----------------------------------------------------------- |
+| EVD1 — User declaration  | Submitted form, management estimate                         |
+| EVD2 — Internal source   | ERP report, reconciliation, approved internal register      |
+| EVD3 — External source   | Bank statement, supplier invoice, customer confirmation     |
+| EVD4 — Formal record     | Filed return, regulator acknowledgement, signed resolution  |
+| EVD5 — Approval evidence | Approval event, signed approval record, authority reference |
+
+Every evidence record should contain:
+
+- Document or event ID.
+- Source.
+- Upload / ingestion date.
+- Period covered.
+- Related entity.
+- Related workflow or transaction.
+- Version and hash where technically appropriate.
+- Verification status.
+- Access classification.
+- Retention category.
+
+# **12. Data model additions for intake and workflow builder**
+
+The following entities extend the earlier corporate and finance data model.
+
+## **12.1 Organisation intake**
+
+```
+OrganisationProfile(
+  id,
+  organisation_id,
+  legal_name,
+  trading_name,
+  country_of_incorporation,
+  legal_form_id,
+  primary_activity,
+  financial_year_start,
+  financial_year_end,
+  reporting_currency,
+  revenue_band,
+  staff_band,
+  regulated_status,
+  structure_segment,
+  complexity_score,
+  profile_status,
+  last_confirmed_at,
+  profile_version
+)
+
+OrganisationLocation(
+  id,
+  organisation_id,
+  country_id,
+  location_type,
+  operating_status,
+  effective_from,
+  effective_to
+)
+
+OrganisationContact(
+  id,
+  organisation_id,
+  contact_type,
+  user_id,
+  role,
+  effective_from,
+  effective_to
+)
+
+OrganisationStatus(
+  id,
+  organisation_id,
+  status_type,
+  status_value,
+  source,
+  evidence_id,
+  effective_from,
+  effective_to,
+  verification_status
+)
+```
+
+## **12.2 Plan–Current–Forecast data**
+
+```
+BusinessMetric(
+  id,
+  entity_id,
+  metric_code,
+  metric_name,
+  category,
+  unit,
+  aggregation_method
+)
+
+MetricValue(
+  id,
+  metric_id,
+  entity_id,
+  view_type,
+  period_start,
+  period_end,
+  as_of_date,
+  scenario_id,
+  value,
+  currency_code,
+  source_type,
+  source_reference,
+  evidence_id,
+  version,
+  status,
+  submitted_by,
+  reviewed_by
+)
+
+PlanBaseline(
+  id,
+  entity_id,
+  plan_name,
+  period_start,
+  period_end,
+  version,
+  approval_id,
+  status
+)
+
+ForecastVersion(
+  id,
+  entity_id,
+  forecast_name,
+  forecast_date,
+  period_start,
+  period_end,
+  scenario_id,
+  assumptions_version,
+  model_version,
+  confidence_method,
+  created_by,
+  status
+)
+
+MetricVariance(
+  id,
+  metric_id,
+  period_start,
+  period_end,
+  plan_value_id,
+  current_value_id,
+  forecast_value_id,
+  absolute_variance,
+  percentage_variance,
+  explanation,
+  trigger_status
+)
+```
+
+`view_type` must be restricted to `PLAN`, `CURRENT` or `FORECAST`.
+
+## **12.3 Workflow builder**
+
+```
+WorkflowDefinition(
+  id,
+  name,
+  purpose,
+  owner_id,
+  scope_type,
+  frequency,
+  timezone,
+  start_date,
+  end_date,
+  status,
+  version,
+  approval_policy_id
+)
+
+WorkflowStepDefinition(
+  id,
+  workflow_definition_id,
+  step_code,
+  step_type,
+  sequence,
+  assigned_role,
+  assigned_user_id,
+  condition_expression,
+  required_flag,
+  due_rule,
+  escalation_policy_id
+)
+
+WorkflowInstance(
+  id,
+  workflow_definition_id,
+  version,
+  entity_id,
+  period_start,
+  period_end,
+  opened_at,
+  due_at,
+  status,
+  completion_status
+)
+
+WorkflowTask(
+  id,
+  workflow_instance_id,
+  step_definition_id,
+  assigned_user_id,
+  assigned_role,
+  task_status,
+  due_at,
+  completed_at,
+  result_reference
+)
+
+WorkflowSubmission(
+  id,
+  workflow_instance_id,
+  task_id,
+  submitted_by,
+  submitted_at,
+  submission_version,
+  payload_reference,
+  status
+)
+
+WorkflowReview(
+  id,
+  workflow_submission_id,
+  reviewer_id,
+  review_result,
+  comments,
+  reviewed_at
+)
+
+WorkflowAcknowledgement(
+  id,
+  workflow_instance_id,
+  task_id,
+  stakeholder_id,
+  acknowledgement_type,
+  acknowledged_at,
+  evidence_id
+)
+
+WorkflowEvent(
+  id,
+  workflow_instance_id,
+  event_type,
+  actor_id,
+  event_timestamp,
+  source,
+  payload_reference
+)
+```
+
+## **12.4 Payment approval extensions**
+
+```
+PaymentApprovalRoute(
+  id,
+  payment_id,
+  policy_version,
+  sequence,
+  approver_role,
+  approver_user_id,
+  approval_requirement,
+  approval_status,
+  assigned_at,
+  completed_at
+)
+
+PaymentApprovalEvidence(
+  id,
+  payment_id,
+  approval_route_id,
+  source_system,
+  external_event_id,
+  approver_identity,
+  approved_amount,
+  approved_currency,
+  approved_beneficiary_reference,
+  approved_payment_version,
+  approval_timestamp,
+  evidence_reference,
+  verification_status
+)
+
+PaymentExecutionEvent(
+  id,
+  payment_id,
+  source_system,
+  external_transaction_id,
+  idempotency_key,
+  event_type,
+  event_timestamp,
+  amount,
+  currency_code,
+  bank_status,
+  reconciliation_reference
+)
+
+PaymentControlException(
+  id,
+  payment_id,
+  exception_code,
+  severity,
+  description,
+  detected_at,
+  owner_id,
+  resolution_status,
+  resolution_evidence_id
+)
+```
+
+## **12.5 Required relationships**
+
+\#chatgpt-mermaid-\_r_16o\_{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;fill:rgb(26, 28, 31);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_16o\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_16o\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_16o\_ .error-icon{fill:rgba(255, 255, 255, 0.9607843137254902);}#chatgpt-mermaid-\_r_16o\_ .error-text{fill:rgb(26, 28, 31);stroke:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_16o\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_16o\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_16o\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_16o\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_16o\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_16o\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_16o\_ .marker{fill:rgba(26, 28, 30, 0.49411764705882355);stroke:rgba(26, 28, 30, 0.49411764705882355);}#chatgpt-mermaid-\_r_16o\_ .marker.cross{stroke:rgba(26, 28, 30, 0.49411764705882355);}#chatgpt-mermaid-\_r_16o\_ svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_16o\_ p{margin:0;}#chatgpt-mermaid-\_r_16o\_ .entityBox{fill:rgb(224, 237, 254);stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_16o\_ .relationshipLabelBox{fill:rgba(255, 255, 255, 0.9607843137254902);opacity:0.7;background-color:rgba(255, 255, 255, 0.9607843137254902);}#chatgpt-mermaid-\_r_16o\_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-\_r_16o\_ .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#chatgpt-mermaid-\_r_16o\_ .edgeLabel{background-color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_16o\_ .edgeLabel .label rect{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_16o\_ .edgeLabel .label text{fill:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_16o\_ .edgeLabel .label{fill:rgb(83, 154, 248);font-size:14px;}#chatgpt-mermaid-\_r_16o\_ .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:rgb(26, 28, 31);}#chatgpt-mermaid-\_r_16o\_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-\_r_16o\_ .node rect,#chatgpt-mermaid-\_r_16o\_ .node circle,#chatgpt-mermaid-\_r_16o\_ .node ellipse,#chatgpt-mermaid-\_r_16o\_ .node polygon{fill:rgb(224, 237, 254);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_16o\_ .relationshipLine{stroke:rgba(26, 28, 30, 0.49411764705882355);stroke-width:1px;fill:none;}#chatgpt-mermaid-\_r_16o\_ .marker{fill:none!important;stroke:rgba(26, 28, 30, 0.49411764705882355)!important;stroke-width:1;}#chatgpt-mermaid-\_r_16o\_ [data-look=neo].labelBkg{background-color:rgba(255, 255, 255, 0.5);}#chatgpt-mermaid-\_r_16o\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_16o\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_16o\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_16o\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_16o\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_16o\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_16o\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_16o\_ :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}ORGANISATION_PROFILEORGANISATION_LOCATIONORGANISATION_STATUSENTITYMETRIC_VALUEBUSINESS_METRICPLAN_BASELINEFORECAST_VERSIONWORKFLOW_DEFINITIONWORKFLOW_INSTANCEWORKFLOW_TASKWORKFLOW_SUBMISSIONWORKFLOW_REVIEWWORKFLOW_ACKNOWLEDGEMENTPAYMENTPAYMENT_APPROVAL_ROUTEPAYMENT_APPROVAL_EVIDENCEPAYMENT_EXECUTION_EVENThasdeclaresrecordsmeasuresownsforecastsgeneratescontainsreceivesreviewed_byacknowledged_byrequiresevidenced_byexecutes_through
+
+# **13. User-facing dashboard and operating views**
+
+The same information should be presented differently according to the user's role.
+
+## **13.1 Organisation owner dashboard**
+
+- Organisation profile completion.
+- Current plan versus actual.
+- Forecast and key assumptions.
+- Pending submissions.
+- Pending approvals.
+- Critical compliance obligations.
+- Payment requests requiring action.
+- Overdue stakeholder tasks.
+- Material changes requiring confirmation.
+
+## **13.2 Finance manager dashboard**
+
+- Current-period submissions.
+- Plan/current/forecast variance.
+- Unreconciled transactions.
+- AP and AR status.
+- Cash position.
+- Payment approval queue.
+- Pending journals and close tasks.
+- Missing stakeholder information.
+- Forecast updates due.
+
+## **13.3 Controller dashboard**
+
+- Unverified and unreviewed records.
+- Close readiness.
+- Reconciliation completion.
+- Journal approval status.
+- Payment-control exceptions.
+- Evidence completeness.
+- Outstanding audit findings.
+- Workflow exceptions.
+
+## **13.4 CFO dashboard**
+
+- Group and entity performance.
+- Three financial plans.
+- Cash and liquidity outlook.
+- Material financial and compliance risks.
+- Payment approvals within CFO authority.
+- Forecast movements.
+- Significant variances.
+- Stakeholder completion and acknowledgement.
+- Decisions requiring executive action.
+
+## **13.5 Compliance dashboard**
+
+- Applicable obligations.
+- Upcoming due dates.
+- Filing preparation and review status.
+- Regulator notices.
+- Licence and registration expiry.
+- Missing evidence.
+- Pending signatory approval.
+- Filed versus accepted status.
+- Compliance owner acknowledgement.
+
+# **14. Automation and agent responsibilities**
+
+The existing 44-agent architecture should support this module without creating unrestricted autonomous authority.
+
+| Agent                            | Responsibility in this module                                      |
+| -------------------------------- | ------------------------------------------------------------------ |
+| A01 Finance Supervisor           | Coordinates intake, recurring workflows and cross-functional tasks |
+| A02 Data Quality                 | Validates intake, submissions and ingested records                 |
+| A03 Budgeting                    | Maintains Plan data and approved budget baselines                  |
+| A04 Variance Analysis            | Compares Plan, Current and Forecast                                |
+| A05 FP&A                         | Consolidates periodic updates and forecasts                        |
+| A12 Accounts Payable             | Prepares supplier payment records                                  |
+| A13 Accounts Receivable          | Prepares collections and receipt information                       |
+| A14 Reconciliation               | Matches source records and payment outcomes                        |
+| A20 Treasury                     | Monitors cash and payment execution status                         |
+| A22 Tax                          | Supports tax-related submissions and payment checks                |
+| A28 Internal Controls            | Tests approvals, segregation and evidence                          |
+| A29 Audit                        | Retrieves workflow and approval evidence                           |
+| A30 Compliance                   | Determines obligation-related intake and recurring submissions     |
+| A31 Management Reporting         | Produces consolidated stakeholder and management reports           |
+| A32 Finance Operations           | Assigns, monitors and escalates recurring tasks                    |
+| A35 Customer Credit Risk         | Collects and assesses credit information                           |
+| A39 Financial Stability Monitor  | Monitors cash, risk and stability submissions                      |
+| A42 Variance and Trigger Monitor | Starts exception workflows based on thresholds                     |
+
+Agents may:
+
+- Prepare a form.
+- Prefill data from connected systems.
+- Identify missing fields.
+- Recommend the relevant intake template.
+- Generate a proposed recurring schedule.
+- Remind and escalate.
+- Prepare payment proposals.
+- Match external approval evidence.
+- Identify workflow exceptions.
+
+Agents may not:
+
+- Invent a user acknowledgement.
+- Approve on behalf of a stakeholder without explicit authorised delegation.
+- Change formal records without the applicable workflow.
+- Treat an external payment event as evidence of internal approval.
+- Release funds without the required authority.
+- Convert a forecast into an actual.
+- Mark a statutory filing accepted without authoritative acknowledgement.
+
+# **15. Configuration and user administration**
+
+## **15.1 What the user can change**
+
+The user should be able to modify:
+
+- Revenue and staff bands.
+- Business descriptions.
+- Management plans and forecasts.
+- Internal update frequency.
+- Internal workflow owners.
+- Non-mandatory data fields.
+- Department-specific forms.
+- Reminder timing.
+- Non-mandatory review steps.
+- Internal KPI thresholds within permitted authority.
+- Voluntary reporting requirements.
+
+## **15.2 What requires controlled modification**
+
+The user may request a change, but the system should validate or route it where appropriate:
+
+- Legal entity identity.
+- Country of incorporation.
+- Ownership and beneficial ownership.
+- Legal form.
+- Licence and regulated status.
+- Statutory signatories.
+- Financial year where formal approval is required.
+- Accounting policy.
+- Delegation of authority.
+- Bank mandate.
+- Approved budget baseline.
+- Payment approval thresholds.
+- Statutory filing obligations.
+- Record retention rules.
+
+## **15.3 Workflow versioning**
+
+When a user modifies an active workflow:
+
+1. System preserves the active version.
+2. User edits a draft version.
+3. System displays the changes.
+4. System identifies affected users, schedules and approvals.
+5. System validates the new configuration.
+6. Required owner approval is obtained.
+7. New version becomes effective.
+8. Existing workflow instances retain the version under which they started, unless a controlled migration is approved.
+
+# **16. India-first regulatory and recordkeeping design**
+
+The system must separate general management information from information required under law, regulation, formal corporate governance, contracts or internal controls.
+
+The intake engine must use a country-specific obligation catalogue rather than hard-coded assumptions.
+
+For India, the applicability engine should consider, as relevant:
+
+- Companies Act and MCA requirements.
+- LLP requirements.
+- Income-tax obligations.
+- GST obligations.
+- FEMA and RBI reporting.
+- SEBI and stock exchange requirements for applicable listed entities.
+- Labour and payroll requirements.
+- Sector-specific regulator requirements.
+- Data protection and record-handling obligations.
+
+Examples of statutory record requirements include company books of account, financial statements, statutory registers, filings, tax records and prescribed approvals. Exact records, formats, retention periods and due dates depend on the entity and applicable law.
+
+### **Mandatory system behaviour**
+
+For each legally or formally required record, store:
+
+1. Jurisdiction.
+2. Legal form.
+3. Relevant provision or rule.
+4. Applicability conditions.
+5. Effective date and relevant period.
+6. Required record or evidence.
+7. Responsible owner.
+8. Reviewer and signatory where required.
+9. Retention period and its source.
+10. Verification date.
+11. Rule version.
+12. Official source reference.
+
+Do not apply a new rule retrospectively without checking its effective date, transition provisions and relevant period.
+
+The platform should label each requirement:
+
+- `STATUTORY`
+- `REGULATORY`
+- `CONTRACTUAL`
+- `BOARD_OR_GOVERNANCE`
+- `INTERNAL_POLICY`
+- `OPTIONAL_MANAGEMENT`
+
+The system should also distinguish between a legally mandatory record and a platform-designed convenience field. This is essential to keeping intake minimal.
+
+# **17. Non-functional and control requirements**
+
+| Area                 | Requirement                                             |
+| -------------------- | ------------------------------------------------------- |
+| Usability            | Simple forms, progressive disclosure and prefilled data |
+| Accessibility        | Keyboard, screen reader and mobile support              |
+| Auditability         | Immutable event history for material actions            |
+| Security             | Role-based and entity-scoped access                     |
+| Privacy              | Data minimisation and purpose-based collection          |
+| Integration          | API, webhook, file and controlled manual ingestion      |
+| Reliability          | Idempotent event and payment processing                 |
+| Versioning           | Effective-dated policy and workflow versions            |
+| Reporting            | Plan/current/forecast and stakeholder completion        |
+| Evidence             | Source-linked and versioned evidence                    |
+| Notifications        | Configurable reminders and escalation                   |
+| Internationalisation | Multi-country, currency, date and language support      |
+| Data quality         | Validation, provenance and freshness                    |
+| Resilience           | Retry, exception handling and recovery controls         |
+
+# **18. Acceptance criteria**
+
+The module should not be accepted until the following tests pass.
+
+## **18.1 Intake**
+
+- A simple single-entity organisation can complete the initial intake without seeing irrelevant fields.
+- A multi-entity group is prompted to create separate legal-entity records.
+- Regulated status triggers relevant additional questions.
+- Listed status triggers relevant governance and disclosure questions.
+- Revenue and staff bands do not automatically determine legal applicability.
+- User-editable information can be updated without unnecessary approval.
+- Formal records cannot be silently overwritten.
+- A change to a material entity attribute triggers reassessment of affected obligations.
+
+## **18.2 Plan–Current–Forecast**
+
+- Every financial metric can be represented in all three views.
+- An approved plan is versioned and preserved.
+- Actuals retain their source and as-of date.
+- Forecasts retain assumptions, model version and forecast date.
+- Variances are calculated consistently.
+- Forecast data is not presented as actual.
+- Missing or stale data is visibly flagged.
+
+## **18.3 Periodic workflows**
+
+- Users can create daily, weekly, monthly, quarterly and annual workflows.
+- Workflows can be assigned to multiple stakeholders.
+- Each stakeholder has a distinct submission task.
+- Review, acknowledgement and approval are separate actions.
+- Reminders and escalations work.
+- Late stakeholders do not silently block unrelated submissions.
+- Changes to an active workflow create a new version.
+- Every submission and response is auditable.
+- Evidence can be linked or ingested.
+- An authorised user can pause or retire a workflow.
+
+## **18.4 Payments**
+
+- All payment categories are mapped to an approval policy.
+- Payments can be initiated from the platform.
+- External payment requests can be ingested.
+- External approvals are identity- and authority-verified.
+- Approval is bound to an exact payment version.
+- Changed payment details invalidate affected approvals.
+- Duplicate payment checks run before execution.
+- Unknown bank status does not trigger blind retry.
+- Bank settlement does not imply internal approval.
+- Unauthorised external payments create control exceptions.
+- Final payment status is reconciled with bank evidence.
+
+# **19. Recommended delivery sequence**
+
+| Phase | Deliverable                                         | Priority |
+| ----- | --------------------------------------------------- | -------- |
+| 1     | Universal intake, segmentation and entity profile   | P0       |
+| 2     | Plan/current/forecast data model and screens        | P0       |
+| 3     | User-maintained versus formal-record classification | P0       |
+| 4     | Workflow builder and stakeholder task engine        | P0       |
+| 5     | Acknowledgement, review, approval and escalation    | P0       |
+| 6     | Payment category catalogue and DoA mapping          | P0       |
+| 7     | Payment initiation and approval state machine       | P0       |
+| 8     | External payment/approval ingestion                 | P0       |
+| 9     | Country-specific regulatory intake rules            | P1       |
+| 10    | Automated periodic reporting and AI assistance      | P1       |
+| 11    | Advanced multi-entity and group workflows           | P1       |
+| 12    | Predictive reminders, variance and risk triggers    | P2       |
+
+## **20. Final product decisions**
+
+| ID    | Design decision                                                                  |
+| ----- | -------------------------------------------------------------------------------- |
+| IN-01 | Intake uses four independent segmentation dimensions                             |
+| IN-02 | All organisations start with the same minimum universal intake                   |
+| IN-03 | Additional intake is conditional, not universally mandatory                      |
+| IN-04 | Revenue and staff bands are operating classifications, not statutory conclusions |
+| IN-05 | Formal records are preserved and corrected through controlled workflows          |
+| IN-06 | Plan, Current and Forecast are separate versioned views                          |
+| IN-07 | Users can maintain ordinary management information themselves                    |
+| IN-08 | Daily through annual recurring workflows are supported                           |
+| IN-09 | Multiple stakeholders can submit independently within one workflow               |
+| IN-10 | Submission, review, acknowledgement and approval are distinct                    |
+| IN-11 | All material workflow events are recorded                                        |
+| IN-12 | Every payment category maps to an approval policy                                |
+| IN-13 | Payment requests can originate internally or through external ingestion          |
+| IN-14 | External approvals must be authenticated and mapped to authority                 |
+| IN-15 | Payment approval is bound to a specific payment version                          |
+| IN-16 | Payment execution and settlement are separately tracked                          |
+| IN-17 | Country-specific statutory rules override generic workflow defaults              |
+| IN-18 | AI can prepare, validate, remind and recommend, but cannot bypass controls       |
+
+**The resulting design is a single adaptive intake and governance layer rather than a collection of disconnected forms.** It provides a minimal starting point for small organisations, expands for complex and regulated groups, and uses recurring workflows to keep the organisation's financial, operational and compliance information current.
+
+A useful next implementation artefact would be the **screen-by-screen interaction specification and field-level data dictionary**, using these decisions as the baseline.

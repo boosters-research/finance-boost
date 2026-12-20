@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance registers canvas</title>
+<meta name="claude:search" content="A preview and proofing canvas for a corporate finance framework: every register template, proposed AI-pair covenant inventory and info document in one page. Reviewers see each register's field template, read records as a table or cards, fix flagged cells and sign off rows or whole registers, then export a proofing log. Works like a data dictionary plus a review checklist.">
+<style>
+:root{--bg:#fafafa;--fg:#0a0a0a;--muted:#6b6b6b;--card:#fff;--border:#e4e4e4;--accent:#f2f2f2;--primary:#171717;--primary-fg:#fafafa;--ok:#15803d;--ok-bg:#dcfce7;--bad:#b91c1c;--bad-bg:#fee2e2;--warn:#a16207;--warn-bg:#fef9c3;--ring:#9ca3af}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--fg:#f5f5f5;--muted:#a3a3a3;--card:#141414;--border:#2a2a2a;--accent:#1d1d1d;--primary:#f5f5f5;--primary-fg:#171717;--ok:#4ade80;--ok-bg:#14532d;--bad:#f87171;--bad-bg:#450a0a;--warn:#facc15;--warn-bg:#422006;--ring:#525252}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--fg:#f5f5f5;--muted:#a3a3a3;--card:#141414;--border:#2a2a2a;--accent:#1d1d1d;--primary:#f5f5f5;--primary-fg:#171717;--ok:#4ade80;--ok-bg:#14532d;--bad:#f87171;--bad-bg:#450a0a;--warn:#facc15;--warn-bg:#422006;--ring:#525252}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;flex:1 1 200px}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 56px)}
+nav{border-right:1px solid var(--border);padding:12px;overflow:auto;max-height:calc(100vh - 56px);position:sticky;top:56px;background:var(--card)}
+nav h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 6px 4px}
+nav button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:var(--fg);padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}
+nav button:hover{background:var(--accent)} nav button[aria-current="true"]{background:var(--accent);font-weight:600}
+main{padding:20px 16px 64px;max-width:1200px;width:100%;min-width:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:18px} .card h4{margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 16px;margin-top:10px;font-size:13px}
+.meta div{min-width:0;overflow-wrap:anywhere} .meta div span{display:block;color:var(--muted);font-size:11px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.field{border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.field b{display:block;font-size:13px} .field code{font-size:11px;color:var(--muted)}
+.chips{margin-top:4px;display:flex;flex-wrap:wrap;gap:3px}
+.chip{font-size:10px;padding:0 6px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.chip.req{border-color:var(--bad);color:var(--bad)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--fg);padding:5px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+.btn.primary{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+input,select,textarea{font:inherit;font-size:13px;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:5px 7px;text-align:left;vertical-align:top;font-size:12.5px}
+th{background:var(--accent);font-weight:600;white-space:nowrap;position:sticky;top:0}
+td[contenteditable]{min-width:70px;outline:none} td[contenteditable]:focus{box-shadow:inset 0 0 0 2px var(--ring)}
+td.issue{background:var(--bad-bg)} td.proof{min-width:210px;background:var(--accent)}
+tr.st-approved td.proof{background:var(--ok-bg)} tr.st-change td.proof{background:var(--warn-bg)}
+.pill{display:inline-block;padding:0 7px;border-radius:999px;font-size:11px;border:1px solid var(--border);white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.progress{height:6px;background:var(--accent);border-radius:3px;overflow:hidden;width:140px}.progress span{display:block;height:100%;background:var(--ok)}
+.records{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.record dl{display:grid;grid-template-columns:42% 58%;margin:0;font-size:12.5px} .record dt{color:var(--muted);padding:2px 0} .record dd{margin:0;padding:2px 0;word-break:break-word}
+.record dd.issue{color:var(--bad);font-weight:600}
+.doc{max-width:900px} .doc h2{font-size:20px} .doc h3{font-size:16px;margin-top:22px} .doc pre{background:var(--accent);padding:10px;border-radius:8px;overflow:auto}
+.doc code{background:var(--accent);padding:0 4px;border-radius:4px;font-size:12px}
+.empty{color:var(--muted);padding:12px;border:1px dashed var(--border);border-radius:8px}
+.muted{color:var(--muted);font-size:12px}
+@media (max-width:800px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--border)}}
+@media print{header .noprint,nav,.bar,.noprint{display:none!important}.layout{display:block}th{position:static}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Finance registers and info canvas</h1>
+  <label class="noprint">Reviewer <input id="reviewer" placeholder="Your name" size="16"></label>
+  <span class="muted" id="overall"></span>
+  <button class="btn noprint" id="exportLog">Export proofing log</button>
+  <button class="btn noprint" onclick="window.print()">Print view</button>
+</header>
+<div class="layout">
+  <nav id="nav" aria-label="Registers and documents"></nav>
+  <main id="main"></main>
+</div>
+<script>
+const DATA = /*DATA*/null;
+const BUILD = "{{BUILD}}", KEY = "fin-register-canvas";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+store.edits ??= {}; store.proof ??= {}; store.ui ??= {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const label = c => c.replace(/_/g, " ").replace(/\b\w/g, m => m.toUpperCase()).replace(/\bId\b/g, "ID");
+const rowsOf = r => store.edits[r.id] || r.rows;
+const proofOf = (id, k) => (store.proof[id] ||= {})[k] ||= {status: "unreviewed", note: ""};
+
+function issues(r, row) {
+  const out = {};
+  r.columns.forEach((c, j) => {
+    const v = (row[j] ?? "").trim();
+    if (!v && r.required.includes(c)) out[j] = "Required";
+    else if (!v && r.anyOf.includes(c) && r.anyOf.every(k => !(row[r.columns.indexOf(k)] ?? "").trim())) out[j] = "Fill in at least one of: " + r.anyOf.map(label).join(", ");
+    else if (v && r.enums[c] && !r.enums[c].includes(v)) out[j] = "Not an allowed value";
+  });
+  return out;
+}
+function stats(r) {
+  const rows = rowsOf(r), p = store.proof[r.id] || {};
+  const done = rows.filter((row, i) => (p[i]?.status || "unreviewed") !== "unreviewed").length;
+  const bad = rows.reduce((n, row) => n + Object.keys(issues(r, row)).length, 0);
+  return {n: rows.length, done, bad, signed: p.__register?.status};
+}
+
+function renderNav() {
+  const cur = store.ui.view;
+  let h = `<h3>Settings</h3><button data-v="settings" aria-current="${cur === "settings"}"><span>Policies</span></button>`, group = "";
+  DATA.registers.forEach(r => {
+    if (r.group !== group) { group = r.group; h += `<h3>${esc(group)}</h3>`; }
+    const s = stats(r);
+    const badge = s.bad ? `<span class="pill bad">${s.bad}</span>` : s.signed === "approved" ? `<span class="pill ok">✓</span>` : `<span class="pill">${s.n}</span>`;
+    h += `<button data-v="${esc(r.id)}" aria-current="${cur === r.id}"><span>${esc(r.title)}</span>${badge}</button>`;
+  });
+  h += `<h3>Info documents</h3>`;
+  DATA.docs.forEach(d => {
+    const st = store.proof[d.id]?.__register?.status;
+    h += `<button data-v="${esc(d.id)}" aria-current="${cur === d.id}"><span>${esc(d.title)}</span>${st === "approved" ? '<span class="pill ok">✓</span>' : st === "change" ? '<span class="pill warn">!</span>' : ""}</button>`;
+  });
+  document.getElementById("nav").innerHTML = h;
+  const all = DATA.registers.length + DATA.docs.length;
+  const signed = [...DATA.registers, ...DATA.docs].filter(x => store.proof[x.id]?.__register?.status === "approved").length;
+  document.getElementById("overall").innerHTML = `${signed}/${all} signed off <span class="progress" style="display:inline-block;vertical-align:middle"><span style="width:${100*signed/all}%"></span></span>`;
+}
+
+function signOff(id) {
+  const p = proofOf(id, "__register");
+  return `<div class="bar noprint" style="margin-top:12px">Sign-off
+    <select data-sign="${esc(id)}">${[["unreviewed","Unreviewed"],["approved","Approved"],["change","Needs change"]].map(([v,t]) => `<option value="${v}"${p.status===v?" selected":""}>${t}</option>`).join("")}</select>
+    <input data-signnote="${esc(id)}" value="${esc(p.note)}" placeholder="Comment" style="flex:1;min-width:180px">
+    ${p.by ? `<span class="muted">by ${esc(p.by)}, ${esc(p.at)}</span>` : ""}</div>`;
+}
+
+function renderRegister(r) {
+  const rows = rowsOf(r), s = stats(r), mode = store.ui.mode || "table", onlyIssues = store.ui.onlyIssues;
+  const fields = r.columns.map(c => `<div class="field"><b>${esc(label(c))}</b><code>${esc(c)}</code><div class="chips">${r.required.includes(c) ? '<span class="chip req">required</span>' : ""}${(r.enums[c] || []).map(v => `<span class="chip">${esc(v)}</span>`).join("")}</div></div>`).join("");
+  let body;
+  const shown = rows.map((row, i) => [row, i]).filter(([row]) => !onlyIssues || Object.keys(issues(r, row)).length);
+  if (!rows.length) body = `<div class="empty">This is an empty template: no records yet. Use <b>Add row</b> to draft one, or export the CSV header to fill in elsewhere.</div>`;
+  else if (mode === "cards") body = `<div class="records">${shown.map(([row, i]) => {
+      const is = issues(r, row), p = proofOf(r.id, i);
+      return `<div class="card record"><h4>${esc(row[0] || "Row " + (i+1))} · ${p.status === "approved" ? '<span class="pill ok">approved</span>' : p.status === "change" ? '<span class="pill warn">needs change</span>' : '<span class="pill">unreviewed</span>'}</h4><dl>${r.columns.map((c, j) => `<dt>${esc(label(c))}</dt><dd class="${is[j] ? "issue" : ""}">${esc(row[j]) || (is[j] ? "— " + is[j] : "—")}</dd>`).join("")}</dl>${p.note ? `<p class="muted">Note: ${esc(p.note)}</p>` : ""}</div>`; }).join("")}</div>`;
+  else body = `<div class="scroll"><table><thead><tr><th class="noprint">#</th>${r.columns.map(c => `<th title="${esc(c)}">${esc(label(c))}${r.required.includes(c) ? " *" : ""}</th>`).join("")}<th>Proofing</th></tr></thead><tbody>${shown.map(([row, i]) => {
+      const is = issues(r, row), p = proofOf(r.id, i);
+      return `<tr class="st-${p.status}"><td class="noprint muted">${i+1}</td>${r.columns.map((c, j) => r.enums[c]
+        ? `<td class="${is[j] ? "issue" : ""}" title="${esc(is[j] || "")}"><select data-r="${i}" data-c="${j}"><option></option>${r.enums[c].map(v => `<option${row[j]===v?" selected":""}>${esc(v)}</option>`).join("")}${row[j] && !r.enums[c].includes(row[j]) ? `<option selected>${esc(row[j])}</option>` : ""}</select></td>`
+        : `<td contenteditable data-r="${i}" data-c="${j}" class="${is[j] ? "issue" : ""}" title="${esc(is[j] || "")}">${esc(row[j])}</td>`).join("")}
+        <td class="proof"><select data-pr="${i}"><option value="unreviewed">Unreviewed</option><option value="approved"${p.status==="approved"?" selected":""}>Approved</option><option value="change"${p.status==="change"?" selected":""}>Needs change</option></select> <input data-pn="${i}" value="${esc(p.note)}" placeholder="Note" size="14"></td></tr>`; }).join("")}</tbody></table></div>`;
+  return `<div class="card"><h2>${esc(r.title)}</h2><p style="margin:0">${esc(r.purpose)}</p>
+    <div class="meta"><div><span>Owner</span>${esc(r.owner)}</div><div><span>Source file</span><code>${esc(r.id)}</code></div><div><span>Linked to</span><code>${esc(r.schema || r.link)}</code></div>
+    <div><span>Records</span>${s.n} · ${s.done} reviewed</div><div><span>Issues</span>${s.bad ? `<span class="pill bad">${s.bad} cells</span>` : '<span class="pill ok">none</span>'}</div></div>${signOff(r.id)}</div>
+    <div class="card"><h4>Field template (${r.columns.length} fields)</h4><div class="fields">${fields}</div></div>
+    <div class="card"><h4>Records</h4><div class="bar noprint">
+      <button class="btn ${mode==="table"?"primary":""}" data-mode="table">Table</button><button class="btn ${mode==="cards"?"primary":""}" data-mode="cards">Record cards</button>
+      <label><input type="checkbox" id="onlyIssues"${onlyIssues?" checked":""}> Only rows with issues</label>
+      <button class="btn" id="addRow">Add row</button><button class="btn" id="approveAll">Approve rows without issues</button>
+      ${r.id === INVENTORY ? '<button class="btn" id="fillOwners">Fill blank owners from directory</button>' : ""}<button class="btn" id="exportCsv">Export CSV</button>${store.edits[r.id] ? '<button class="btn" id="revert">Revert edits</button>' : ""}</div>
+      ${body}<p class="muted">* required. Red cells are empty required fields or values outside the contract's allowed list. Edits and proofing stay in this browser until you export them.</p></div>`;
+}
+
+function renderDoc(d) { return `<div class="card">${signOff(d.id)}</div><article class="card doc">${d.html}</article>`; }
+
+const setVal = s => (store.settings || {})[s.key] ?? s.value;
+function settingError(s) {
+  const v = String(setVal(s));
+  if (s.options) return s.options.includes(v) ? "" : "Not an allowed value";
+  if (s.allow_unset && (v === "" || v === "customer_configured")) return "";
+  return /^\d+$/.test(v) && +v >= s.min && +v <= s.max ? "" : `Enter a whole number from ${s.min} to ${s.max}`;
+}
+function renderSettings() {
+  const P = DATA.policy, on = store.ui.advanced, pretty = v => String(v).replace(/_/g, " ");
+  const changed = P.settings.filter(s => String(setVal(s)) !== String(s.value)), bad = P.settings.some(settingError);
+  return `<div class="card"><h2>Policy settings</h2><p style="margin:0">Advanced users can change these values within the approved limits. Changes take effect only after the exported file is applied.</p>
+    <div class="bar noprint" style="margin:12px 0"><label><input type="checkbox" id="advanced"${on ? " checked" : ""}> I'm an advanced user (policy administrator)</label></div>
+    <div class="scroll"><table><thead><tr><th>Setting</th><th>Value</th><th>Current</th><th>Policy file</th></tr></thead><tbody>${P.settings.map(s => {
+      const v = String(setVal(s)), err = settingError(s), dis = on ? "" : " disabled";
+      const input = s.options ? `<select aria-label="${esc(s.label)}" data-set="${esc(s.key)}"${dis}>${s.options.map(o => `<option value="${esc(o)}"${o === v ? " selected" : ""}>${esc(pretty(o))}</option>`).join("")}</select>`
+        : `<input aria-label="${esc(s.label)}" type="number" min="${s.min}" max="${s.max}" placeholder="Not set" data-set="${esc(s.key)}" value="${v === "customer_configured" ? "" : esc(v)}"${dis}>`;
+      return `<tr><td>${esc(s.label)}</td><td class="${err ? "issue" : ""}">${input}${err ? `<div>${esc(err)}</div>` : ""}</td><td>${s.value === "customer_configured" ? "Not set" : esc(pretty(s.value))}</td><td><code>${esc(s.file)}</code></td></tr>`; }).join("")}</tbody></table></div>
+    <div class="bar noprint" style="margin-top:12px"><button class="btn primary" id="exportSettings"${changed.length && !bad && on ? "" : " disabled"}>Export ${changed.length} change${changed.length === 1 ? "" : "s"}</button>${changed.length ? '<button class="btn" id="resetSettings">Discard changes</button>' : ""}</div>
+    <p class="muted">To apply: <code>py scripts/policy_settings.py apply policy-settings-export.json --by "Your name" --reason "Why"</code>. It checks the limits again and logs the change. The tick box here prevents accidental edits; it is not access control.</p></div>
+    <div class="card"><h4>Locked rules</h4><div class="scroll"><table><thead><tr><th>Rule</th><th>Why</th></tr></thead><tbody>${P.locked.map(l => `<tr><td>${esc(l.rule)}</td><td>${esc(l.why)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card"><h4>Approvals</h4><div class="scroll"><table><thead><tr><th>Item</th><th>Decision</th><th>By</th><th>Date</th></tr></thead><tbody>${P.approvals.map(a => `<tr><td><code>${esc(a.item)}</code></td><td>${esc(a.decision)}${a.note ? `<div class="muted">${esc(a.note)}</div>` : ""}</td><td>${esc(a.by)}</td><td>${esc(a.on)}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+const DIRECTORY = "maturity/seed/pair_owner_directory.csv", INVENTORY = "maturity/seed/finance_agent_task_inventory.csv";
+function fillOwners() {
+  const d = DATA.registers.find(x => x.id === DIRECTORY), inv = DATA.registers.find(x => x.id === INVENTORY);
+  const at = (r, row, c) => (row[r.columns.indexOf(c)] ?? "").trim(), refs = {};
+  rowsOf(d).forEach(row => { if (at(d, row, "name")) refs[at(d, row, "pair_owner_role")] = d.anyOf.map(c => at(d, row, c)).find(Boolean) || ""; });
+  const col = inv.columns.indexOf("human_owner");
+  editable(inv).forEach(row => { if (!(row[col] ?? "").trim()) row[col] = refs[at(inv, row, "pair_owner_role")] || ""; });
+}
+
+function render() {
+  const id = store.ui.view || DATA.registers[0].id;
+  store.ui.view = id;
+  const r = DATA.registers.find(x => x.id === id), d = DATA.docs.find(x => x.id === id);
+  document.getElementById("main").innerHTML = id === "settings" ? renderSettings() : r ? renderRegister(r) : renderDoc(d);
+  renderNav();
+}
+const current = () => DATA.registers.find(x => x.id === store.ui.view);
+const editable = r => (store.edits[r.id] ||= r.rows.map(x => [...x]));
+const csvCell = v => /[",\n]/.test(v ?? "") ? `"${String(v).replace(/"/g, '""')}"` : (v ?? "");
+function download(name, text) {
+  // Hosted previews block downloads, so the CSV is also copied to the clipboard.
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"})); a.download = name; a.click(); } catch (e) {}
+  const note = document.getElementById("overall");
+  navigator.clipboard?.writeText(text).then(() => { note.textContent = name + " copied to clipboard"; setTimeout(renderNav, 2500); }, () => {});
+}
+
+document.getElementById("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { store.ui.view = b.dataset.v; save(); render(); window.scrollTo(0, 0); } });
+document.getElementById("main").addEventListener("click", e => {
+  const r = current(), t = e.target;
+  if (t.dataset.mode) { store.ui.mode = t.dataset.mode; }
+  else if (t.id === "addRow") { editable(r).push(r.columns.map(() => "")); }
+  else if (t.id === "fillOwners") fillOwners();
+  else if (t.id === "resetSettings") delete store.settings;
+  else if (t.id === "exportSettings") { download("policy-settings-export.json", JSON.stringify({values: Object.fromEntries(DATA.policy.settings.filter(s => String(setVal(s)) !== String(s.value)).map(s => [s.key, setVal(s)]))}, null, 2) + "\n"); return; }
+  else if (t.id === "revert") { delete store.edits[r.id]; }
+  else if (t.id === "approveAll") rowsOf(r).forEach((row, i) => { if (!Object.keys(issues(r, row)).length && proofOf(r.id, i).status === "unreviewed") proofOf(r.id, i).status = "approved"; });
+  else if (t.id === "exportCsv") { download(r.id.split("/").pop(), [r.columns, ...rowsOf(r)].map(x => x.map(csvCell).join(",")).join("\n") + "\n"); return; }
+  else return;
+  save(); render();
+});
+document.getElementById("main").addEventListener("change", e => {
+  const t = e.target, r = current(), who = document.getElementById("reviewer").value || "unnamed";
+  if (t.id === "advanced") store.ui.advanced = t.checked;
+  else if (t.dataset.set) (store.settings ||= {})[t.dataset.set] = t.value;
+  else if (t.id === "onlyIssues") store.ui.onlyIssues = t.checked;
+  else if (t.dataset.sign) Object.assign(proofOf(t.dataset.sign, "__register"), {status: t.value, by: who, at: new Date().toISOString().slice(0, 16).replace("T", " ")});
+  else if (t.dataset.signnote) proofOf(t.dataset.signnote, "__register").note = t.value;
+  else if (t.dataset.pr) Object.assign(proofOf(r.id, t.dataset.pr), {status: t.value, by: who, at: new Date().toISOString()});
+  else if (t.dataset.pn) proofOf(r.id, t.dataset.pn).note = t.value;
+  else if (t.dataset.r) editable(r)[+t.dataset.r][+t.dataset.c] = t.value;
+  else return;
+  save(); render();
+});
+document.getElementById("main").addEventListener("focusout", e => {
+  const t = e.target; if (!t.isContentEditable) return;
+  const r = current(), rows = editable(r), v = t.textContent.trim();
+  if (rows[+t.dataset.r][+t.dataset.c] === v) return;
+  rows[+t.dataset.r][+t.dataset.c] = v; save(); render();
+});
+const rv = document.getElementById("reviewer"); rv.value = store.ui.reviewer || ""; rv.onchange = () => { store.ui.reviewer = rv.value; save(); };
+document.getElementById("exportLog").onclick = () => {
+  const out = [["item", "row", "row_key", "status", "note", "reviewer", "at", "canvas_build"]];
+  for (const [id, rows] of Object.entries(store.proof)) for (const [k, p] of Object.entries(rows)) {
+    if (p.status === "unreviewed" && !p.note) continue;
+    const r = DATA.registers.find(x => x.id === id);
+    out.push([id, k === "__register" ? "sign-off" : +k + 1, k === "__register" ? "" : (r ? rowsOf(r)[+k]?.[0] : ""), p.status, p.note, p.by || "", p.at || "", BUILD]);
+  }
+  download("proofing-log.csv", out.map(x => x.map(csvCell).join(",")).join("\n") + "\n");
+};
+render();
+</script>
+</body>
+</html>

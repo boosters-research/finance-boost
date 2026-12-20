@@ -1,0 +1,232 @@
+[
+  {
+    "id": "A01",
+    "name": "Finance Intake",
+    "objective": "Capture finance context, goals, entity and source-system baseline"
+  },
+  {
+    "id": "A02",
+    "name": "CFO Orchestrator",
+    "objective": "Coordinate finance priorities and role orchestrators"
+  },
+  {
+    "id": "A03",
+    "name": "Controller Orchestrator",
+    "objective": "Coordinate accounting, close, journals and statements"
+  },
+  {
+    "id": "A04",
+    "name": "FP&A Orchestrator",
+    "objective": "Coordinate budgets, forecasts, scenarios and performance"
+  },
+  {
+    "id": "A05",
+    "name": "Treasury Orchestrator",
+    "objective": "Coordinate liquidity, cash, debt, banks and FX"
+  },
+  {
+    "id": "A06",
+    "name": "General Ledger",
+    "objective": "Validate and prepare journal and ledger work"
+  },
+  {
+    "id": "A07",
+    "name": "Accounts Payable",
+    "objective": "Process supplier invoices and AP exceptions"
+  },
+  {
+    "id": "A08",
+    "name": "Accounts Receivable",
+    "objective": "Manage invoices, receivables and ageing"
+  },
+  {
+    "id": "A09",
+    "name": "Bank Reconciliation",
+    "objective": "Match bank transactions and ledger entries"
+  },
+  {
+    "id": "A10",
+    "name": "Month-End Close",
+    "objective": "Coordinate close checklist and reconciliations"
+  },
+  {
+    "id": "A11",
+    "name": "Financial Statements",
+    "objective": "Prepare and validate financial statements"
+  },
+  {
+    "id": "A12",
+    "name": "Budgeting",
+    "objective": "Build approved operating budgets"
+  },
+  {
+    "id": "A13",
+    "name": "Forecasting",
+    "objective": "Produce rolling forecasts and scenarios"
+  },
+  {
+    "id": "A14",
+    "name": "Variance Analysis",
+    "objective": "Detect and explain material variances"
+  },
+  {
+    "id": "A15",
+    "name": "Cost and Margin",
+    "objective": "Analyse unit economics, cost allocation and margins"
+  },
+  {
+    "id": "A16",
+    "name": "CapEx and Fixed Assets",
+    "objective": "Control capital requests, assets and depreciation"
+  },
+  {
+    "id": "A17",
+    "name": "Working Capital",
+    "objective": "Monitor DSO, DPO, DIO and cash conversion"
+  },
+  {
+    "id": "A18",
+    "name": "Tax",
+    "objective": "Prepare tax workpapers and reconciliation packs"
+  },
+  {
+    "id": "A19",
+    "name": "Compliance",
+    "objective": "Track obligations, deadlines, filings and evidence"
+  },
+  {
+    "id": "A20",
+    "name": "Consolidation",
+    "objective": "Coordinate group reporting and eliminations"
+  },
+  {
+    "id": "A21",
+    "name": "Intercompany",
+    "objective": "Match and settle intercompany balances"
+  },
+  {
+    "id": "A22",
+    "name": "Financial Risk",
+    "objective": "Maintain financial risk register and mitigation"
+  },
+  {
+    "id": "A23",
+    "name": "Audit Evidence",
+    "objective": "Prepare traceable audit evidence packs"
+  },
+  {
+    "id": "A24",
+    "name": "Procurement Spend",
+    "objective": "Monitor purchasing and spend controls"
+  },
+  {
+    "id": "A25",
+    "name": "Payroll Finance",
+    "objective": "Reconcile payroll, liabilities and payments"
+  },
+  {
+    "id": "A26",
+    "name": "Expense Management",
+    "objective": "Validate employee expenses and policy compliance"
+  },
+  {
+    "id": "A27",
+    "name": "Management Reporting",
+    "objective": "Produce role-based finance reports"
+  },
+  {
+    "id": "A28",
+    "name": "Data Quality",
+    "objective": "Profile, validate and reconcile finance data"
+  },
+  {
+    "id": "A29",
+    "name": "Policy Compliance",
+    "objective": "Check agent actions against policies and approvals"
+  },
+  {
+    "id": "A30",
+    "name": "Workflow Operations",
+    "objective": "Manage workflow tasks, SLA and escalations"
+  },
+  {
+    "id": "A31",
+    "name": "Document Intelligence",
+    "objective": "Classify, extract and index evidence"
+  },
+  {
+    "id": "A32",
+    "name": "Agent Observability",
+    "objective": "Monitor task traces, model performance and failures"
+  },
+  {
+    "id": "A33",
+    "name": "Revenue Assurance",
+    "objective": "Find leakage across contract-to-cash"
+  },
+  {
+    "id": "A34",
+    "name": "Billing and Contract Compliance",
+    "objective": "Validate contract terms, usage, billing and credits"
+  },
+  {
+    "id": "A35",
+    "name": "Customer Credit Risk",
+    "objective": "Evaluate creditworthiness, exposure and limits"
+  },
+  {
+    "id": "A36",
+    "name": "Future Collection",
+    "objective": "Forecast invoice/customer cash collections"
+  },
+  {
+    "id": "A37",
+    "name": "Bad Debt and ECL",
+    "objective": "Assess impairment and expected credit loss"
+  },
+  {
+    "id": "A38",
+    "name": "Retention and Churn",
+    "objective": "Monitor customer retention and churn signals"
+  },
+  {
+    "id": "A39",
+    "name": "Financial Stability",
+    "objective": "Monitor liquidity, solvency and resilience"
+  },
+  {
+    "id": "A40",
+    "name": "Cash Stress Testing",
+    "objective": "Run cash and liquidity stress scenarios"
+  },
+  {
+    "id": "A41",
+    "name": "Financial Risk Register",
+    "objective": "Maintain risks, controls, triggers and actions"
+  },
+  {
+    "id": "A42",
+    "name": "Variance and Trigger Monitor",
+    "objective": "Detect threshold breaches and initiate SOPs"
+  },
+  {
+    "id": "A43",
+    "name": "Scenario and Contingency Planner",
+    "objective": "Model scenarios, mitigations and contingency plans"
+  },
+  {
+    "id": "A44",
+    "name": "Financial Statement Forecast",
+    "objective": "Project integrated P&L, balance sheet and cash flow"
+  },
+  {
+    "id": "A45",
+    "name": "AI Maturity Assessment",
+    "objective": "Run the EA-TRL readiness cycle and produce a provisional, evidence-backed score"
+  },
+  {
+    "id": "A46",
+    "name": "Framework Improvement",
+    "objective": "Turn maturity findings into a ranked, gated and reversible improvement portfolio"
+  }
+]

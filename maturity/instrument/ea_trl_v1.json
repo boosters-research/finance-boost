@@ -1,0 +1,1471 @@
+{
+  "instrument_id": "EA-TRL",
+  "asm_entity": "ASM-45",
+  "version": "1.0.0",
+  "status": "baselined",
+  "source": {
+    "document_id": "EA-TRL-001",
+    "path": "Improvement Suggestion/02_EA-TRL_Maturity_Audit_and_Scoring.md",
+    "sha256": "cbec88910c63e8aa416fbd30d22b684e4854357269fabec21f7ca53c3bd58d25"
+  },
+  "dimensions": [
+    {
+      "code": "STR",
+      "name": "Strategy & Leadership",
+      "weight": 0.07,
+      "item_count": 9
+    },
+    {
+      "code": "GRC",
+      "name": "Governance, Risk & Compliance",
+      "weight": 0.11,
+      "item_count": 12
+    },
+    {
+      "code": "DAT",
+      "name": "Data Readiness & Lineage",
+      "weight": 0.1,
+      "item_count": 10
+    },
+    {
+      "code": "PLT",
+      "name": "Platform & Architecture",
+      "weight": 0.1,
+      "item_count": 10
+    },
+    {
+      "code": "MAL",
+      "name": "Agent & Model Engineering",
+      "weight": 0.1,
+      "item_count": 10
+    },
+    {
+      "code": "APR",
+      "name": "AI-Pair Operating Model",
+      "weight": 0.14,
+      "item_count": 13
+    },
+    {
+      "code": "SEC",
+      "name": "Security & Identity",
+      "weight": 0.1,
+      "item_count": 9
+    },
+    {
+      "code": "ETH",
+      "name": "Safety, Ethics & Trust",
+      "weight": 0.07,
+      "item_count": 8
+    },
+    {
+      "code": "TAL",
+      "name": "Talent, Skills & Culture",
+      "weight": 0.06,
+      "item_count": 8
+    },
+    {
+      "code": "VAL",
+      "name": "Delivery & Value Realization",
+      "weight": 0.06,
+      "item_count": 8
+    },
+    {
+      "code": "OBS",
+      "name": "Observability & Assurance",
+      "weight": 0.06,
+      "item_count": 9
+    },
+    {
+      "code": "ECO",
+      "name": "Ecosystem, Interop & Supply Chain",
+      "weight": 0.03,
+      "item_count": 8
+    }
+  ],
+  "level_names": {
+    "1": "Latent",
+    "2": "Exploring",
+    "3": "Piloting",
+    "4": "Standardizing",
+    "5": "Operating",
+    "6": "Assured",
+    "7": "Scaling",
+    "8": "Adaptive",
+    "9": "Transformational",
+    "10": "Frontier"
+  },
+  "band_lower_bounds": {
+    "1": 0,
+    "2": 12,
+    "3": 24,
+    "4": 36,
+    "5": 48,
+    "6": 60,
+    "7": 71,
+    "8": 81,
+    "9": 90,
+    "10": 96
+  },
+  "rubric": {
+    "0": "Absent",
+    "1": "Initial",
+    "2": "Defined",
+    "3": "Managed",
+    "4": "Optimized",
+    "pass_threshold_for_G_and_M": 3
+  },
+  "criteria_rule": {
+    "description": "Max n where all M/G items with min_level <= n pass AND every dimension score >= 8*(n-1)",
+    "dimension_floor_per_level": 8
+  },
+  "cap_rules": [
+    {
+      "rule_id": "CAP-01",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "GRC-01"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 2,
+      "rationale": "No AI inventory: you cannot govern what you cannot see"
+    },
+    {
+      "rule_id": "CAP-02",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "APR-01",
+        "APR-02"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 3,
+      "rationale": "Orphan automation or no autonomy level violates the AI-pair mandate"
+    },
+    {
+      "rule_id": "CAP-03",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "APR-04"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 4,
+      "rationale": "No human-in-the-loop on irreversible actions: unacceptable blast radius"
+    },
+    {
+      "rule_id": "CAP-04",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "MAL-02"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 4,
+      "rationale": "No evaluation harness: quality is unmeasured"
+    },
+    {
+      "rule_id": "CAP-05",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "SEC-01"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 5,
+      "rationale": "No agent identity: no attributable actor"
+    },
+    {
+      "rule_id": "CAP-06",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "GRC-08"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 5,
+      "rationale": "No incident process: cannot contain failure"
+    },
+    {
+      "rule_id": "CAP-07",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "OBS-01"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 5,
+      "rationale": "No tracing: no audit trail"
+    },
+    {
+      "rule_id": "CAP-08",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "SEC-06"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 6,
+      "rationale": "No supply-chain attestation: untrusted components"
+    },
+    {
+      "rule_id": "CAP-09",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "OBS-07"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 7,
+      "rationale": "No sealed benchmark or independent assessor: cannot trust self-reported results"
+    },
+    {
+      "rule_id": "CAP-10",
+      "asm_entity": "ASM-52",
+      "item_ids": [
+        "MAL-10"
+      ],
+      "condition": "any_item_fails",
+      "cap_level": 7,
+      "rationale": "Self-improvement without isolation: model collapse or reward hacking risk"
+    }
+  ],
+  "pair_coverage_rules": [
+    {
+      "min_pc": 1.0,
+      "cap_level": null,
+      "consequence": "Eligible for L4+"
+    },
+    {
+      "min_pc": 0.95,
+      "cap_level": 3,
+      "consequence": "Cap at L3, remediation plan required"
+    },
+    {
+      "min_pc": 0.0,
+      "cap_level": 2,
+      "consequence": "Cap at L2, escalation to steering committee"
+    }
+  ],
+  "autonomy": {
+    "scale": {
+      "A0": "suggest-only",
+      "A1": "act-with-approval",
+      "A2": "act-with-notification",
+      "A3": "act-within-policy",
+      "A4": "supervised autonomy with sampling",
+      "A5": "bounded full autonomy (requires EA-TRL 8+)"
+    },
+    "risk_weights": {
+      "regulatory_tier": 0.3,
+      "irreversibility": 0.25,
+      "data_sensitivity": 0.2,
+      "blast_radius": 0.15,
+      "novelty": 0.1
+    },
+    "ceiling_bands": [
+      {
+        "r_below": 1.5,
+        "max_autonomy": "A4"
+      },
+      {
+        "r_below": 2.5,
+        "max_autonomy": "A3"
+      },
+      {
+        "r_below": 3.2,
+        "max_autonomy": "A2"
+      },
+      {
+        "r_at_most": 3.7,
+        "max_autonomy": "A1"
+      },
+      {
+        "r_above": 3.7,
+        "max_autonomy": "A0"
+      }
+    ],
+    "boundary_rule": "A risk score exactly on a band edge takes the stricter (lower) autonomy.",
+    "above_ceiling_cap_level": 4
+  },
+  "certification": [
+    {
+      "levels": [
+        1,
+        2
+      ],
+      "certifier": "Self-assessment",
+      "extra": "None"
+    },
+    {
+      "levels": [
+        3,
+        4
+      ],
+      "certifier": "Internal audit",
+      "extra": "Evidence sampled >= 20%"
+    },
+    {
+      "levels": [
+        5,
+        6
+      ],
+      "certifier": "Independent assessor",
+      "extra": "kappa >= 0.7, K >= 0.9"
+    },
+    {
+      "levels": [
+        7,
+        8
+      ],
+      "certifier": "Accredited external body",
+      "extra": "Sealed benchmarks, on-site"
+    },
+    {
+      "levels": [
+        9,
+        10
+      ],
+      "certifier": "Peer review + regulator engagement",
+      "extra": "Published case evidence"
+    }
+  ],
+  "reassessment_cadence": {
+    "1-4": "quarterly",
+    "5-6": "semi-annual",
+    "7-10": "annual + triggered"
+  },
+  "items": [
+    {
+      "item_id": "STR-01",
+      "dimension": "STR",
+      "min_level": 2,
+      "item_type": "M",
+      "text": "Board-approved AI strategy exists",
+      "evidence_spec": "Signed strategy, board minutes",
+      "pass_criterion": "Dated, owned, with measurable objectives",
+      "weight": 2
+    },
+    {
+      "item_id": "STR-02",
+      "dimension": "STR",
+      "min_level": 2,
+      "item_type": "M",
+      "text": "Executive sponsor and AI steering committee with charter",
+      "evidence_spec": "Charter, RACI, meeting minutes",
+      "pass_criterion": "Decision rights and quorum defined",
+      "weight": 2
+    },
+    {
+      "item_id": "STR-03",
+      "dimension": "STR",
+      "min_level": 3,
+      "item_type": "S",
+      "text": "Use-case portfolio with prioritization and value hypotheses",
+      "evidence_spec": "Portfolio register, scoring model",
+      "pass_criterion": "Each use case has owner + value hypothesis",
+      "weight": 1
+    },
+    {
+      "item_id": "STR-04",
+      "dimension": "STR",
+      "min_level": 3,
+      "item_type": "S",
+      "text": "Multi-year investment and funding model committed",
+      "evidence_spec": "Budget lines, approval memo",
+      "pass_criterion": "Funding beyond pilot horizon",
+      "weight": 1
+    },
+    {
+      "item_id": "STR-05",
+      "dimension": "STR",
+      "min_level": 4,
+      "item_type": "S",
+      "text": "AI embedded in EA roadmap and target operating model",
+      "evidence_spec": "Roadmap, TOM diagram",
+      "pass_criterion": "AI appears as a first-class capability",
+      "weight": 1
+    },
+    {
+      "item_id": "STR-06",
+      "dimension": "STR",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "AI risk appetite statement with tolerance thresholds",
+      "evidence_spec": "Risk appetite doc",
+      "pass_criterion": "Quantified thresholds, board-approved",
+      "weight": 2
+    },
+    {
+      "item_id": "STR-07",
+      "dimension": "STR",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "AI-pair mandate encoded in operating model and job design",
+      "evidence_spec": "Operating model, role descriptions",
+      "pass_criterion": "Pair-owner role exists formally",
+      "weight": 2
+    },
+    {
+      "item_id": "STR-08",
+      "dimension": "STR",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Board AI literacy and quarterly value review",
+      "evidence_spec": "Training records, board pack",
+      "pass_criterion": "Quarterly cadence with metrics",
+      "weight": 1
+    },
+    {
+      "item_id": "STR-09",
+      "dimension": "STR",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Build-buy-partner and ecosystem strategy",
+      "evidence_spec": "Sourcing strategy, partner map",
+      "pass_criterion": "Decision criteria documented",
+      "weight": 1
+    },
+    {
+      "item_id": "GRC-01",
+      "dimension": "GRC",
+      "min_level": 2,
+      "item_type": "G",
+      "text": "Complete AI inventory/register of models, agents, use cases",
+      "evidence_spec": "Register export, sample 10 entries",
+      "pass_criterion": "100% of production automations listed",
+      "weight": 2
+    },
+    {
+      "item_id": "GRC-02",
+      "dimension": "GRC",
+      "min_level": 2,
+      "item_type": "M",
+      "text": "AI policy set: acceptable use, data, model, agent",
+      "evidence_spec": "Policy docs, acknowledgement log",
+      "pass_criterion": "Published, versioned, attested",
+      "weight": 2
+    },
+    {
+      "item_id": "GRC-03",
+      "dimension": "GRC",
+      "min_level": 3,
+      "item_type": "M",
+      "text": "Risk classification and tiering per use case",
+      "evidence_spec": "Tiering rubric, classified register",
+      "pass_criterion": "Every use case tiered",
+      "weight": 2
+    },
+    {
+      "item_id": "GRC-04",
+      "dimension": "GRC",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Model risk management: independent validation and challenge",
+      "evidence_spec": "Validation reports, challenge log",
+      "pass_criterion": "Independent from builders",
+      "weight": 2
+    },
+    {
+      "item_id": "GRC-05",
+      "dimension": "GRC",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Human oversight and accountability matrix",
+      "evidence_spec": "RACI per automation",
+      "pass_criterion": "Every automation has accountable human",
+      "weight": 2
+    },
+    {
+      "item_id": "GRC-06",
+      "dimension": "GRC",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Regulatory mapping (EU AI Act, ISO/IEC 42001, NIST AI RMF, sector rules)",
+      "evidence_spec": "Control crosswalk",
+      "pass_criterion": "Controls mapped and tested",
+      "weight": 1
+    },
+    {
+      "item_id": "GRC-07",
+      "dimension": "GRC",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Third-party/supplier AI due diligence",
+      "evidence_spec": "Vendor assessments",
+      "pass_criterion": "All material vendors assessed",
+      "weight": 1
+    },
+    {
+      "item_id": "GRC-08",
+      "dimension": "GRC",
+      "min_level": 5,
+      "item_type": "G",
+      "text": "AI incident and escalation process with reporting timelines",
+      "evidence_spec": "Runbook, incident log",
+      "pass_criterion": "Tested, with defined SLAs",
+      "weight": 2
+    },
+    {
+      "item_id": "GRC-09",
+      "dimension": "GRC",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Audit rights, retention, and evidence repository",
+      "evidence_spec": "Repository, retention schedule",
+      "pass_criterion": "Tamper-evident, queryable",
+      "weight": 1
+    },
+    {
+      "item_id": "GRC-10",
+      "dimension": "GRC",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Cross-border data and residency controls",
+      "evidence_spec": "Residency policy, config",
+      "pass_criterion": "Enforced technically, not just policy",
+      "weight": 1
+    },
+    {
+      "item_id": "GRC-11",
+      "dimension": "GRC",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Continuous control monitoring and testing",
+      "evidence_spec": "Automated test results",
+      "pass_criterion": "Controls tested on schedule",
+      "weight": 1
+    },
+    {
+      "item_id": "GRC-12",
+      "dimension": "GRC",
+      "min_level": 8,
+      "item_type": "S",
+      "text": "Board/regulator attestation and reporting",
+      "evidence_spec": "Attestation filings",
+      "pass_criterion": "Signed, current",
+      "weight": 1
+    },
+    {
+      "item_id": "DAT-01",
+      "dimension": "DAT",
+      "min_level": 2,
+      "item_type": "M",
+      "text": "Data catalog with ownership",
+      "evidence_spec": "Catalog export",
+      "pass_criterion": "Owner assigned per domain",
+      "weight": 2
+    },
+    {
+      "item_id": "DAT-02",
+      "dimension": "DAT",
+      "min_level": 3,
+      "item_type": "S",
+      "text": "Data quality SLAs and profiling",
+      "evidence_spec": "Quality dashboards",
+      "pass_criterion": "SLAs defined and monitored",
+      "weight": 1
+    },
+    {
+      "item_id": "DAT-03",
+      "dimension": "DAT",
+      "min_level": 3,
+      "item_type": "M",
+      "text": "Classification and PII tagging",
+      "evidence_spec": "Tag samples",
+      "pass_criterion": "Automated, not manual-only",
+      "weight": 2
+    },
+    {
+      "item_id": "DAT-04",
+      "dimension": "DAT",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "End-to-end lineage",
+      "evidence_spec": "Lineage graph",
+      "pass_criterion": "Source→output traceable",
+      "weight": 2
+    },
+    {
+      "item_id": "DAT-05",
+      "dimension": "DAT",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Purpose limitation and access control",
+      "evidence_spec": "Access policies, audit",
+      "pass_criterion": "Deny-by-default, purpose-bound",
+      "weight": 2
+    },
+    {
+      "item_id": "DAT-06",
+      "dimension": "DAT",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "RAG/knowledge corpus governance and freshness",
+      "evidence_spec": "Corpus registry, staleness metrics",
+      "pass_criterion": "Freshness SLO met",
+      "weight": 1
+    },
+    {
+      "item_id": "DAT-07",
+      "dimension": "DAT",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Vector/graph store lifecycle and re-embedding policy",
+      "evidence_spec": "Index config, migration log",
+      "pass_criterion": "Model-change re-embed plan",
+      "weight": 1
+    },
+    {
+      "item_id": "DAT-08",
+      "dimension": "DAT",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Data contracts and schema registry",
+      "evidence_spec": "Contract files",
+      "pass_criterion": "Breaking changes gated",
+      "weight": 1
+    },
+    {
+      "item_id": "DAT-09",
+      "dimension": "DAT",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Residency and sovereignty enforcement",
+      "evidence_spec": "Region configs, egress logs",
+      "pass_criterion": "Technically enforced",
+      "weight": 1
+    },
+    {
+      "item_id": "DAT-10",
+      "dimension": "DAT",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Synthetic data governance and provenance",
+      "evidence_spec": "Synthetic set registry",
+      "pass_criterion": "Provenance + quality score",
+      "weight": 1
+    },
+    {
+      "item_id": "PLT-01",
+      "dimension": "PLT",
+      "min_level": 3,
+      "item_type": "M",
+      "text": "Reference architecture and standards published",
+      "evidence_spec": "Architecture doc",
+      "pass_criterion": "Covers agent, tool, model, data",
+      "weight": 2
+    },
+    {
+      "item_id": "PLT-02",
+      "dimension": "PLT",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Model gateway / provider abstraction",
+      "evidence_spec": "Gateway config",
+      "pass_criterion": "No direct provider calls from agents",
+      "weight": 2
+    },
+    {
+      "item_id": "PLT-03",
+      "dimension": "PLT",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Agent runtime with sandbox and isolation",
+      "evidence_spec": "Runtime config, sandbox spec",
+      "pass_criterion": "Per-task ephemeral isolation",
+      "weight": 2
+    },
+    {
+      "item_id": "PLT-04",
+      "dimension": "PLT",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Environment separation (dev/stage/prod) with IaC",
+      "evidence_spec": "Pipelines, IaC repo",
+      "pass_criterion": "No prod changes outside pipeline",
+      "weight": 2
+    },
+    {
+      "item_id": "PLT-05",
+      "dimension": "PLT",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Tool/MCP integration layer and registry",
+      "evidence_spec": "Registry, allowlist",
+      "pass_criterion": "Tools registered and scoped",
+      "weight": 2
+    },
+    {
+      "item_id": "PLT-06",
+      "dimension": "PLT",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Orchestration engine with durable execution",
+      "evidence_spec": "Run history",
+      "pass_criterion": "Resumable after failure",
+      "weight": 1
+    },
+    {
+      "item_id": "PLT-07",
+      "dimension": "PLT",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Cost telemetry and FinOps",
+      "evidence_spec": "Cost dashboards",
+      "pass_criterion": "Per-run attribution",
+      "weight": 1
+    },
+    {
+      "item_id": "PLT-08",
+      "dimension": "PLT",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Resilience: fallback, rate limits, circuit breakers",
+      "evidence_spec": "Config, chaos results",
+      "pass_criterion": "Degradation tested",
+      "weight": 1
+    },
+    {
+      "item_id": "PLT-09",
+      "dimension": "PLT",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Multi-region DR and capacity planning",
+      "evidence_spec": "DR runbook, load tests",
+      "pass_criterion": "RTO/RPO defined and met",
+      "weight": 1
+    },
+    {
+      "item_id": "PLT-10",
+      "dimension": "PLT",
+      "min_level": 8,
+      "item_type": "S",
+      "text": "Interop standards (MCP/A2A) and federation readiness",
+      "evidence_spec": "Conformance report",
+      "pass_criterion": "Protocol conformance proven",
+      "weight": 1
+    },
+    {
+      "item_id": "MAL-01",
+      "dimension": "MAL",
+      "min_level": 3,
+      "item_type": "M",
+      "text": "Versioned prompt/agent artifact registry",
+      "evidence_spec": "Registry, version history",
+      "pass_criterion": "Immutable, digest-pinned",
+      "weight": 2
+    },
+    {
+      "item_id": "MAL-02",
+      "dimension": "MAL",
+      "min_level": 4,
+      "item_type": "G",
+      "text": "Evaluation harness with golden sets",
+      "evidence_spec": "Eval suite, results",
+      "pass_criterion": "Runs in CI on every change",
+      "weight": 2
+    },
+    {
+      "item_id": "MAL-03",
+      "dimension": "MAL",
+      "min_level": 4,
+      "item_type": "S",
+      "text": "Model selection and benchmark discipline",
+      "evidence_spec": "Benchmark log",
+      "pass_criterion": "Documented selection rationale",
+      "weight": 1
+    },
+    {
+      "item_id": "MAL-04",
+      "dimension": "MAL",
+      "min_level": 4,
+      "item_type": "S",
+      "text": "Context engineering standards",
+      "evidence_spec": "Prompt/context guidelines",
+      "pass_criterion": "Published and followed",
+      "weight": 1
+    },
+    {
+      "item_id": "MAL-05",
+      "dimension": "MAL",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Least-privilege tool scoping",
+      "evidence_spec": "Tool bindings, scopes",
+      "pass_criterion": "No ambient authority",
+      "weight": 2
+    },
+    {
+      "item_id": "MAL-06",
+      "dimension": "MAL",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Agent lifecycle: design → deploy → retire",
+      "evidence_spec": "Lifecycle policy",
+      "pass_criterion": "Retirement path defined",
+      "weight": 1
+    },
+    {
+      "item_id": "MAL-07",
+      "dimension": "MAL",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Guardrail composition and testing",
+      "evidence_spec": "Rail config, test results",
+      "pass_criterion": "Fail-closed, tested",
+      "weight": 2
+    },
+    {
+      "item_id": "MAL-08",
+      "dimension": "MAL",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Memory design and consolidation",
+      "evidence_spec": "Memory spec, jobs",
+      "pass_criterion": "Retention + forgetting policy",
+      "weight": 1
+    },
+    {
+      "item_id": "MAL-09",
+      "dimension": "MAL",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Regression gates in CI",
+      "evidence_spec": "Gate config, blocked builds",
+      "pass_criterion": "Quality gates block release",
+      "weight": 1
+    },
+    {
+      "item_id": "MAL-10",
+      "dimension": "MAL",
+      "min_level": 8,
+      "item_type": "G",
+      "text": "Self-improvement with isolation and gating",
+      "evidence_spec": "IMP-07/08/09 records",
+      "pass_criterion": "Different generator/judge models",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-01",
+      "dimension": "APR",
+      "min_level": 3,
+      "item_type": "G",
+      "text": "Every automated task has a named human pair-owner",
+      "evidence_spec": "Task register vs HR",
+      "pass_criterion": "100% coverage, zero orphans",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-02",
+      "dimension": "APR",
+      "min_level": 3,
+      "item_type": "G",
+      "text": "Autonomy level (A0–A5) assigned per task",
+      "evidence_spec": "Autonomy register",
+      "pass_criterion": "Every task classified",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-03",
+      "dimension": "APR",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Reversibility and blast-radius classification",
+      "evidence_spec": "Classification sheet",
+      "pass_criterion": "Irreversible tasks flagged",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-04",
+      "dimension": "APR",
+      "min_level": 4,
+      "item_type": "G",
+      "text": "Human-in-the-loop approval for irreversible/high-risk actions",
+      "evidence_spec": "Approval logs, sampled runs",
+      "pass_criterion": "No bypass path found",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-05",
+      "dimension": "APR",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Shared task ledger attributing human vs AI output",
+      "evidence_spec": "Ledger export",
+      "pass_criterion": "Per-task provenance",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-06",
+      "dimension": "APR",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Orphan-automation detection running continuously",
+      "evidence_spec": "Detection report",
+      "pass_criterion": "Automated, with alerting",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-07",
+      "dimension": "APR",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Handoff protocol with structured context transfer",
+      "evidence_spec": "Handoff schema, samples",
+      "pass_criterion": "No raw-chat handoffs",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-08",
+      "dimension": "APR",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Oversight sampling and QA plan per pair",
+      "evidence_spec": "Sampling plan, QA results",
+      "pass_criterion": "Defined rate, results acted on",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-09",
+      "dimension": "APR",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Escalation and override with SLA",
+      "evidence_spec": "Runbook, SLA metrics",
+      "pass_criterion": "Human can halt within SLA",
+      "weight": 2
+    },
+    {
+      "item_id": "APR-10",
+      "dimension": "APR",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Pair performance metrics (throughput, quality, override rate, toil)",
+      "evidence_spec": "Dashboard",
+      "pass_criterion": "Tracked per pair",
+      "weight": 1
+    },
+    {
+      "item_id": "APR-11",
+      "dimension": "APR",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Evidence-based autonomy promotion policy",
+      "evidence_spec": "Promotion records",
+      "pass_criterion": "A-level upgrades require evidence",
+      "weight": 1
+    },
+    {
+      "item_id": "APR-12",
+      "dimension": "APR",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Role redesign and pair training",
+      "evidence_spec": "Job architecture, training",
+      "pass_criterion": "Roles updated for pairing",
+      "weight": 1
+    },
+    {
+      "item_id": "APR-13",
+      "dimension": "APR",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Pair accountability in performance management",
+      "evidence_spec": "PM framework",
+      "pass_criterion": "Human accountable for AI output",
+      "weight": 1
+    },
+    {
+      "item_id": "SEC-01",
+      "dimension": "SEC",
+      "min_level": 4,
+      "item_type": "G",
+      "text": "Workload/agent identity (SPIFFE/DID)",
+      "evidence_spec": "Identity registry",
+      "pass_criterion": "No shared or static identities",
+      "weight": 2
+    },
+    {
+      "item_id": "SEC-02",
+      "dimension": "SEC",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Secrets management and brokering",
+      "evidence_spec": "Vault config",
+      "pass_criterion": "Short-lived, never in prompts",
+      "weight": 2
+    },
+    {
+      "item_id": "SEC-03",
+      "dimension": "SEC",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Least-privilege tool scopes and per-call consent",
+      "evidence_spec": "Scope policies",
+      "pass_criterion": "Consent required for sensitive tools",
+      "weight": 2
+    },
+    {
+      "item_id": "SEC-04",
+      "dimension": "SEC",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Prompt injection and data-exfiltration defenses",
+      "evidence_spec": "Test results",
+      "pass_criterion": "Detects indirect injection",
+      "weight": 2
+    },
+    {
+      "item_id": "SEC-05",
+      "dimension": "SEC",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Sandbox and egress controls",
+      "evidence_spec": "Netpol config",
+      "pass_criterion": "Default-deny egress",
+      "weight": 2
+    },
+    {
+      "item_id": "SEC-06",
+      "dimension": "SEC",
+      "min_level": 6,
+      "item_type": "G",
+      "text": "Supply chain: SBOM/AI-BOM and signed artifacts",
+      "evidence_spec": "Attestations",
+      "pass_criterion": "Signed, verifiable",
+      "weight": 2
+    },
+    {
+      "item_id": "SEC-07",
+      "dimension": "SEC",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Threat modeling (MITRE ATLAS)",
+      "evidence_spec": "Threat models",
+      "pass_criterion": "Updated per release",
+      "weight": 1
+    },
+    {
+      "item_id": "SEC-08",
+      "dimension": "SEC",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Red teaming and adversarial testing",
+      "evidence_spec": "Campaign reports",
+      "pass_criterion": "Regular, findings remediated",
+      "weight": 1
+    },
+    {
+      "item_id": "SEC-09",
+      "dimension": "SEC",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Agent abuse detection and response",
+      "evidence_spec": "Detection rules",
+      "pass_criterion": "Monitored and tuned",
+      "weight": 1
+    },
+    {
+      "item_id": "ETH-01",
+      "dimension": "ETH",
+      "min_level": 3,
+      "item_type": "M",
+      "text": "Responsible AI principles and review board",
+      "evidence_spec": "Charter, minutes",
+      "pass_criterion": "Review before high-risk launch",
+      "weight": 2
+    },
+    {
+      "item_id": "ETH-02",
+      "dimension": "ETH",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Transparency and AI disclosure to users",
+      "evidence_spec": "UI samples",
+      "pass_criterion": "Users know they interact with AI",
+      "weight": 2
+    },
+    {
+      "item_id": "ETH-03",
+      "dimension": "ETH",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Content safety and moderation",
+      "evidence_spec": "Rail config",
+      "pass_criterion": "Enforced at input and output",
+      "weight": 2
+    },
+    {
+      "item_id": "ETH-04",
+      "dimension": "ETH",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Bias and fairness testing",
+      "evidence_spec": "Test reports",
+      "pass_criterion": "Tested per use-case class",
+      "weight": 1
+    },
+    {
+      "item_id": "ETH-05",
+      "dimension": "ETH",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Ethics escalation path",
+      "evidence_spec": "Runbook",
+      "pass_criterion": "Defined decision authority",
+      "weight": 1
+    },
+    {
+      "item_id": "ETH-06",
+      "dimension": "ETH",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Worker impact and dignity assessment",
+      "evidence_spec": "Impact assessments",
+      "pass_criterion": "Done before role changes",
+      "weight": 1
+    },
+    {
+      "item_id": "ETH-07",
+      "dimension": "ETH",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Grievance and redress mechanism",
+      "evidence_spec": "Process, case log",
+      "pass_criterion": "Accessible and tracked",
+      "weight": 1
+    },
+    {
+      "item_id": "ETH-08",
+      "dimension": "ETH",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Environmental/sustainability accounting",
+      "evidence_spec": "Energy/carbon metrics",
+      "pass_criterion": "Reported per workload",
+      "weight": 1
+    },
+    {
+      "item_id": "TAL-01",
+      "dimension": "TAL",
+      "min_level": 3,
+      "item_type": "M",
+      "text": "AI literacy baseline for all staff",
+      "evidence_spec": "Training completion",
+      "pass_criterion": "≥90% completion",
+      "weight": 2
+    },
+    {
+      "item_id": "TAL-02",
+      "dimension": "TAL",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Role-based upskilling for pair-owners",
+      "evidence_spec": "Curriculum, records",
+      "pass_criterion": "Mandatory before pairing",
+      "weight": 2
+    },
+    {
+      "item_id": "TAL-03",
+      "dimension": "TAL",
+      "min_level": 4,
+      "item_type": "S",
+      "text": "AI CoE or federated guild",
+      "evidence_spec": "Org chart",
+      "pass_criterion": "Clear mandate",
+      "weight": 1
+    },
+    {
+      "item_id": "TAL-04",
+      "dimension": "TAL",
+      "min_level": 4,
+      "item_type": "S",
+      "text": "Career paths and hiring for AI roles",
+      "evidence_spec": "Job families",
+      "pass_criterion": "Defined progression",
+      "weight": 1
+    },
+    {
+      "item_id": "TAL-05",
+      "dimension": "TAL",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Psychological safety and experimentation culture",
+      "evidence_spec": "Survey data",
+      "pass_criterion": "Measured and improving",
+      "weight": 1
+    },
+    {
+      "item_id": "TAL-06",
+      "dimension": "TAL",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Change management and communications plan",
+      "evidence_spec": "Plan, comms log",
+      "pass_criterion": "Executed per rollout",
+      "weight": 1
+    },
+    {
+      "item_id": "TAL-07",
+      "dimension": "TAL",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Knowledge management of prompts/playbooks",
+      "evidence_spec": "Knowledge base",
+      "pass_criterion": "Curated and versioned",
+      "weight": 1
+    },
+    {
+      "item_id": "TAL-08",
+      "dimension": "TAL",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Leadership AI fluency and succession",
+      "evidence_spec": "Exec training",
+      "pass_criterion": "Board-level fluency",
+      "weight": 1
+    },
+    {
+      "item_id": "VAL-01",
+      "dimension": "VAL",
+      "min_level": 3,
+      "item_type": "M",
+      "text": "Prioritized backlog with business cases",
+      "evidence_spec": "Backlog, cases",
+      "pass_criterion": "Each item has ROI estimate",
+      "weight": 2
+    },
+    {
+      "item_id": "VAL-02",
+      "dimension": "VAL",
+      "min_level": 4,
+      "item_type": "S",
+      "text": "Agile delivery with AI-specific definition of done",
+      "evidence_spec": "DoD checklist",
+      "pass_criterion": "Includes evals and safety",
+      "weight": 1
+    },
+    {
+      "item_id": "VAL-03",
+      "dimension": "VAL",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Baseline and time-to-value metrics",
+      "evidence_spec": "Baseline study",
+      "pass_criterion": "Baselines captured pre-launch",
+      "weight": 1
+    },
+    {
+      "item_id": "VAL-04",
+      "dimension": "VAL",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Pilot→production scaling playbook",
+      "evidence_spec": "Playbook",
+      "pass_criterion": "Repeatable, used",
+      "weight": 1
+    },
+    {
+      "item_id": "VAL-05",
+      "dimension": "VAL",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Benefit realization vs KPI",
+      "evidence_spec": "Benefit register",
+      "pass_criterion": "Measured post-launch",
+      "weight": 1
+    },
+    {
+      "item_id": "VAL-06",
+      "dimension": "VAL",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "TCO and unit economics",
+      "evidence_spec": "Cost model",
+      "pass_criterion": "Per-task unit cost known",
+      "weight": 1
+    },
+    {
+      "item_id": "VAL-07",
+      "dimension": "VAL",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Adoption and value-leakage measurement",
+      "evidence_spec": "Usage analytics",
+      "pass_criterion": "Leakage quantified",
+      "weight": 1
+    },
+    {
+      "item_id": "VAL-08",
+      "dimension": "VAL",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Portfolio rationalization and decommission",
+      "evidence_spec": "Portfolio review",
+      "pass_criterion": "Retired use cases actioned",
+      "weight": 1
+    },
+    {
+      "item_id": "OBS-01",
+      "dimension": "OBS",
+      "min_level": 4,
+      "item_type": "G",
+      "text": "Agent tracing (OTel GenAI conventions)",
+      "evidence_spec": "Trace samples",
+      "pass_criterion": "End-to-end spans",
+      "weight": 2
+    },
+    {
+      "item_id": "OBS-02",
+      "dimension": "OBS",
+      "min_level": 4,
+      "item_type": "M",
+      "text": "Logging with PII redaction",
+      "evidence_spec": "Log samples",
+      "pass_criterion": "Redaction verified",
+      "weight": 2
+    },
+    {
+      "item_id": "OBS-03",
+      "dimension": "OBS",
+      "min_level": 5,
+      "item_type": "S",
+      "text": "Metrics: latency, cost, success, loop rate",
+      "evidence_spec": "Dashboards",
+      "pass_criterion": "Alert thresholds set",
+      "weight": 1
+    },
+    {
+      "item_id": "OBS-04",
+      "dimension": "OBS",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Eval datasets and judge calibration",
+      "evidence_spec": "Eval reports",
+      "pass_criterion": "Judges calibrated, bias checked",
+      "weight": 2
+    },
+    {
+      "item_id": "OBS-05",
+      "dimension": "OBS",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Online quality monitoring and drift detection",
+      "evidence_spec": "Drift alerts",
+      "pass_criterion": "Baselines + thresholds",
+      "weight": 1
+    },
+    {
+      "item_id": "OBS-06",
+      "dimension": "OBS",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Incident forensics and replay",
+      "evidence_spec": "Replay records",
+      "pass_criterion": "Deterministic reconstruction",
+      "weight": 1
+    },
+    {
+      "item_id": "OBS-07",
+      "dimension": "OBS",
+      "min_level": 7,
+      "item_type": "G",
+      "text": "Sealed benchmarks and independent assessor",
+      "evidence_spec": "Seal records, contract",
+      "pass_criterion": "Assessor independent",
+      "weight": 2
+    },
+    {
+      "item_id": "OBS-08",
+      "dimension": "OBS",
+      "min_level": 8,
+      "item_type": "S",
+      "text": "Meta-evaluation of the assessment",
+      "evidence_spec": "ASM-42 records",
+      "pass_criterion": "Assessment itself audited",
+      "weight": 1
+    },
+    {
+      "item_id": "OBS-09",
+      "dimension": "OBS",
+      "min_level": 8,
+      "item_type": "S",
+      "text": "Continuous assurance and audit automation",
+      "evidence_spec": "Automated evidence",
+      "pass_criterion": "Evidence generated, not assembled",
+      "weight": 1
+    },
+    {
+      "item_id": "ECO-01",
+      "dimension": "ECO",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Vendor/model portfolio with exit strategy",
+      "evidence_spec": "Portfolio, exit plans",
+      "pass_criterion": "No un-exitable dependency",
+      "weight": 2
+    },
+    {
+      "item_id": "ECO-02",
+      "dimension": "ECO",
+      "min_level": 5,
+      "item_type": "M",
+      "text": "Contractual AI clauses (liability, data use, indemnity)",
+      "evidence_spec": "Contract samples",
+      "pass_criterion": "Standard clauses in use",
+      "weight": 2
+    },
+    {
+      "item_id": "ECO-03",
+      "dimension": "ECO",
+      "min_level": 6,
+      "item_type": "M",
+      "text": "MCP/A2A interoperability conformance",
+      "evidence_spec": "Conformance report",
+      "pass_criterion": "Tested against spec",
+      "weight": 2
+    },
+    {
+      "item_id": "ECO-04",
+      "dimension": "ECO",
+      "min_level": 6,
+      "item_type": "S",
+      "text": "Open-source license compliance",
+      "evidence_spec": "SBOM license scan",
+      "pass_criterion": "No incompatible licenses",
+      "weight": 1
+    },
+    {
+      "item_id": "ECO-05",
+      "dimension": "ECO",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Marketplace/registry governance",
+      "evidence_spec": "Registry policy",
+      "pass_criterion": "Curated, trust-scored",
+      "weight": 1
+    },
+    {
+      "item_id": "ECO-06",
+      "dimension": "ECO",
+      "min_level": 7,
+      "item_type": "S",
+      "text": "Ecosystem risk monitoring",
+      "evidence_spec": "Monitoring feed",
+      "pass_criterion": "Advisories triaged",
+      "weight": 1
+    },
+    {
+      "item_id": "ECO-07",
+      "dimension": "ECO",
+      "min_level": 8,
+      "item_type": "S",
+      "text": "Federation and cross-org trust",
+      "evidence_spec": "Trust anchors",
+      "pass_criterion": "Verified peering",
+      "weight": 1
+    },
+    {
+      "item_id": "ECO-08",
+      "dimension": "ECO",
+      "min_level": 9,
+      "item_type": "S",
+      "text": "Standards contribution",
+      "evidence_spec": "WG membership, RFCs",
+      "pass_criterion": "Active participation",
+      "weight": 1
+    }
+  ]
+}

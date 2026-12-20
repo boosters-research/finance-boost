@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/ai_pair_covenant.schema.json",
+  "title": "AIPairCovenant",
+  "description": "ASM-54 binding human-AI task agreement, with the ASM-55 autonomy assignment. Every automated finance task needs one (EA-TRL APR-01/02, policies/ai_pair.yaml).",
+  "type": "object",
+  "required": [
+    "covenant_id",
+    "tenant_id",
+    "entity_scope",
+    "task_id",
+    "human_owner",
+    "agent_id",
+    "agent_version",
+    "action_class",
+    "autonomy_level",
+    "risk_factors",
+    "risk_score",
+    "ceiling_level",
+    "reversibility",
+    "review_cadence",
+    "status",
+    "approved_by"
+  ],
+  "properties": {
+    "covenant_id": {
+      "type": "string"
+    },
+    "tenant_id": {
+      "type": "string"
+    },
+    "entity_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "human_owner": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A named person (identity reference), never a role or a team."
+    },
+    "backup_owner": {
+      "type": "string"
+    },
+    "agent_id": {
+      "type": "string",
+      "pattern": "^A\\d{2}$"
+    },
+    "agent_version": {
+      "type": "string"
+    },
+    "action_class": {
+      "enum": [
+        "observe",
+        "analyse",
+        "prepare",
+        "execute",
+        "material_decision"
+      ]
+    },
+    "framework_level": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "autonomy_level": {
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ]
+    },
+    "ceiling_level": {
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ]
+    },
+    "finance_max_level": {
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ]
+    },
+    "risk_factors": {
+      "type": "object",
+      "required": [
+        "regulatory_tier",
+        "irreversibility",
+        "data_sensitivity",
+        "blast_radius",
+        "novelty"
+      ],
+      "properties": {
+        "regulatory_tier": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "irreversibility": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "data_sensitivity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "blast_radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "novelty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    },
+    "risk_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "reversibility": {
+      "enum": [
+        "reversible",
+        "reversible_with_effort",
+        "irreversible"
+      ]
+    },
+    "review_cadence": {
+      "enum": [
+        "per_run",
+        "daily",
+        "weekly",
+        "monthly",
+        "per_cycle",
+        "quarterly"
+      ]
+    },
+    "oversight_plan_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft_pending_owner",
+        "active",
+        "suspended",
+        "disabled_L3_not_enabled",
+        "retired"
+      ]
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

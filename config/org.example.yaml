@@ -1,0 +1,29 @@
+tenant:
+  tenant_id: example-tenant
+  organisation_name: Example Group
+  operating_countries: [IN]
+  industry: configurable
+  deployment_mode: customer_cloud
+  greenfield_or_brownfield: brownfield
+group:
+  group_id: example-group
+  reporting_currency: INR
+  consolidation_enabled: false
+entities:
+  - entity_id: example-in
+    legal_name: Example India Private Limited
+    country: IN
+    legal_form: private_limited
+    functional_currency: INR
+    financial_year:
+      start_month: 4
+      start_day: 1
+      end_month: 3
+      end_day: 31
+    listed_status: unlisted
+governance:
+  cfo_owner: assign-before-go-live
+  controller_owner: assign-before-go-live
+  compliance_owner: assign-before-go-live
+  doa_policy: policies/approval_matrix.example.yaml
+  autonomy_policy: policies/autonomy.yaml

@@ -1,0 +1,10 @@
+routing:
+  low_sensitivity:
+    providers: [approved_provider_pool]
+  confidential_finance:
+    providers: [contractually_approved_enterprise_provider]
+  restricted_personal_or_bank_data:
+    providers: [customer_hosted_or_explicitly_approved_only]
+fallback:
+  enabled: false
+  require_schema_regression_test: true

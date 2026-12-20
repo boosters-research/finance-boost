@@ -1,0 +1,1 @@
+entry_id,tenant_id,entity_id,task_id,covenant_id,actor_type,actor_id,action,output_ref,approval_ref,payload_hash,timestamp,trace_id,prev_entry_hash

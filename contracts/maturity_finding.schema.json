@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/maturity_finding.schema.json",
+  "title": "MaturityFinding",
+  "description": "ASM-36 finding with its ASM-37 corrective action. Findings feed the improvement loop (ASM-18 gap, IMP-01 hypothesis).",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "cycle_id",
+    "type",
+    "severity",
+    "description",
+    "owner",
+    "due_date",
+    "status"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string"
+    },
+    "cycle_id": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "GATE_CAP",
+        "ORPHAN_AUTOMATION",
+        "ABOVE_AUTONOMY_CEILING",
+        "ABOVE_FINANCE_POLICY",
+        "EVIDENCE_GAP",
+        "NON_RESPONSE",
+        "CONTRADICTION",
+        "OTHER"
+      ]
+    },
+    "item_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "corrective_action": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "IN_PROGRESS",
+        "VERIFIED_CLOSED",
+        "ACCEPTED_RISK"
+      ]
+    },
+    "verification_ref": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

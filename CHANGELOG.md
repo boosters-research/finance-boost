@@ -1,0 +1,36 @@
+# Changelog
+
+## 0.3.0 — Plan corrections, size variants and simulation (21 December 2026)
+- Corrected the review findings in the Improvement Plan documents (RF-01 to RF-09, RF-11, RF-12; RF-10 was already closed) and regenerated the instrument.
+- Added declared risks and planned controls for all 48 tasks (`maturity/seed/task_risk_declarations.csv`).
+- Added first-draft variants for MSME, mid-market and enterprise (`config/variants/`).
+- Added `simulation/`: 100 test cases on three fictional companies. First run: 94 passed, 6 failed. The scoring engine now rejects a role name or a list of people as a task owner, which fixed two. Four contract gaps remain open because fixing them is a breaking change (`simulation/REPORT.md`).
+- Not built yet: logged reassessment of tasks above their risk ceiling.
+
+## 0.2.2 — Approvals, policy settings and task owners (21 December 2026)
+- Recorded Salil Mishra's approval (20 December 2026) of `policies/ai_pair.yaml`, `policies/improvement_loop.yaml` and the finance overlay. The overlay's A2 limit for drafts and A3 limit for monitoring and analysis await confirmation, because the approval question described every action as A1 or lower.
+- Added editable policy settings for advanced users: `config/policy_settings.json`, `scripts/policy_settings.py`, the change log `config/policy_change_log.csv`, the `policy_administrator` role and a Policies section in the canvas.
+- Added the task owner directory (name, employee ID, email, mobile, primary AI pair): register template, a version prefilled with the 30 owner roles, `--owners` in the scoring engine and a fill button in the canvas. Each role has exactly one person.
+
+## 0.2.1 — Register and info canvas (15 December 2026)
+- Added `docs/REGISTER_CANVAS.html`: one page to preview and proof all 17 registers (15 templates, the proposed covenant inventory, the KPI dictionary) and 21 info documents. Shows each register's field template (required fields, allowed values from the linked contract), records as a table or record cards, flags empty required cells and disallowed values, and records row-level and register-level sign-off with reviewer, exportable as `proofing-log.csv`.
+- Added `templates/canvas/register_canvas.template.html` and `scripts/build_register_canvas.py` (`--check` detects a stale canvas); one new test.
+
+## 0.2.0 — AI governance from the Improvement Plan (15 December 2026)
+- Added the EA-TRL maturity instrument (114 items, 12 dimensions) and intake form (122 fields), generated from `Improvement Suggestion/` with source hashes (`scripts/build_maturity_instrument.py`).
+- Added the deterministic EA-TRL scoring engine (`scripts/ea_trl_scoring.py`): dimension scores, composite, band, criteria level, hard caps, pair coverage, autonomy ceilings, confidence, findings.
+- Added the AI-pair covenant: `policies/ai_pair.yaml`, finance overlay mapping A0–A5 onto L0–L4, covenant and ledger contracts, registers and a proposed covenant inventory for agents A01–A46.
+- Added the self-improvement loop policy (`policies/improvement_loop.yaml`): Phase 1 (IMP, ASM) enabled, Phase 2 (dreaming, simulation) disabled; generator–judge separation; promotion gate; canary.
+- Added the Rational Decision Model toolkit (`scripts/decision_model.py`) and the missing `Improvement Suggestion/06_Canvases.html`.
+- Added agents A45 AI Maturity Assessment and A46 Framework Improvement; skills `ea-trl-maturity-assessment`, `ai-pair-covenant-review`, `framework-improvement-cycle`; SOPs and workflows WF41, WF42.
+- Added contracts: ai_pair_covenant, pair_task_ledger_entry, audit_response, readiness_score, maturity_finding, improvement_change.
+- Extended segregation of duties for generator/judge, assessor/assessed, proposer/approver.
+- Added `docs/FRAMEWORK_GUIDE.md` (detailed framework documentation) and `docs/IMPROVEMENT_IMPLEMENTATION.md` (implementation record and 12 review findings on the plan).
+- Added `tests/run_tests.py` (stdlib runner) and 37 new tests; all 41 tests pass.
+
+## 0.1.0 — Framework starter pack
+- Initial platform-agnostic corporate finance agentic framework.
+- Added governance, architecture, deployment, security and retention standards.
+- Added initiator, CFO and role orchestrator prompts.
+- Added agent catalogue A01–A44, skills, tool contracts, data contracts and policies.
+- Added discovery gates, reporting model, templates, scripts, tests and runbooks.

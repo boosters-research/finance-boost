@@ -1,0 +1,11 @@
+levels:
+  L0: {description: observe, allowed: true}
+  L1: {description: analyse_and_recommend, allowed: true}
+  L2: {description: prepare_drafts, allowed: true}
+  L3: {description: controlled_execution_after_approval, allowed: false, requires_explicit_enablement: true}
+  L4: {description: autonomous_material_decision, allowed: false}
+defaults:
+  finance_write_max: L2
+  external_commitment_max: L2
+  payment_execution: human_approval_required
+  statutory_submission: authorised_signatory_required

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PaymentInstruction",
+  "type": "object",
+  "required": [
+    "payment_id",
+    "entity_id",
+    "beneficiary_id",
+    "amount",
+    "currency",
+    "purpose",
+    "status"
+  ],
+  "properties": {
+    "payment_id": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "beneficiary_id": {
+      "type": "string"
+    },
+    "bank_account_ref": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "invoice_ref": {
+      "type": "string"
+    },
+    "approval_version": {
+      "type": "string"
+    },
+    "payload_hash": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "PENDING_APPROVAL",
+        "APPROVED",
+        "READY_FOR_EXECUTION",
+        "SUBMITTED",
+        "SETTLED",
+        "RECONCILED",
+        "ON_HOLD",
+        "REJECTED"
+      ]
+    }
+  }
+}

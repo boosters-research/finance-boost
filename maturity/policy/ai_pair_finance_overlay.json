@@ -1,0 +1,43 @@
+{
+  "policy_id": "AI-PAIR-FIN-OVERLAY",
+  "version": "1.0.0",
+  "owner": "Finance AI Governance Committee",
+  "status": "approved by Salil Mishra 2026-12-20; A2 for drafts and A3 for monitoring/analysis await confirmation (config/policy_settings.json)",
+  "purpose": "Bind the EA-TRL A0-A5 task autonomy scale to the framework's L0-L4 autonomy levels and P0-P3 tool permissions. The effective autonomy of a finance task is the stricter of its EA-TRL risk ceiling and the finance maximum for its action class.",
+  "action_classes": {
+    "observe": "Read, ingest, classify, monitor. Framework L0, tools P0.",
+    "analyse": "Calculate, reconcile, recommend; side effects limited to internal alerts and task creation. Framework L1, tools P1.",
+    "prepare": "Draft journals, payment batches, filings or master-data changes; nothing is posted. Framework L2, tools P2.",
+    "execute": "Controlled write after valid human approval, SoD check and idempotency key. Framework L3, tools P3.",
+    "material_decision": "Autonomous material decision or uncontrolled financial execution. Framework L4: prohibited."
+  },
+  "finance_max_autonomy_by_action_class": {
+    "observe": "A3",
+    "analyse": "A3",
+    "prepare": "A2",
+    "execute": "A1",
+    "material_decision": "A0"
+  },
+  "framework_level_by_action_class": {
+    "observe": "L0",
+    "analyse": "L1",
+    "prepare": "L2",
+    "execute": "L3",
+    "material_decision": "L4"
+  },
+  "crosswalk": [
+    {"ea_trl": "A0", "meaning": "suggest-only", "framework": "L0/L1", "finance_use": "Any task; the default for anything material or novel."},
+    {"ea_trl": "A1", "meaning": "act-with-approval", "framework": "L2 or L3", "finance_use": "The only autonomy allowed for execute-class tasks; approval is bound to payload hash (ADR-010)."},
+    {"ea_trl": "A2", "meaning": "act-with-notification", "framework": "L2", "finance_use": "Create drafts and notify the pair-owner; drafts are never posted without A1 approval."},
+    {"ea_trl": "A3", "meaning": "act-within-policy", "framework": "L0/L1", "finance_use": "Read-only monitoring and internal alerts/tasks only; never a financial write."},
+    {"ea_trl": "A4", "meaning": "supervised autonomy with sampling", "framework": "none", "finance_use": "Not permitted by this overlay; requires a committee-approved policy change (WF40)."},
+    {"ea_trl": "A5", "meaning": "bounded full autonomy", "framework": "L4", "finance_use": "Prohibited."}
+  ],
+  "a5_prohibited": true,
+  "covenant_rules": {
+    "every_automated_task_requires": ["named human_owner (a person, not a role)", "agent_id and version", "autonomy_level", "reversibility", "review_cadence", "oversight sampling plan"],
+    "human_owner_must_differ_from": ["the approver of the same transaction when segregation_of_duties.yaml makes the roles incompatible"],
+    "promotion_requires": ["evidence-based promotion record (ASM-55)", "risk ceiling re-computed", "approval by the Finance AI Governance Committee", "WF40 agent permission change"],
+    "orphan_handling": "A task without a valid covenant is suspended to A0 and raised as an ASM-58 finding; it may not run in production."
+  }
+}

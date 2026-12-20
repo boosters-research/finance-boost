@@ -1,0 +1,33 @@
+{
+  "_note": "Fictional companies and synthetic data. No real organisation, person or account.",
+  "msme": {
+    "name": "Sample Textiles (fictional)",
+    "tenant": "sim-msme",
+    "entity": "ST-IN",
+    "cash": 4200000,
+    "reserve": 3000000,
+    "monthly_burn": 700000,
+    "ar": 6000000,
+    "credit_sales_quarter": 13500000
+  },
+  "mid_market": {
+    "name": "Sample Logistics (fictional)",
+    "tenant": "sim-mid",
+    "entity": "SL-IN",
+    "cash": 85000000,
+    "reserve": 90000000,
+    "monthly_burn": 17000000,
+    "ar": 210000000,
+    "credit_sales_quarter": 450000000
+  },
+  "enterprise": {
+    "name": "Sample Global Group (fictional)",
+    "tenant": "sim-ent",
+    "entity": "SG-IN",
+    "cash": 2400000000,
+    "reserve": 1500000000,
+    "monthly_burn": 200000000,
+    "ar": 3100000000,
+    "credit_sales_quarter": 4650000000
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "note": "Draft. Owner roles one person must not combine, derived from policies/segregation_of_duties.yaml. Confirm for each customer.",
+  "pairs": [
+    [
+      "AP Manager",
+      "Group Treasurer"
+    ],
+    [
+      "Entity Controller",
+      "Group Controller"
+    ],
+    [
+      "Treasury Accountant",
+      "Group Controller"
+    ],
+    [
+      "Head of Tax",
+      "Authorised Signatory"
+    ],
+    [
+      "Framework Owner",
+      "Head of Internal Control"
+    ],
+    [
+      "Internal Audit Lead",
+      "Group Controller"
+    ]
+  ]
+}

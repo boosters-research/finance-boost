@@ -1,0 +1,34 @@
+# AI-Pair mandate for finance automations (EA-TRL APR dimension, ASM-54..58).
+# Machine-readable source for scoring: maturity/policy/ai_pair_finance_overlay.json
+# Status: approved by Salil Mishra, 2026-12-20. Editable values: config/policy_settings.json (scripts/policy_settings.py).
+ai_pair_policy:
+  version: 1.0.0
+  owner: Finance AI Governance Committee
+  mandate: every_automated_task_requires_valid_covenant
+  covenant_contract: contracts/ai_pair_covenant.schema.json
+  covenant_register: templates/registers/ai-pair-covenant-register.csv
+  human_owner: named_person_not_role
+  owners_per_task: 1
+  owner_identity: name_plus_at_least_one_of_employee_id_email_mobile
+  owner_directory: templates/registers/pair-owner-directory.csv
+  orphan_handling: suspend_to_A0_and_raise_ASM-58_finding
+  pair_coverage:
+    eligible_for_level_4_plus: 1.00
+    below_100_percent: cap_ea_trl_3_and_remediation_plan
+    below_95_percent: cap_ea_trl_2_and_escalate_to_steering_committee
+  autonomy_scale: [A0, A1, A2, A3, A4, A5]
+  effective_autonomy: min(risk_ceiling, finance_max_for_action_class)
+  finance_max_autonomy:
+    observe: A3
+    analyse: A3
+    prepare: A2
+    execute: A1
+    material_decision: A0
+  A4: not_permitted_without_policy_change_WF40
+  A5: prohibited
+  above_ceiling: automatic_finding_and_cap_ea_trl_4
+  promotion: evidence_based_record_ASM-55_and_committee_approval_via_WF40
+  oversight_sampling: required_per_covenant
+  ledger: contracts/pair_task_ledger_entry.schema.json
+  escalation_sla_minutes: customer_configured
+  human_can_halt: true

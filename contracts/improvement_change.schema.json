@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/improvement_change.schema.json",
+  "title": "ImprovementChange",
+  "description": "One framework improvement from hypothesis to benefit: IMP-01 hypothesis, ASM-25 change request, IMP-03 candidate, IMP-09 generator-judge separation, IMP-13 promotion gate, IMP-14 canary, IMP-15 rollback, ASM-40 benefit.",
+  "type": "object",
+  "required": [
+    "change_id",
+    "source_finding_ids",
+    "hypothesis",
+    "change_type",
+    "status",
+    "decision_record_ref"
+  ],
+  "properties": {
+    "change_id": {
+      "type": "string"
+    },
+    "source_finding_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "success_metric": {
+      "type": "string"
+    },
+    "change_type": {
+      "enum": [
+        "policy",
+        "skill",
+        "agent",
+        "prompt",
+        "contract",
+        "threshold",
+        "tooling",
+        "documentation"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "variant_id": {
+          "type": "string"
+        },
+        "base_version": {
+          "type": "string"
+        },
+        "diff_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "separation": {
+      "type": "object",
+      "required": [
+        "generator_model_id",
+        "judge_model_ids"
+      ],
+      "properties": {
+        "generator_model_id": {
+          "type": "string"
+        },
+        "judge_model_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "battery_id": {
+          "type": "string"
+        },
+        "sealed": {
+          "type": "boolean"
+        },
+        "score": {
+          "type": "number"
+        },
+        "bias_check": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_run"
+          ]
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "enum": [
+            "promote",
+            "canary",
+            "reject"
+          ]
+        },
+        "approver": {
+          "type": "string"
+        },
+        "decided_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "canary": {
+      "type": "object",
+      "properties": {
+        "traffic_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rollback_trigger": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "APPROVED_FOR_BUILD",
+        "IN_EVALUATION",
+        "GATED",
+        "CANARY",
+        "PROMOTED",
+        "ROLLED_BACK",
+        "REJECTED",
+        "BENEFIT_VERIFIED"
+      ]
+    },
+    "decision_record_ref": {
+      "type": "string"
+    },
+    "benefit": {
+      "type": "object",
+      "properties": {
+        "kpi_id": {
+          "type": "string"
+        },
+        "baseline": {
+          "type": "number"
+        },
+        "realized": {
+          "type": "number"
+        },
+        "verified_by": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

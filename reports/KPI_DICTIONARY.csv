@@ -1,0 +1,7 @@
+kpi_id,name,level,definition,formula,owner,frequency
+KPI001,DSO,Leadership/Manager,Days sales outstanding,Average AR / credit sales * days,AR,Monthly
+KPI002,Cash runway,Leadership,Months until available cash exhausted,Available cash / average monthly net burn,Treasury,Weekly
+KPI003,Forecast accuracy,Leadership/Manager,Forecast accuracy against actual,1 - abs(actual-forecast)/abs(actual),FP&A,Monthly
+KPI004,Close duration,Manager,Days to complete close,Close approval date - period end,Controller,Monthly
+KPI005,Collection forecast accuracy,Manager,Forecast collection accuracy,1 - abs(actual collections-forecast)/forecast,AR,Weekly
+KPI006,Task SLA,Executive,Tasks completed within SLA,On-time completed / completed,Process owner,Daily

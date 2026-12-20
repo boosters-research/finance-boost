@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ComplianceObligation",
+  "type": "object",
+  "required": [
+    "obligation_id",
+    "jurisdiction",
+    "category",
+    "owner",
+    "due_date",
+    "status",
+    "rule_version"
+  ],
+  "properties": {
+    "obligation_id": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "legal_form": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "STATUTORY",
+        "REGULATORY",
+        "CONTRACTUAL",
+        "BOARD_OR_GOVERNANCE",
+        "INTERNAL_POLICY",
+        "OPTIONAL_MANAGEMENT"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string"
+    },
+    "rule_version": {
+      "type": "string"
+    },
+    "official_source": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}

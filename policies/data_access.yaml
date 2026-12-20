@@ -1,0 +1,9 @@
+default: deny
+scope_dimensions: [tenant_id, country, legal_entity, department, record_classification, purpose]
+sensitive_classes: [bank_credentials, payroll_pii, tax_identifiers, customer_personal_data, authentication_secrets]
+controls:
+  - least_privilege
+  - purpose_limitation
+  - row_and_object_level_authorisation
+  - masking_for_nonessential_fields
+  - audited_privileged_access

@@ -1,0 +1,13 @@
+# Illustrative only. Replace with customer-approved DoA. No monetary thresholds are universal.
+approval_policy:
+  version: 1.0.0
+  owner: CFO
+  rules:
+    - category: supplier_payment
+      entity_scope: configured_entity
+      amount_range: customer_configured
+      approvers: [budget_owner, finance_approver]
+      execution_requires: [maker_checker, bank_mandate_check, beneficiary_verification]
+    - category: tax_payment
+      approvers: [tax_owner, authorised_signatory]
+      execution_requires: [return_or_challan_reference, payment_approval]

@@ -1,0 +1,803 @@
+{
+ "cycle_id": "SYNTHETIC-2026-Q4",
+ "kappa": 0.75,
+ "_note": "SYNTHETIC test fixture for the scoring engine. Not an assessment of any organisation.",
+ "responses": {
+  "STR-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:c9c80e933aa1f7c7b11aeae0979f03dc2a73341106ce460881ab78a287a399cc"
+   ]
+  },
+  "STR-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:2ddc5d4c69baa0895dedfab724aa89a97c7c0d9b4a961b124db0da623a0a8fcb"
+   ]
+  },
+  "STR-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:38bd5a7917ff938b2ca3636af3c643d3853b6a5fbbd46afe7dae18710ccdb619"
+   ]
+  },
+  "STR-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:f20fdcd54160e026fc444a184e79cde01564c37c18f563727e46be622c5b982f"
+   ]
+  },
+  "STR-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:2dc227f1662bdb07f4447dfaa0118c49bcec74a94d2d0ce08f295f818f188125"
+   ]
+  },
+  "STR-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:6d87c36ef8831bd5657230ae7be29802a09ad89571c069579122c82f3df1a8b8"
+   ]
+  },
+  "STR-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:c8188c0081bb3b5f26b8979cc60094556cae6db30ebf4316b31b215bfa46f3a3"
+   ]
+  },
+  "STR-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:5aef2cd7481eada78c7e6ce8d284b63f58883a0672dd95f2e9e99a0820da103c"
+   ]
+  },
+  "STR-09": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:fbac1581a9fdb127466b5e2a806b4933ec8e38adb83869aa9c7b8fa074acc3af"
+   ]
+  },
+  "GRC-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:aa1f0e402f3b6c808922ce4fa3cc21c5a52f232e441f4dc56bff08821ead3a89"
+   ]
+  },
+  "GRC-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:a001369915f2d774b68a0b10bec3fe92c473b09af3e35ff168a01beb69c31ed8"
+   ]
+  },
+  "GRC-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:fc9dda31ed5e1128bc9657451a661c5b2e11bc3c8e7f94d4570236a789f57698"
+   ]
+  },
+  "GRC-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:bb9540d27156b98197307471b862e887b324f11218ad6c49e050e79799269451"
+   ]
+  },
+  "GRC-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:f934907e85a5c4fb2a7f2f1734d68202db348cc5ec18a0e3104a227c18aa2cf4"
+   ]
+  },
+  "GRC-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:828791da30763990e78951d8404ef1d15d467d162bd64bbf51503d5f4ee0cffe"
+   ]
+  },
+  "GRC-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:de1ad9201a6a56f293b3cec7b04c95e62405726e078d2415eb598ca5d0b44f22"
+   ]
+  },
+  "GRC-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:d1be1b6dd293c3912d593930a7805e3a339a534d2f808075a968e7ba76b3fd0e"
+   ]
+  },
+  "GRC-09": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:7d6fc020bc0980137b71597dc13d53f5ccc532c36e5fa06f1134d97d66cb8aaf"
+   ]
+  },
+  "GRC-10": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:db21e91618fd0fa69c1d23217e2170a5fad0ef4fc0a11d8edb151a7aa582ae31"
+   ]
+  },
+  "GRC-11": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:b6f8d5422e705279d25230ab832b77a45e7ce97e3286e70535184509e663af5c"
+   ]
+  },
+  "GRC-12": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:543f4c3c5889b3716d065f820d0dc8fb4c88d17c5a1f81d8e20c0734ad63e307"
+   ]
+  },
+  "DAT-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:b196dfc7d44e8fac6daedea0cf06004be9960ee4ed2b0599dd75210e224d6774"
+   ]
+  },
+  "DAT-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:f11caaf59943ee0de0bcb3e73feeea73900db3c2fc465cd07c348126bdccd69e"
+   ]
+  },
+  "DAT-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:11c096ed5691f851549bf022d24021c6a4c88af5a694f3c7d2e3d2c014a5975a"
+   ]
+  },
+  "DAT-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:317380bfad1d51b2f2e935ea2af27963fcc1b5fea72af079c305b3663304d54f"
+   ]
+  },
+  "DAT-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:56582c4f567265ab938c6152a379d232cae9e7dfb0dbf862444266695161cd0b"
+   ]
+  },
+  "DAT-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:12dbb5a070e093d23cf15c46b3c8f78e567788e35746479c632c6366b2b02153"
+   ]
+  },
+  "DAT-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:605116937ebf65502637f6a3f38cd9586880b9da3fea39f78a3956d43a5ca4b9"
+   ]
+  },
+  "DAT-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:1ff44eab012f71b95da5fff28dcb1a45c9f5f691e68df2c739bdde34dca87177"
+   ]
+  },
+  "DAT-09": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:ff3c5b4da8f639c774f9c33119a8cb824a90f9f8e2d65fa5a84a46cbaed7ff89"
+   ]
+  },
+  "DAT-10": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:3b91bab636b565a210b9672ce646405e6b7d0f64c0e6606e1f191009936a7385"
+   ]
+  },
+  "PLT-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:af49596eedc2c9d96109e7151e8dfc07ff5b8e83aee7f135e63de0a9a53fca28"
+   ]
+  },
+  "PLT-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:1e26e43a945f3b4865a555c59f13fbc45d09e813b6995895867c21710dd1c5df"
+   ]
+  },
+  "PLT-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:4a5542fe0a851da092ba8355ec322a2db900aac629c7143dbaa99f4e14fc8236"
+   ]
+  },
+  "PLT-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:c984e7498eb8d6abc772e5cc4626e0b1898a15c488bcf708f18ae510b0dfaba5"
+   ]
+  },
+  "PLT-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:82c86dfef40cf058ba47f64126eba4c5bcd393f2cf25d71842bf513ed35e09fe"
+   ]
+  },
+  "PLT-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:cd7d9e8f4fdc250dd0087eaffaf0e98a71e2a0155655c50b77a11f83f691ae16"
+   ]
+  },
+  "PLT-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:d2a199e9ecd550e2f929757a919ce42a5b6bbb1c3a0871ef24913a8cff93b389"
+   ]
+  },
+  "PLT-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:b558dae41c0d5af4911f9ed7aeb544b615089f09c75b11834e850f6756db8c04"
+   ]
+  },
+  "PLT-09": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:c31090b62f2b1b34aaf3b810496f52bc0c1b791c5bd80c083d3ea63a54c0cdba"
+   ]
+  },
+  "PLT-10": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:ce1c4c8e3c94a62dd7a6a2273f5a96a402a5ea5e123f7e8bf3c379ddc3d027d6"
+   ]
+  },
+  "MAL-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:4a5cc3f3f309695f2559fba9da25f0dc805c2b13488eb2c97991e5d7a5b531d6"
+   ]
+  },
+  "MAL-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:9f648b106f385c83b0c8987a920eb4a00d920baa35e06223e26173be0bd26aac"
+   ]
+  },
+  "MAL-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:cc3eb495b17584aade5e7f6d4b410a74031a8b48b351da1ace443e8ea0a72be7"
+   ]
+  },
+  "MAL-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:cd5752016e6a120db80059f6a1f9a0df7d7d26c05521f226db4beb70002af9cb"
+   ]
+  },
+  "MAL-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:7c334a50318a66ffd8b66a92394a33f90d07ff4a4161bfd8cf8d08d669abd91c"
+   ]
+  },
+  "MAL-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:4b278603525359642cae7bb477869060aeca30f47b9213e0b9b6c07f44bc8924"
+   ]
+  },
+  "MAL-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:375fd4040f8c8a02215bcd117951a983bf84a5d2dda78add13a8c4e65998aba8"
+   ]
+  },
+  "MAL-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:3d6518c2bd7ff2a55d4ae807675d491d99eea3bed49066e9211b0635ef2c1dbb"
+   ]
+  },
+  "MAL-09": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:c6d50ad5215ea428f1dd96cd59079c51e41190ebb077d694147f57f016938660"
+   ]
+  },
+  "MAL-10": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:5286b67cb1aa4fca102aa259d13b7f0278e8fd79237d4e4e660cf5ae8f2d0b9b"
+   ]
+  },
+  "APR-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:3504c33093aec331cef88c8af2a391cefd50548fd6a7639f1b07db126ac529cd"
+   ]
+  },
+  "APR-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:400c5f1090dae281c0ec8eac84522715f800526da84a32d283d2ff6504f93c18"
+   ]
+  },
+  "APR-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:dee2022033875b8fe573393a91d6127cf98090d40a153c65dc98b6c812d4a286"
+   ]
+  },
+  "APR-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:7f1d09f772b353828e04c9b158ceb0ea07d68aa7576d19c1e8b86ce38aa84b5c"
+   ]
+  },
+  "APR-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:080f5a0a61058caff93aa0209e7c73235603603d95c777bca7a6bae3b3be6be3"
+   ]
+  },
+  "APR-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:79c3cf30055034e600f37ce1425e9fbbb042e1c5cea557452d17a572c272b843"
+   ]
+  },
+  "APR-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:203c2b676c628358ec57ac751168406266bcf4f1ef2ad2dcfc8ae7b49ebbf3a1"
+   ]
+  },
+  "APR-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:e728c951a643d08a5fb671093c23802f0801755724cdaa7210a0948e92c2b64c"
+   ]
+  },
+  "APR-09": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:4bb659a4ff7e192ff895ce396131e7847ab2bc5148a07d569fe74f4e8f90ef9d"
+   ]
+  },
+  "APR-10": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:f380b09a39a9c04ac8c72e727a1ccaf9e53789ab535975fa4a6c2d4ad80739d3"
+   ]
+  },
+  "APR-11": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:dd0d404c21d9e25095d537b6ebd92a17ec3f24c37573db5f934d8eea8148f718"
+   ]
+  },
+  "APR-12": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:2fee6b562cc042d1ba99fa776479699579b6f1e6434886f91458885986af45a8"
+   ]
+  },
+  "APR-13": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:7368c11413b61da4c5a4811067e8121e0a3e650f186bfcd8b8ead8f7fc4f36cf"
+   ]
+  },
+  "SEC-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:2570ae60f7eec50d823449fcbec3b93a2f1c2c152f67cb96e38c43a69a66c911"
+   ]
+  },
+  "SEC-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:0efaf061db67e4eead66fea762099c9219eeff813d8e85e734e4d4a721d1f322"
+   ]
+  },
+  "SEC-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:79f7e18e38dd53f4b6a7e01f8dfd7a83fecdc4d210d1affec1885bae3c7e638d"
+   ]
+  },
+  "SEC-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:31534dd6e2d11cf411a78602d54ed2f89dba89c3a72919f4b0f46cae096e9e34"
+   ]
+  },
+  "SEC-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:63726100bb26bab0442c05e1c2d7967dd0ec1a803ad3485688399c5c742a233f"
+   ]
+  },
+  "SEC-06": {
+   "score": 2,
+   "reason_code": null,
+   "evidence": [
+    "sha256:61689683d1ad2d8b00433016364849b6bbcdeb9d6ccd1eba6c5b891d0a1162c4"
+   ]
+  },
+  "SEC-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:3e70367ff2cdc61b7489e394aea7575c90f7a8f56349261fb739b37c2bf5373a"
+   ]
+  },
+  "SEC-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:e1736d992ba565d4884a0acddbc6b9e756eb072b5507908b9c5c1d7c6d625db7"
+   ]
+  },
+  "SEC-09": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:73564b72a93bc36aa89af2a0bf804812d0507ffe43f4376c5f08e6f49f60c792"
+   ]
+  },
+  "ETH-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:2bf0ab923d8a3027489e25b9628a0658780e44d4a769407cb717f24aabb7a78e"
+   ]
+  },
+  "ETH-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:f5fc479e6710b86edb5058a5e64fcbd56cac8796a871a98a15fa7a2ee378ff65"
+   ]
+  },
+  "ETH-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:37d6cf4fe660d80313e0da6e2fea282ea65b197086b8da32ea0bbad1b9f70b79"
+   ]
+  },
+  "ETH-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:cb36fe8f21ea0f2ee0762924a1d9bc496df405617cfd4d110bdfc0e0fc741854"
+   ]
+  },
+  "ETH-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:e3dff2844cd568246070c0c44f51d69a810c2c9e84dc61c410e4e04a1f9023b3"
+   ]
+  },
+  "ETH-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:92404403cff18b8a6a228388c0dcf03eb205027ad4b51880cb227d1898ce170a"
+   ]
+  },
+  "ETH-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:5f12b6ceeac63baabd791203ff40fcbe040647aeb9c97dfa2b3943e5fef6eaae"
+   ]
+  },
+  "ETH-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:ac039aaca369aeb889c2ec6451d434aa65df60871cf8f4205da1287e2ec07c6f"
+   ]
+  },
+  "TAL-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:14a81edce8ccc64f86add82ab07bbc99571882dc4ccdc1a4f5255e9e44792fa3"
+   ]
+  },
+  "TAL-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:52aabb94dcd218088be0ba251c5d405ae2d9710a14f6be5c4569ad6ab627d7f5"
+   ]
+  },
+  "TAL-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:e09e9d95ceac6ad0ea457daa68b1f0bcbe6896c2fa280aacb82e2bb57fefd85b"
+   ]
+  },
+  "TAL-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:52608efdd3521de1b6baf208ec55186003b241c65b4a774c9c66e8122faf8c7f"
+   ]
+  },
+  "TAL-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:864ac36f387b453e070f15f4c6a7a9bf87dbff27816ff7921dc2cc599b58c07e"
+   ]
+  },
+  "TAL-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:d0fb0b0f9872dd3052a44d07f4f852e9a1ae2e490650777e5bf9535361098984"
+   ]
+  },
+  "TAL-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:2e6c91db4f5616e702b00c0f5450b92c12ef6ed08bbbdbb4602f68c6fb929653"
+   ]
+  },
+  "TAL-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:5a0d04413b74c4481fa54519da83b619ab005221c197ab21e83e6dee87f2920d"
+   ]
+  },
+  "VAL-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:02e2aedbe8fc4c6646165c166153490e377d1804668490d259e2e3195bea9d7b"
+   ]
+  },
+  "VAL-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:a3d7484835a6ec883586267759d32aad2c21bb8008545c38c85bdb3f4c0bb1f8"
+   ]
+  },
+  "VAL-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:032ed7d376b048d6f7a08fab47d6effcb94fee5a58d2659b628ce976d0c7e57c"
+   ]
+  },
+  "VAL-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:9430e35a09c64b1d41a71734105980953bb01460caeb224143b92c10aec1934f"
+   ]
+  },
+  "VAL-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:4544cac248424c12a156f73b39c977c02dcdc87d4ef625aa211693d96e11ae5a"
+   ]
+  },
+  "VAL-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:f138c2f0b956dd40282cfd31d47b94c22022fa91160fcccf979153845b5f81a1"
+   ]
+  },
+  "VAL-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:64b15914285dfea71a395b03fdb1e48dc4064412d22821b8b08273763c04d983"
+   ]
+  },
+  "VAL-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:d8b4e07c7b6dfcd2f35b263ee6f25500861995aa8a02a1786b948ef8dc4b64e7"
+   ]
+  },
+  "OBS-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:949cb714da65c4a9ac6c272fbb888a7f54f65142e27ead364e4f66cfeb18c9ae"
+   ]
+  },
+  "OBS-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:31ce47e4900280704f5b8890311806387609bce84997200978cc7700ccfb7d43"
+   ]
+  },
+  "OBS-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:213d29c7598dc4ae0c91d8a1a496fb4332f63edf330acb49c1be2fb2a5a3af73"
+   ]
+  },
+  "OBS-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:8948321d2592881cfd7d33be48f3620b63eede1874edddbb35475a5e44c26dec"
+   ]
+  },
+  "OBS-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:6fb4b17867150e6f09a9f3608cbb1021314e3f2c1259f46691db38acba48d6e8"
+   ]
+  },
+  "OBS-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:2d405352c239b396485945dcffe72739d685eb414ea7c2607c5c4013afeca2b1"
+   ]
+  },
+  "OBS-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:1d08996b970a76cbf0f146e5ac33dfe2a35c3e5b0d69f041949909040da5931b"
+   ]
+  },
+  "OBS-08": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:4287491b2160815494a36d1382c4c050d48582007515f248dc7245d935579e29"
+   ]
+  },
+  "OBS-09": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:56c78df4b0a43230a8e2ecf9542b6b90a51bf8d6b5ac6b2603ed0cb3f79f10cc"
+   ]
+  },
+  "ECO-01": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:f688c44f56c7f57f16375ebfd6cae1944bc6910380b481cf3c4273b165af0ea5"
+   ]
+  },
+  "ECO-02": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:738af4c7912a0ddbb0f839c4c0b4a698838a3752e256e36e8ef512a26d4e3f73"
+   ]
+  },
+  "ECO-03": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:92c52df59d0038a8f56d647d0ca18b0796632eaa024f50e5a94ee4149abd1b8b"
+   ]
+  },
+  "ECO-04": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:a57b50d01acc21c117fd6fe0243012cdcfc8b40880bcb4447e4c59666658f129"
+   ]
+  },
+  "ECO-05": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:f2b5cb241a9023646bff7c38bd0140180e4baf5e56aa394fa66e49aed8d9c5e8"
+   ]
+  },
+  "ECO-06": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:e5e991437b2cba891624312d59ce561218c715ab00fb9dad745b3753f94dc17e"
+   ]
+  },
+  "ECO-07": {
+   "score": 3,
+   "reason_code": null,
+   "evidence": [
+    "sha256:4b1c34e69ad5c37b401893d47a9293df269348ba258ebe58c4b6362c4c884c95"
+   ]
+  },
+  "ECO-08": {
+   "score": null,
+   "reason_code": "NA",
+   "evidence": []
+  }
+ }
+}

@@ -1,0 +1,3697 @@
+# MNC Corporate Finance, Accounting, Compliance and Agentic AI Platform
+
+## Master Product Specification, Data Architecture, User Interaction Catalogue and Operational Runbook
+
+**Version:** 1.0  
+**Specification date:** 4 December 2026  
+**Strategic scope:** India-first, globally expandable  
+**Operating model:** Centralised cloud-based multinational finance platform  
+**Primary domains:** Corporate management, finance, accounting, FP&A, treasury, revenue assurance, credit, collections, tax, statutory compliance, risk, audit and agentic AI.
+
+---
+
+# Document control
+
+| Attribute | Specification |
+|---|---|
+| Document ID | MNC-FIN-PRD-001 |
+| Document owner | Group Finance / Product Owner |
+| Executive sponsor | Group CFO |
+| Technical owner | CTO / Enterprise Architect |
+| Control owner | Group Controller |
+| Compliance owner | Head of Tax and Compliance |
+| AI governance owner | Finance AI Governance Committee |
+| Classification | Confidential — Internal |
+| Status | Master specification — baseline for detailed design |
+| Versioning | Controlled semantic versioning |
+| Approval | CFO, Controller, Technology, Compliance and Security |
+
+## Change control
+
+Every approved change must record:
+
+- Change ID.
+- Requestor and business owner.
+- Requirement affected.
+- Reason and business impact.
+- Countries and entities affected.
+- Data model impact.
+- Workflow and user-interface impact.
+- Security and segregation-of-duties impact.
+- Accounting and compliance impact.
+- AI agent and model impact.
+- Test evidence.
+- Approval authority.
+- Effective date.
+- Deployment version.
+- Rollback plan.
+
+No production policy, accounting rule, approval matrix, regulatory rule or agent permission may be changed without an auditable change record.
+
+---
+
+# Table of contents
+
+1. Executive vision and product principles
+2. Scope, exclusions and implementation assumptions
+3. Group, country and entity architecture
+4. Roles, personas and access-control model
+5. Global navigation and interaction standards
+6. Definitive user interaction catalogue
+7. Functional product modules
+8. Finance operating model and three integrated plans
+9. Financial models and calculation standards
+10. Data architecture and canonical data model
+11. Detailed entity and relationship schemas
+12. Data quality, lineage and master-data governance
+13. Workflow engine and state-transition standards
+14. Agentic AI architecture and 44-agent catalogue
+15. Agent tool permissions and autonomy controls
+16. AI memory, observability and model governance
+17. Accounting controls and financial close
+18. Revenue assurance, credit and collection operations
+19. Treasury, cash forecasting and financial stability
+20. Tax and statutory compliance framework
+21. Document and evidence management
+22. Integration architecture and interface contracts
+23. Security, privacy and resilience
+24. Operational runbooks
+25. Exception, incident and escalation management
+26. Policies, SOPs and control registers
+27. KPI catalogue and dashboards
+28. Reporting and financial statements
+29. Testing, validation and acceptance criteria
+30. Implementation roadmap
+31. Production operations and service management
+32. Templates, registers and reference catalogues
+33. Glossary and design decisions
+
+---
+
+# 1. Executive vision and product principles
+
+## 1.1 Product vision
+
+Create a unified, cloud-based enterprise finance operating platform for multinational corporate groups. The platform must manage the full financial and compliance lifecycle of every supported legal entity, from incorporation and governance through financial planning, transaction processing, accounting, treasury, tax, compliance, audit and strategic decision-making.
+
+The platform combines:
+
+1. A global group control plane.
+2. Country-specific legal, tax and reporting configurations.
+3. Independent legal-entity finance environments.
+4. A common financial data model.
+5. Deterministic accounting and calculation services.
+6. Configurable business workflows and approval controls.
+7. Agentic AI for analysis, preparation, monitoring and controlled execution.
+8. Human approval for material, regulated or irreversible actions.
+9. Complete evidence, audit and decision histories.
+
+The platform is not a general-purpose chatbot and must not treat an AI-generated answer as an accounting record, approval, filing acknowledgement, payment confirmation or legal determination.
+
+## 1.2 Product outcomes
+
+| Outcome | Required capability |
+|---|---|
+| Group visibility | Consolidated financial and compliance visibility across entities |
+| Entity control | Independent books, permissions, approvals and obligations |
+| Accounting integrity | Double-entry accounting and controlled posting |
+| Financial planning | Budgets, forecasts, scenarios and long-range plans |
+| Revenue assurance | Detect contract, delivery, billing and recognition leakage |
+| Credit management | Evaluate customer exposure and creditworthiness |
+| Collection forecasting | Forecast collection probability, amount and timing |
+| Treasury | Cash visibility, working capital, debt and liquidity |
+| Risk management | Quantify risks, triggers, stress scenarios and mitigation |
+| Compliance | Determine applicability, assign obligations and retain filing evidence |
+| Automation | Reduce manual finance effort through governed agents |
+| Auditability | Reconstruct every material decision and action |
+| Scalability | Add jurisdictions, currencies, legal forms and entities through configuration |
+
+## 1.3 Non-negotiable product principles
+
+**P01 — Entity isolation.** Every financial transaction, document, approval and obligation must be associated with an entity or explicitly marked as group-level.
+
+**P02 — Country-aware rules.** Tax, statutory, accounting, privacy and filing rules must be jurisdiction-specific and effective-dated.
+
+**P03 — Double-entry integrity.** No journal can be posted unless it is balanced and passes required validation.
+
+**P04 — Immutable financial history.** Posted transactions and approved records must be corrected through controlled reversal, adjustment or superseding versions, not silent edits.
+
+**P05 — Explicit approvals.** A recommendation, draft or prepared action is not an approval.
+
+**P06 — Segregation of duties.** The platform must prevent prohibited combinations of initiation, review, approval and execution.
+
+**P07 — Deterministic financial calculations.** Financial outputs must use versioned, testable calculation logic. AI may explain or propose but must not silently replace calculation engines.
+
+**P08 — Evidence first.** Every material financial or compliance action must have supporting evidence and a traceable actor.
+
+**P09 — No fabricated completion.** An agent or user interface must never display a payment, filing, approval, reconciliation or submission as completed unless the authoritative system confirms it.
+
+**P10 — Human accountability.** A named human role remains accountable for statutory sign-off, material accounting judgements, policy exceptions and high-impact decisions.
+
+**P11 — Least privilege.** Users and agents receive only the permissions needed for their assigned scope.
+
+**P12 — Reproducibility.** A reviewer must be able to reproduce a financial calculation from its source data, formula version, assumptions and exchange rates.
+
+---
+
+# 2. Scope, exclusions and implementation assumptions
+
+## 2.1 In-scope domains
+
+- Corporate and legal-entity management.
+- Country and jurisdiction management.
+- Governance and ownership registers.
+- Banking and treasury.
+- Delegation of authority.
+- General ledger and accounting.
+- Accounts payable and receivable.
+- Procurement and expenses.
+- Revenue recognition and assurance.
+- Fixed assets and capital expenditure.
+- Payroll accounting integration.
+- Inventory and cost accounting where applicable.
+- Intercompany accounting and consolidation.
+- Tax workpapers and filing workflows.
+- Statutory compliance registers.
+- Budgeting, forecasting and FP&A.
+- Customer credit and collections.
+- Expected credit loss.
+- Cash stress testing and financial stability.
+- Financial risk and control management.
+- Financial statements and management reporting.
+- Audit and evidence management.
+- Agentic AI and model governance.
+
+## 2.2 Initial legal-entity catalogue
+
+The entity type master must support:
+
+1. Unlimited liability entity.
+2. Partnership.
+3. Limited Liability Partnership.
+4. Private Limited Company.
+5. Public Limited Company.
+6. Listed Mainboard Company.
+7. Listed SME Company.
+8. Financial Special Purpose Vehicle.
+
+The catalogue must permit additional legal forms without a database redesign.
+
+## 2.3 Country strategy
+
+India is the initial country implementation. Other countries must be onboarded through country packs containing:
+
+- Legal entity types.
+- Accounting framework.
+- Financial year.
+- Currency and exchange-rate policy.
+- Tax registrations.
+- Tax rules.
+- Statutory obligations.
+- Filing authorities and channels.
+- Privacy and data-retention rules.
+- Audit and financial reporting rules.
+- Local banking requirements.
+- Local approval and signatory requirements.
+- Country-specific document templates.
+
+## 2.4 Assumptions requiring confirmation during implementation
+
+- ERP and general ledger source systems.
+- Banking providers and statement interfaces.
+- CRM and billing systems.
+- Payroll and HRMS systems.
+- Tax portal integration availability.
+- Identity provider and single sign-on.
+- Document storage and electronic signature providers.
+- Country-specific statutory calendars.
+- Applicable accounting frameworks by entity.
+- Currency translation methodology.
+- Group consolidation methodology.
+- Data residency and retention obligations.
+- Required service levels and recovery targets.
+
+The system must record unresolved assumptions as design decisions. It must not silently convert an assumption into an approved policy.
+
+---
+
+# 3. Group, country and legal-entity architecture
+
+## 3.1 Logical hierarchy
+
+```text
+GLOBAL GROUP
+│
+├── Group governance and policies
+├── Group finance control plane
+├── Group AI governance
+├── Group consolidation
+├── Group treasury visibility
+│
+├── COUNTRY: INDIA
+│   ├── Country compliance pack
+│   ├── Country accounting and tax rules
+│   ├── Country document repository
+│   ├── ENTITY A
+│   │   ├── Corporate profile
+│   │   ├── Governance and ownership
+│   │   ├── Books and ledgers
+│   │   ├── Bank accounts
+│   │   ├── Budgets and forecasts
+│   │   ├── Tax and compliance
+│   │   └── Audit evidence
+│   └── ENTITY B
+│
+└── COUNTRY: OTHER JURISDICTION
+    ├── Country compliance pack
+    ├── Local rules
+    └── Local legal entities
+```
+
+## 3.2 Tenant and scope identifiers
+
+Every domain record must carry the applicable scope identifiers:
+
+- `group_id`
+- `country_id`, where relevant
+- `entity_id`, where relevant
+- `business_unit_id`, where relevant
+- `department_id`, where relevant
+- `cost_center_id`, where relevant
+- `project_id`, where relevant
+
+A group-level record may have no `entity_id`, but it must have an explicit `scope_type = GROUP`. A record must never have an ambiguous scope.
+
+## 3.3 Entity onboarding requirements
+
+Entity onboarding must collect and validate:
+
+- Legal name.
+- Legal form.
+- Registration number.
+- Incorporation date.
+- Country and jurisdiction.
+- Registered office.
+- Tax identifiers.
+- Financial year.
+- Functional currency.
+- Reporting currency.
+- Accounting framework.
+- Parent entity.
+- Ownership.
+- Directors, partners or officers.
+- Beneficial owners.
+- Bank accounts.
+- Auditors.
+- Statutory registrations.
+- Approval matrix.
+- Chart-of-accounts mapping.
+- Opening balances.
+- Compliance applicability profile.
+
+An entity cannot become operational until mandatory setup checks pass and the designated entity approver approves activation.
+
+## 3.4 Entity lifecycle
+
+Allowed states:
+
+```text
+DRAFT
+  → SETUP_IN_PROGRESS
+  → PENDING_REVIEW
+  → APPROVED
+  → ACTIVE
+  → SUSPENDED
+  → WINDING_DOWN
+  → CLOSED
+```
+
+Transitions require:
+
+- Authorised actor.
+- Valid transition reason.
+- Required documents.
+- Applicable approvals.
+- Effective date.
+- Audit event.
+
+`CLOSED` is terminal for normal operations. Reopening requires a controlled governance process.
+
+---
+
+# 4. Roles, personas and access-control model
+
+## 4.1 Core personas
+
+| Persona | Primary responsibility |
+|---|---|
+| Board / Audit Committee | Governance oversight and reserved matters |
+| Group CFO | Group financial accountability |
+| Group Controller | Accounting policy, close and financial integrity |
+| Group FP&A Head | Budget, forecast and planning |
+| Treasury Head | Cash, banking, debt and liquidity |
+| Tax Head | Tax governance and tax workpapers |
+| Compliance Head | Statutory obligations and filings |
+| Country Finance Head | Country financial operations |
+| Entity Controller | Entity books, close and reconciliations |
+| AP Manager | Supplier liabilities and payment preparation |
+| AR Manager | Customer receivables and collections |
+| Procurement Manager | Purchasing and supplier controls |
+| Business Unit Head | Operating budgets and commercial performance |
+| Department Manager | Departmental spend and workforce plans |
+| Internal Auditor | Independent control and audit review |
+| External Auditor | Approved evidence access |
+| Compliance Reviewer | Obligation and filing review |
+| System Administrator | Technical configuration without financial approval rights by default |
+| AI Governance Officer | Agent and model governance |
+| Employee | Expense submission and approved self-service |
+| Read-only Executive | Authorised management reporting |
+
+## 4.2 Permission dimensions
+
+Access decisions must consider:
+
+- User identity.
+- Role.
+- Group.
+- Country.
+- Entity.
+- Department.
+- Data classification.
+- Transaction type.
+- Amount band.
+- Workflow state.
+- Delegated authority.
+- Conflict-of-interest restrictions.
+- Time-bound access.
+- Emergency access status.
+
+## 4.3 Permission actions
+
+Standard actions:
+
+- `VIEW`
+- `CREATE`
+- `EDIT_DRAFT`
+- `SUBMIT`
+- `REVIEW`
+- `APPROVE`
+- `REJECT`
+- `RETURN_FOR_CORRECTION`
+- `POST`
+- `EXECUTE`
+- `CANCEL`
+- `REVERSE`
+- `EXPORT`
+- `ADMINISTER`
+- `DELEGATE`
+- `ATTEST`
+
+Permissions must be resource- and scope-specific.
+
+## 4.4 Segregation-of-duties rules
+
+The permission engine must support configurable conflict rules, including:
+
+- A requester cannot approve their own request where independent approval is required.
+- A vendor bank detail editor cannot be the sole approver of a payment to that vendor.
+- A journal preparer cannot provide the only independent approval of that journal.
+- A compliance filing preparer cannot self-certify the filing where independent review is required.
+- A user cannot alter an approval policy and approve a transaction governed by that altered policy without independent authorisation.
+- An agent cannot approve its own recommendation or execution.
+
+A conflict must block the action, explain the violated rule and route the request to an eligible alternate approver.
+
+---
+
+# 5. Global navigation and interaction standards
+
+## 5.1 Primary navigation
+
+The application must provide these top-level navigation areas:
+
+1. Home / Executive Dashboard.
+2. Corporate and Entities.
+3. Finance Operations.
+4. Accounting.
+5. Accounts Payable.
+6. Accounts Receivable.
+7. Revenue Assurance.
+8. Treasury.
+9. FP&A and Financial Models.
+10. Tax and Compliance.
+11. Risk and Controls.
+12. Audit and Evidence.
+13. AI Agents.
+14. Reports.
+15. Administration.
+
+Navigation visibility is permission-based. Hidden navigation must not be the only security control; APIs must independently enforce access.
+
+## 5.2 Persistent context bar
+
+Every financial workspace must display:
+
+- Current group.
+- Current country.
+- Current legal entity.
+- Financial period.
+- Reporting currency.
+- Current data freshness.
+- User role or active permission context.
+- Environment indicator.
+- Approval or exception notifications.
+
+Changing entity or country must visibly update the workspace context and clear any incompatible unsaved form state only after confirmation.
+
+## 5.3 Universal interaction contract
+
+Every interactive element must have:
+
+- A unique interaction ID.
+- A visible label.
+- A defined purpose.
+- A permitted actor or role.
+- A precondition.
+- A deterministic action.
+- A success state.
+- A failure state.
+- A permission check.
+- A validation rule.
+- An audit event where material.
+- A keyboard-accessible operation.
+- An accessible name and status announcement.
+
+No button, icon, menu item or status label may be decorative if it appears actionable.
+
+## 5.4 Standard interaction types
+
+| Interaction | Required behaviour |
+|---|---|
+| Primary action | Executes the clearly labelled primary operation |
+| Secondary action | Performs a reversible supporting operation |
+| Save draft | Saves without submitting or approving |
+| Submit | Validates and moves the record into its review workflow |
+| Approve | Records an authorised approval; does not imply execution unless explicitly defined |
+| Reject | Records rejection and mandatory reason |
+| Return | Sends the record to its owner with correction comments |
+| Cancel | Cancels only if current state and policy permit |
+| Execute | Performs an approved external or financial action |
+| Reverse | Creates a linked reversal; never erases original history |
+| Download/export | Exports only authorised data and records the export event |
+| View evidence | Opens the evidence record subject to access rules |
+| Retry | Permitted only when the operation is known to be safe to retry |
+| Refresh | Retrieves current authoritative state and shows last-updated time |
+
+## 5.5 Form behaviour
+
+Every form must define:
+
+- Required fields.
+- Optional fields.
+- Field data type.
+- Format and range.
+- Default values.
+- Source of default.
+- Conditional visibility.
+- Cross-field validation.
+- Duplicate detection.
+- Save behaviour.
+- Submission behaviour.
+- Draft persistence.
+- Concurrency handling.
+- Error placement.
+- Server validation.
+- Confirmation requirements.
+- Audit behaviour.
+
+A required field must be marked as required in the interface and enforced server-side.
+
+## 5.6 Confirmation standards
+
+Confirmation must be required for:
+
+- Posting a journal.
+- Releasing a payment.
+- Submitting a statutory filing.
+- Locking a financial period.
+- Changing an approval policy.
+- Changing an agent permission.
+- Approving a material financial statement.
+- Changing a customer credit limit outside ordinary delegated limits.
+- Closing or reopening an entity.
+- Executing an irreversible external action.
+
+The confirmation screen must state the exact action, target entity, amount or affected record count, material consequences, approver identity and any external system involved.
+
+The confirmation must not use vague wording such as “Are you sure?” without explaining the operation.
+
+---
+
+# 6. Definitive user interaction catalogue
+
+## 6.1 Interaction specification format
+
+Each interaction in the detailed catalogue must use this structure:
+
+| Attribute | Definition |
+|---|---|
+| Interaction ID | Stable unique identifier |
+| Screen | Application page or modal |
+| Actor | Permitted role |
+| Entry point | How the user reaches it |
+| Preconditions | Required record state and permissions |
+| Inputs | Exact fields and values |
+| Validation | Client and server rules |
+| Action | Exact operation |
+| Result | State transition or returned data |
+| Success message | Exact user-facing message |
+| Failure message | Exact user-facing message or error code |
+| Audit event | Event to be persisted |
+| Notifications | Recipients and channel |
+| Reversibility | Whether the operation can be undone |
+| Escalation | Handling when action cannot complete |
+
+## 6.2 Authentication interactions
+
+### AUTH-001 — Sign in
+
+**Actor:** Registered user.
+
+**Entry point:** Login page.
+
+**Inputs:** User identity and configured authentication factors.
+
+**Preconditions:**
+- User account exists.
+- Account is active.
+- Identity provider is available.
+
+**Action:**
+1. User enters credentials or uses enterprise single sign-on.
+2. Identity provider authenticates the user.
+3. MFA is requested where policy requires.
+4. Application obtains a signed identity assertion.
+5. Permission service resolves roles and scopes.
+6. User is redirected to the permitted landing page.
+
+**Success:** `AUTHENTICATION_SUCCESS`
+
+**Failure:**
+- `INVALID_CREDENTIALS`
+- `MFA_REQUIRED`
+- `ACCOUNT_LOCKED`
+- `ACCOUNT_DISABLED`
+- `IDENTITY_PROVIDER_UNAVAILABLE`
+
+**Security:** Never disclose whether a specific account exists in a way that enables account enumeration.
+
+### AUTH-002 — Switch entity context
+
+**Actor:** User with access to more than one entity.
+
+**Entry point:** Persistent context selector.
+
+**Inputs:** Target country and entity.
+
+**Preconditions:** User has access to target entity.
+
+**Action:**
+1. Display permitted entities only.
+2. User selects a target entity.
+3. System checks unsaved work.
+4. If unsaved work exists, offer save, discard or cancel.
+5. Resolve new entity permissions and reporting settings.
+6. Reload workspace.
+
+**Success:** Display target entity, country, financial period and currency.
+
+**Failure:** `ENTITY_ACCESS_DENIED` or `UNSAVED_WORK_CONFLICT`.
+
+**Audit:** Record context change for security monitoring.
+
+## 6.3 Corporate and entity interactions
+
+### CORP-001 — Create entity
+
+**Actor:** Corporate administrator or authorised entity initiator.
+
+**Entry point:** Corporate → Entities → Create entity.
+
+**Required inputs:**
+- Country.
+- Legal name.
+- Legal form.
+- Registration number, if already incorporated.
+- Incorporation date, if applicable.
+- Proposed functional currency.
+- Financial year.
+- Parent entity, if applicable.
+
+**Action:**
+1. Validate mandatory information.
+2. Check duplicate legal name and registration number within jurisdiction.
+3. Create entity in `DRAFT`.
+4. Generate onboarding checklist.
+5. Assign entity initiator and reviewer.
+
+**Success:** `ENTITY_CREATED_DRAFT`.
+
+**Failure:** Duplicate or invalid jurisdiction details.
+
+**Prohibited:** Entity creation must not automatically activate banking, posting or payment privileges.
+
+### CORP-002 — Submit entity for approval
+
+**Actor:** Entity initiator.
+
+**Preconditions:** Required profile and documents complete.
+
+**Action:** Run onboarding validation, create an immutable submission snapshot and route to reviewer.
+
+**Result:** `PENDING_REVIEW`.
+
+### CORP-003 — Approve entity activation
+
+**Actor:** Designated corporate approver.
+
+**Preconditions:**
+- Independent approval authority.
+- Required documents present.
+- Country pack selected.
+- Opening finance configuration validated.
+- No critical onboarding exceptions.
+
+**Action:** Approve activation.
+
+**Result:** `APPROVED`; activation may then be performed by the designated activation workflow.
+
+**Audit:** Approver, timestamp, policy version, evidence and approval comments.
+
+## 6.4 Finance and accounting interactions
+
+### ACC-001 — Create journal draft
+
+**Actor:** Accountant or authorised agent with journal preparation permission.
+
+**Inputs:**
+- Entity.
+- Posting date.
+- Period.
+- Journal type.
+- Source reference.
+- Description.
+- Debit and credit lines.
+- Currency and exchange rate.
+- Accounting dimensions.
+- Supporting evidence.
+
+**Validation:**
+- Entity is active.
+- Period is open.
+- Accounts are valid and postable.
+- Currency and exchange rate are valid.
+- Total debit equals total credit.
+- Required dimensions are present.
+- Duplicate source reference check passes.
+- Evidence requirements pass.
+
+**Action:** Save as `DRAFT`.
+
+**Success:** `JOURNAL_DRAFT_SAVED`.
+
+### ACC-002 — Submit journal
+
+**Actor:** Journal preparer.
+
+**Preconditions:** Draft passes all validation.
+
+**Action:** Create immutable submission version and route for review.
+
+**Result:** `PENDING_REVIEW`.
+
+### ACC-003 — Approve journal
+
+**Actor:** Eligible independent approver.
+
+**Action:** Approve the exact journal version and calculation snapshot.
+
+**Result:** `APPROVED`.
+
+Approval does not itself post the journal unless the approved policy explicitly defines a combined approval-and-posting operation and segregation-of-duties rules permit it.
+
+### ACC-004 — Post journal
+
+**Actor:** Posting service or authorised posting operator.
+
+**Preconditions:**
+- Journal is approved.
+- Period remains open.
+- Version has not changed.
+- All posting validations pass.
+- No duplicate posting exists.
+
+**Action:** Post journal atomically to the ledger.
+
+**Result:** `POSTED`, with immutable ledger reference.
+
+**Failure:** Any validation or concurrency failure must leave the journal unposted.
+
+### ACC-005 — Reverse journal
+
+**Actor:** Authorised accountant and approver.
+
+**Inputs:** Original journal reference, reversal date and reason.
+
+**Action:** Create an exact linked reversal or approved partial reversal.
+
+**Result:** Original remains `POSTED`; reversal is a separate journal.
+
+## 6.5 AP interactions
+
+### AP-001 — Create vendor
+
+**Actor:** Vendor onboarding officer.
+
+**Inputs:** Legal name, registration details, tax IDs, address, contacts, bank details, supporting evidence.
+
+**Action:** Create vendor in `DRAFT`; initiate verification.
+
+**Result:** `PENDING_VERIFICATION`.
+
+### AP-002 — Verify vendor
+
+**Actor:** Independent vendor reviewer.
+
+**Action:** Verify legal identity, tax details, bank ownership and due diligence evidence.
+
+**Result:** `VERIFIED`, `REJECTED` or `MORE_INFORMATION_REQUIRED`.
+
+### AP-003 — Change vendor bank account
+
+**Actor:** Authorised vendor master editor.
+
+**Required controls:**
+- Capture old and new bank details.
+- Require reason.
+- Require independent verification using an approved channel.
+- Record verification evidence.
+- Apply a payment hold until verification and approval complete.
+- Notify designated vendor and finance contacts according to policy.
+
+**Result:** New bank details become active only after required approvals.
+
+### AP-004 — Submit supplier invoice
+
+**Actor:** AP operator or approved integration.
+
+**Inputs:** Vendor, invoice number, invoice date, due date, currency, amount, tax, PO/receipt references, line items, document evidence.
+
+**Action:** Extract, validate, match and create invoice record.
+
+**Result:** `PENDING_VALIDATION` or `MATCH_EXCEPTION`.
+
+### AP-005 — Approve invoice
+
+**Actor:** Required budget owner and finance approver.
+
+**Preconditions:** Vendor verified, invoice validated, duplicate check passed, match status resolved or approved exception recorded.
+
+**Result:** `APPROVED_FOR_PAYMENT`.
+
+### AP-006 — Approve payment batch
+
+**Actor:** Authorised payment approver(s).
+
+**Confirmation must show:**
+- Entity.
+- Bank account.
+- Payment count.
+- Total amount.
+- Currency.
+- Beneficiary count.
+- Exceptions.
+- Duplicate check result.
+- Bank detail change flags.
+- Value date.
+
+**Result:** `PAYMENT_APPROVED`; no payment is represented as sent until bank submission is confirmed.
+
+### AP-007 — Execute payment
+
+**Actor:** Payment execution service under approved policy.
+
+**Preconditions:** Valid approval, eligible bank account, no hold, idempotency key, verified beneficiary, available execution channel.
+
+**Action:** Submit instruction and persist external reference.
+
+**Result states:**
+- `SUBMITTED`
+- `BANK_ACCEPTED`
+- `SETTLED`
+- `REJECTED`
+- `UNKNOWN_STATUS`
+
+`UNKNOWN_STATUS` must trigger a status inquiry and reconciliation. The system must not blindly retry.
+
+## 6.6 AR and collections interactions
+
+### AR-001 — Create customer
+
+**Actor:** Sales operations or customer onboarding officer.
+
+**Inputs:** Legal identity, billing details, tax details, payment terms, contacts, contract reference.
+
+**Result:** `PENDING_VERIFICATION`.
+
+### AR-002 — Request credit assessment
+
+**Actor:** Sales or credit officer.
+
+**Inputs:** Customer, requested limit, requested terms, supporting financial information, exposure details.
+
+**Action:** Invoke credit assessment model and data checks.
+
+**Result:** Proposed score, risk band, confidence, exposure and recommendation.
+
+The score is advisory until approved by the authorised credit decision-maker.
+
+### AR-003 — Approve credit limit
+
+**Actor:** Authorised credit approver.
+
+**Preconditions:** Complete assessment, data-quality status, policy compliance, concentration review.
+
+**Result:** Approved limit with effective date, expiry/review date and conditions.
+
+### AR-004 — Create customer invoice
+
+**Actor:** Billing integration or authorised billing user.
+
+**Preconditions:** Contract/order/delivery evidence as required by billing policy.
+
+**Action:** Generate invoice and tax calculation.
+
+**Result:** `ISSUED` only when the invoice is actually issued through the configured process.
+
+### AR-005 — Record collection promise
+
+**Actor:** Collections officer.
+
+**Inputs:** Customer, invoice(s), promised amount, promised date, contact outcome, dispute or commitment notes.
+
+**Result:** Promise-to-pay record with follow-up date.
+
+### AR-006 — Resolve dispute
+
+**Actor:** Assigned dispute owner.
+
+**Action:** Record dispute category, evidence, owner, expected resolution, financial impact and approval.
+
+**Result:** `RESOLVED`, `PARTIALLY_RESOLVED` or `UNRESOLVED`.
+
+## 6.7 FP&A interactions
+
+### FPA-001 — Create budget version
+
+**Actor:** FP&A administrator.
+
+**Inputs:** Entity, period, budget cycle, dimensions, currency and baseline assumptions.
+
+**Result:** `DRAFT`.
+
+### FPA-002 — Submit departmental budget
+
+**Actor:** Department budget owner.
+
+**Action:** Submit line items, headcount, assumptions and supporting justification.
+
+**Result:** `PENDING_REVIEW`.
+
+### FPA-003 — Approve budget
+
+**Actor:** Designated finance authority.
+
+**Preconditions:** Budget consolidation, validation, scenario comparison and approval limits satisfied.
+
+**Result:** `APPROVED`; approved version becomes read-only.
+
+### FPA-004 — Create forecast revision
+
+**Actor:** FP&A analyst or authorised agent.
+
+**Action:** Clone the selected forecast baseline, update actuals and assumptions, calculate outputs, compare with prior versions.
+
+**Result:** `DRAFT_REVISION`.
+
+A forecast revision cannot overwrite actuals or an approved historical budget.
+
+### FPA-005 — Approve forecast
+
+**Actor:** Authorised finance leader.
+
+**Result:** `APPROVED_FORECAST` with locked version and effective date.
+
+## 6.8 Tax and compliance interactions
+
+### COMP-001 — Create obligation
+
+**Actor:** Compliance administrator or approved regulatory rule service.
+
+**Inputs:** Jurisdiction, entity type, obligation type, legal source, applicability rule, effective period, due-date rule, owner and reviewer.
+
+**Result:** `DRAFT_OBLIGATION`.
+
+### COMP-002 — Determine applicability
+
+**Actor:** Compliance officer, supported by rules engine.
+
+**Inputs:** Entity attributes and effective-dated rule version.
+
+**Result:** `APPLICABLE`, `NOT_APPLICABLE`, `CONDITIONAL` or `REQUIRES_REVIEW`.
+
+A rule-engine result must preserve the source, rule version, input facts and reviewer confirmation.
+
+### COMP-003 — Prepare filing
+
+**Actor:** Tax/compliance preparer.
+
+**Action:** Gather source records, calculate workpapers, validate reconciliations and prepare filing package.
+
+**Result:** `PREPARED`.
+
+### COMP-004 — Review filing
+
+**Actor:** Independent reviewer.
+
+**Action:** Check source completeness, calculations, legal period, filing form, exceptions and signatory.
+
+**Result:** `REVIEWED` or `RETURNED_FOR_CORRECTION`.
+
+### COMP-005 — Authorise filing
+
+**Actor:** Authorised signatory.
+
+**Action:** Review exact filing package and approve submission.
+
+**Result:** `AUTHORISED_FOR_SUBMISSION`.
+
+### COMP-006 — Submit filing
+
+**Actor:** Authorised filing service or human signatory.
+
+**Result:** `SUBMITTED` only when the external submission is confirmed.
+
+### COMP-007 — Record acknowledgement
+
+**Actor:** Filing integration or compliance officer.
+
+**Result:** `ACKNOWLEDGED`, `ACCEPTED`, `REJECTED` or `PENDING_EXTERNAL_CONFIRMATION`.
+
+A successful upload is not necessarily an accepted filing. The platform must distinguish transmission, acknowledgement, acceptance and final processing.
+
+## 6.9 AI agent interactions
+
+### AI-001 — Request agent analysis
+
+**Actor:** Permitted user.
+
+**Inputs:** Agent, entity scope, question/task, relevant records, output format.
+
+**Action:** Validate scope and permissions, create task, retrieve authorised data and produce a traceable result.
+
+**Result:** Analysis with sources, calculation references, assumptions, limitations and confidence.
+
+### AI-002 — Review agent recommendation
+
+**Actor:** Designated human reviewer.
+
+**Action:** Inspect evidence, assumptions, model version, alternatives and risk.
+
+**Result:** `ACCEPTED`, `REJECTED`, `RETURNED` or `ESCALATED`.
+
+### AI-003 — Approve agent-proposed action
+
+**Actor:** Human approver with appropriate authority.
+
+**Action:** Approve a specific action payload, not a broad instruction.
+
+Approval must be bound to:
+- Exact entity.
+- Exact target record.
+- Exact amount or values.
+- Exact operation.
+- Exact version.
+- Expiry time.
+- Required policy version.
+
+Any material change invalidates the approval.
+
+### AI-004 — Execute approved agent action
+
+**Actor:** Policy-controlled execution service.
+
+**Preconditions:** Valid approval, unexpired authorisation, matching action hash, current permissions, successful pre-execution validation.
+
+**Result:** Exact execution status from the target system.
+
+### AI-005 — Suspend agent
+
+**Actor:** AI governance officer or emergency control authority.
+
+**Action:** Disable new tasks and execution privileges; preserve logs; identify in-flight actions; reconcile external operations.
+
+**Result:** Agent `SUSPENDED`.
+
+## 6.10 General error and success messages
+
+User-facing messages must be precise.
+
+| Code | Message |
+|---|---|
+| `VALIDATION_FAILED` | “This record cannot be submitted. Review the highlighted fields and resolve the listed validation errors.” |
+| `ACCESS_DENIED` | “You do not have permission to perform this action for the selected entity.” |
+| `APPROVAL_REQUIRED` | “This action requires approval from an authorised approver. No external action has been executed.” |
+| `CONFLICT_DETECTED` | “The record changed after you opened it. Refresh the record and review the latest version before continuing.” |
+| `DUPLICATE_DETECTED` | “A potentially duplicate record was found. Review the linked record before proceeding.” |
+| `EXTERNAL_STATUS_UNKNOWN` | “The external system has not confirmed the outcome. The operation has not been retried. Check the status before taking further action.” |
+| `SAVE_SUCCESS` | “Draft saved. It has not been submitted for approval.” |
+| `SUBMIT_SUCCESS` | “Submitted for review. No approval or execution has occurred yet.” |
+| `APPROVAL_SUCCESS` | “Approved. The action is authorised but has not been executed unless the workflow explicitly states otherwise.” |
+| `EXECUTION_SUCCESS` | “The external system confirmed execution. Reference: {external_reference}.” |
+| `REVERSAL_SUCCESS` | “A linked reversal was created. The original transaction remains in the audit history.” |
+
+---
+
+# 7. Functional product modules
+
+## 7.1 Corporate and entity management
+
+Maintain legal entity profiles, ownership, directors, partners, constitutional documents, registrations, auditors, banking relationships and entity lifecycle.
+
+## 7.2 Finance master data
+
+Maintain chart of accounts, currencies, exchange rates, tax codes, cost centres, departments, projects, customers, vendors, products, contracts and financial periods.
+
+## 7.3 General ledger
+
+Support double-entry accounting, journal preparation, approval, posting, reversals, period control, trial balance and audit history.
+
+## 7.4 Accounts payable
+
+Support vendor onboarding, invoice capture, PO matching, tax validation, approvals, payment proposals, bank execution and reconciliation.
+
+## 7.5 Accounts receivable
+
+Support customer onboarding, contracts, billing, invoices, receivables, disputes, collections and credit notes.
+
+## 7.6 Revenue recognition and assurance
+
+Reconcile contract, order, delivery, usage, invoice, recognised revenue, ledger, receivable and cash.
+
+## 7.7 Procurement and expense management
+
+Manage purchase requisitions, vendor selection, contracts, employee expenses, travel, reimbursement and spend controls.
+
+## 7.8 Fixed assets and CapEx
+
+Manage investment approval, acquisition, capitalisation, depreciation, impairment, transfer and disposal.
+
+## 7.9 Payroll accounting
+
+Integrate payroll journals and reconcile employee costs, statutory deductions, liabilities and payments.
+
+## 7.10 Inventory and cost accounting
+
+Support inventory valuation, goods movements, cost of sales, work in progress and stock reconciliation.
+
+## 7.11 Intercompany and consolidation
+
+Manage intercompany transactions, balances, confirmations, FX translation, eliminations and group reporting.
+
+## 7.12 Tax and compliance
+
+Maintain applicability, obligations, deadlines, workpapers, review, sign-off, filing evidence, acknowledgements and regulatory notices.
+
+## 7.13 FP&A
+
+Manage budgets, forecasts, workforce plans, CapEx, profitability, scenario analysis and management reporting.
+
+## 7.14 Treasury and financial stability
+
+Manage bank balances, liquidity, cash forecasts, working capital, debt, FX exposure, stress tests and risk mitigation.
+
+## 7.15 Audit and evidence
+
+Maintain audit requests, control evidence, approvals, findings, remediation and immutable activity history.
+
+---
+
+# 8. Finance operating model and three integrated plans
+
+## 8.1 Plan 1 — Operating and Financial Plan
+
+Includes:
+
+- Revenue by customer, product, service and entity.
+- Price, volume and mix.
+- Bookings and pipeline.
+- Revenue recognition.
+- Gross margin.
+- Operating expenses.
+- Workforce and compensation.
+- Departmental budgets.
+- CapEx.
+- EBITDA and operating profit.
+- Profitability.
+- Unit economics.
+- Strategic initiatives.
+
+## 8.2 Plan 2 — Revenue and Collection Plan
+
+Includes:
+
+- Contracted revenue.
+- Delivery and usage.
+- Billing schedules.
+- Invoice timing.
+- Customer credit limits.
+- Accounts receivable.
+- Ageing.
+- Disputes.
+- Payment behaviour.
+- Collection probability.
+- Expected collection timing.
+- Bad debt.
+- ECL.
+- Retention and churn.
+- Concentration risk.
+
+## 8.3 Plan 3 — Financial Stability and Risk Plan
+
+Includes:
+
+- Cash position.
+- Restricted and available cash.
+- Minimum cash reserve.
+- 13-week cash forecast.
+- Working capital.
+- Debt and repayment schedules.
+- Interest and covenants.
+- FX exposure.
+- Liquidity and solvency.
+- Stress scenarios.
+- Financial risk register.
+- Mitigation actions.
+- Contingency funding.
+
+## 8.4 Integrated assumption propagation
+
+An approved assumption must have:
+
+- Assumption ID.
+- Name.
+- Value.
+- Unit.
+- Currency.
+- Effective period.
+- Entity scope.
+- Source.
+- Owner.
+- Approval status.
+- Version.
+- Confidence or uncertainty range.
+
+When an assumption changes, the system must identify affected forecasts, financial models, triggers, statements and risk assessments. It must not silently overwrite previously approved outputs.
+
+---
+
+# 9. Financial models and calculation standards
+
+## 9.1 Required model library
+
+1. Revenue model.
+2. Operating expense model.
+3. Workforce model.
+4. CapEx model.
+5. Working capital model.
+6. Cash flow model.
+7. Integrated three-statement model.
+8. Scenario model.
+9. Project valuation model.
+10. Consolidation model.
+
+## 9.2 Forecast horizons
+
+| Horizon | Required granularity |
+|---|---|
+| 1 year | 12 monthly periods |
+| 3 years | 3 annual periods, with monthly detail where configured |
+| 5 years | 5 annual periods |
+| Short-term cash | 13 weekly periods |
+| Rolling forecast | Configurable monthly or quarterly horizon |
+
+## 9.3 Core formulas
+
+### Revenue
+
+\[
+Revenue = Price \times Quantity
+\]
+
+For multiple products or segments:
+
+\[
+Total\ Revenue = \sum_{i=1}^{n}(Price_i \times Quantity_i)
+\]
+
+### Gross profit
+
+\[
+Gross\ Profit = Revenue - Cost\ of\ Goods\ Sold
+\]
+
+### EBITDA
+
+\[
+EBITDA = Operating\ Profit + Depreciation + Amortisation
+\]
+
+### Working capital
+
+\[
+Net\ Working\ Capital = Current\ Operating\ Assets - Current\ Operating\ Liabilities
+\]
+
+### Cash conversion cycle
+
+\[
+CCC = DIO + DSO - DPO
+\]
+
+### Expected credit loss
+
+\[
+ECL = PD \times LGD \times EAD
+\]
+
+### Net present value
+
+\[
+NPV = \sum_{t=1}^{n}\frac{CF_t}{(1+r)^t} - Initial\ Investment
+\]
+
+### Cash balance
+
+\[
+Closing\ Cash = Opening\ Cash + Inflows - Outflows
+\]
+
+### Variance
+
+\[
+Variance = Actual - Baseline
+\]
+
+\[
+Variance\% = \frac{Actual-Baseline}{|Baseline|}\times100
+\]
+
+A zero or near-zero baseline requires an absolute materiality threshold.
+
+## 9.4 Model execution contract
+
+Every model execution must capture:
+
+- Model ID.
+- Model version.
+- Input dataset snapshot.
+- Input data timestamps.
+- Assumption set.
+- Formula version.
+- Exchange-rate set.
+- Execution timestamp.
+- Executing user or agent.
+- Output dataset.
+- Validation results.
+- Warnings.
+- Exceptions.
+- Approval status.
+
+No financial output may be labelled approved unless the required approval workflow has completed.
+
+---
+
+# 10. Data architecture and canonical data model
+
+## 10.1 Architecture principles
+
+- Relational transactional core.
+- Append-only financial and audit events.
+- Versioned master data.
+- Immutable source document references.
+- Effective-dated policy and regulatory rules.
+- Separate analytical data store.
+- Controlled event streaming.
+- Canonical identifiers across integrations.
+- Explicit entity and country scope.
+- Data lineage from source to report.
+- Reproducible financial calculations.
+
+## 10.2 Data domains
+
+| Domain | Core entities |
+|---|---|
+| Identity and access | User, role, permission, group membership, session |
+| Corporate | Group, country, entity, ownership, director, officer |
+| Finance master | Account, currency, exchange rate, tax code, cost centre |
+| Commercial | Customer, vendor, contract, product, order |
+| Accounting | Journal, journal line, ledger entry, accounting period |
+| AP | Supplier invoice, invoice line, payment batch, payment |
+| AR | Customer invoice, receivable, receipt, dispute, collection promise |
+| FP&A | Budget, forecast, assumption, scenario, model execution |
+| Treasury | Bank account, bank statement, cash position, debt facility |
+| Compliance | Obligation, applicability assessment, filing, acknowledgement |
+| Risk | Risk, trigger, incident, mitigation, control |
+| Documents | Document, version, evidence link, signature |
+| Workflow | Workflow instance, task, approval, transition |
+| AI | Agent, task, tool, permission, model, evaluation |
+| Audit | Audit event, access event, decision record, change event |
+
+## 10.3 Common record fields
+
+All mutable business records must support:
+
+```text
+id                  UUID / globally unique identifier
+group_id            UUID
+country_id          UUID, nullable where group-level
+entity_id           UUID, nullable where group-level
+scope_type          GROUP | COUNTRY | ENTITY
+record_status       Domain-specific controlled state
+version             Integer
+created_at          UTC timestamp
+created_by          User or service principal ID
+updated_at          UTC timestamp
+updated_by          User or service principal ID
+effective_from      Date/timestamp, where applicable
+effective_to        Date/timestamp, nullable
+source_system       Source identifier
+source_record_id    External source key, nullable
+correlation_id      Cross-service trace ID
+idempotency_key     External action deduplication key, where applicable
+```
+
+The schema must use explicit data types, foreign keys, uniqueness constraints, check constraints and tenant/entity scope enforcement. Monetary values must use fixed-precision decimal types, not binary floating point.
+
+## 10.4 Identifier conventions
+
+- Internal IDs: UUID.
+- Human-readable IDs: domain prefix plus sequence, e.g. `JRN-2026-000001`.
+- External IDs: retain source system and source record ID.
+- Correlation IDs: shared across a multi-service workflow.
+- Idempotency keys: unique per intended external action.
+
+Human-readable IDs must never be used as the sole database primary key.
+
+## 10.5 Canonical data dictionary
+
+| Field | Type | Required | Rules |
+|---|---|---:|---|
+| `id` | UUID | Yes | Immutable primary key |
+| `group_id` | UUID | Yes | Must reference valid group |
+| `country_id` | UUID | Conditional | Required for country-scoped records |
+| `entity_id` | UUID | Conditional | Required for entity-scoped records |
+| `currency_code` | CHAR(3) | Conditional | ISO 4217 where applicable |
+| `amount` | DECIMAL(20,4) | Conditional | Non-floating-point monetary value |
+| `effective_date` | DATE | Conditional | Business effective date |
+| `record_status` | ENUM | Yes | Must be an allowed domain state |
+| `version` | INTEGER | Yes | Monotonically increasing |
+| `created_at` | TIMESTAMP | Yes | UTC |
+| `created_by` | UUID | Yes | User or service principal |
+| `updated_at` | TIMESTAMP | Yes | UTC |
+| `updated_by` | UUID | Yes | User or service principal |
+| `source_system` | VARCHAR | Conditional | Origin system |
+| `source_record_id` | VARCHAR | Conditional | Original source key |
+| `correlation_id` | UUID | Yes for workflows | End-to-end trace |
+
+## 10.6 Core data entities
+
+### Group
+
+```text
+Group(
+  id,
+  group_code,
+  legal_name,
+  display_name,
+  home_country_id,
+  reporting_currency,
+  consolidation_policy_id,
+  status,
+  created_at,
+  created_by
+)
+```
+
+### Country
+
+```text
+Country(
+  id,
+  country_code,
+  country_name,
+  default_currency,
+  default_financial_year_start,
+  accounting_framework_catalogue,
+  regulatory_pack_version,
+  privacy_pack_version,
+  status
+)
+```
+
+### LegalEntity
+
+```text
+LegalEntity(
+  id,
+  group_id,
+  country_id,
+  entity_code,
+  legal_name,
+  trade_name,
+  legal_form_id,
+  registration_number,
+  incorporation_date,
+  registered_address_id,
+  functional_currency,
+  reporting_currency,
+  financial_year_id,
+  accounting_framework_id,
+  parent_entity_id,
+  tax_profile_id,
+  auditor_id,
+  lifecycle_status,
+  activation_date,
+  closure_date,
+  version
+)
+```
+
+Constraints:
+- Unique registration number within jurisdiction where the registration authority defines it as unique.
+- Parent entity must belong to the same group unless an approved cross-group relationship is modelled.
+- Entity cannot parent itself.
+- Functional currency cannot be changed retroactively without a controlled accounting assessment.
+
+### User and Role
+
+```text
+User(
+  id,
+  identity_provider_id,
+  display_name,
+  email,
+  employment_status,
+  account_status,
+  mfa_status,
+  created_at
+)
+
+Role(
+  id,
+  role_code,
+  role_name,
+  description,
+  permission_bundle_id,
+  status
+)
+
+UserScopeAssignment(
+  id,
+  user_id,
+  role_id,
+  group_id,
+  country_id,
+  entity_id,
+  valid_from,
+  valid_to,
+  assigned_by,
+  approval_id
+)
+```
+
+### Ownership
+
+```text
+OwnershipInterest(
+  id,
+  entity_id,
+  owner_type,
+  owner_reference_id,
+  ownership_percentage,
+  share_class,
+  units_held,
+  voting_percentage,
+  effective_from,
+  effective_to,
+  evidence_document_id,
+  approval_id
+)
+```
+
+The model must permit ownership chains and beneficial ownership analysis. It must preserve historical ownership rather than overwrite prior holders.
+
+### BankAccount
+
+```text
+BankAccount(
+  id,
+  entity_id,
+  bank_id,
+  secure_account_token,
+  masked_account_number,
+  account_name,
+  account_type,
+  currency_code,
+  account_purpose,
+  account_status,
+  mandate_id,
+  verification_status,
+  effective_from,
+  effective_to
+)
+```
+
+Raw bank credentials and online banking passwords must never be stored in this record.
+
+### ChartOfAccount
+
+```text
+ChartOfAccount(
+  id,
+  entity_id,
+  account_code,
+  account_name,
+  account_type,
+  normal_balance,
+  parent_account_id,
+  control_account_flag,
+  reconciliation_required,
+  posting_allowed,
+  tax_code_id,
+  reporting_mapping_id,
+  effective_from,
+  effective_to,
+  status
+)
+```
+
+### Journal and JournalLine
+
+```text
+Journal(
+  id,
+  entity_id,
+  journal_number,
+  journal_type,
+  accounting_period_id,
+  posting_date,
+  transaction_date,
+  currency_code,
+  exchange_rate_id,
+  source_type,
+  source_reference,
+  description,
+  total_debit,
+  total_credit,
+  workflow_status,
+  approval_id,
+  posted_at,
+  posted_by,
+  reversal_of_journal_id,
+  version
+)
+
+JournalLine(
+  id,
+  journal_id,
+  line_number,
+  account_id,
+  debit_amount,
+  credit_amount,
+  currency_code,
+  functional_currency_debit,
+  functional_currency_credit,
+  department_id,
+  cost_center_id,
+  project_id,
+  customer_id,
+  vendor_id,
+  tax_code_id,
+  description
+)
+```
+
+Constraints:
+- Debit and credit amounts must be non-negative.
+- A line must not have both debit and credit greater than zero unless explicitly supported by a specialised journal type.
+- Posted journal totals must balance in the applicable accounting currency.
+- Journal posting must be atomic.
+- A posted journal version is immutable.
+
+### AccountingPeriod
+
+```text
+AccountingPeriod(
+  id,
+  entity_id,
+  financial_year_id,
+  period_code,
+  period_start,
+  period_end,
+  period_status,
+  opened_at,
+  opened_by,
+  closed_at,
+  closed_by,
+  lock_reason
+)
+```
+
+### Customer
+
+```text
+Customer(
+  id,
+  group_id,
+  country_id,
+  legal_name,
+  trading_name,
+  registration_number,
+  tax_identifier,
+  billing_address_id,
+  payment_terms_id,
+  credit_profile_id,
+  customer_status,
+  verification_status,
+  risk_classification,
+  created_at
+)
+```
+
+### Vendor
+
+```text
+Vendor(
+  id,
+  group_id,
+  country_id,
+  legal_name,
+  registration_number,
+  tax_identifier,
+  address_id,
+  payment_terms_id,
+  verification_status,
+  bank_change_hold,
+  vendor_status,
+  created_at
+)
+```
+
+### SupplierInvoice and CustomerInvoice
+
+Both invoice domains must support:
+- Invoice header.
+- Invoice lines.
+- Tax lines.
+- Currency and exchange rate.
+- Contract/order references.
+- Due date.
+- Supporting document.
+- Duplicate fingerprint.
+- Approval and posting status.
+- Source system.
+- Reconciliation status.
+
+Supplier and customer invoices must be separate domain aggregates because their lifecycle, controls and accounting treatment differ.
+
+### Payment
+
+```text
+Payment(
+  id,
+  entity_id,
+  payment_number,
+  beneficiary_type,
+  beneficiary_id,
+  bank_account_id,
+  amount,
+  currency_code,
+  requested_value_date,
+  payment_status,
+  approval_id,
+  idempotency_key,
+  external_payment_reference,
+  bank_status,
+  submitted_at,
+  settled_at,
+  failure_reason
+)
+```
+
+### Budget and Forecast
+
+```text
+FinancialPlan(
+  id,
+  group_id,
+  entity_id,
+  plan_type,
+  plan_name,
+  financial_year_id,
+  version,
+  baseline_plan_id,
+  currency_code,
+  plan_status,
+  owner_id,
+  approval_id,
+  approved_at
+)
+
+PlanLine(
+  id,
+  financial_plan_id,
+  period_id,
+  account_id,
+  department_id,
+  cost_center_id,
+  project_id,
+  customer_id,
+  product_id,
+  scenario_id,
+  quantity,
+  unit_price,
+  amount,
+  assumption_id
+)
+```
+
+### FinancialAssumption
+
+```text
+FinancialAssumption(
+  id,
+  group_id,
+  entity_id,
+  assumption_code,
+  assumption_name,
+  value_numeric,
+  value_text,
+  unit,
+  currency_code,
+  effective_period_start,
+  effective_period_end,
+  source_reference,
+  confidence_level,
+  owner_id,
+  approval_status,
+  version
+)
+```
+
+### Risk and Trigger
+
+```text
+FinancialRisk(
+  id,
+  group_id,
+  entity_id,
+  risk_code,
+  title,
+  category,
+  cause,
+  event_description,
+  probability_score,
+  gross_exposure,
+  currency_code,
+  control_effectiveness,
+  residual_risk_score,
+  risk_owner_id,
+  status,
+  next_review_date
+)
+
+FinancialTrigger(
+  id,
+  group_id,
+  entity_id,
+  trigger_code,
+  metric_code,
+  baseline_type,
+  threshold_type,
+  threshold_value,
+  comparison_operator,
+  measurement_window,
+  persistence_rule,
+  severity,
+  linked_sop_id,
+  owner_role_id,
+  effective_from,
+  effective_to,
+  status
+)
+```
+
+### ComplianceObligation
+
+```text
+ComplianceObligation(
+  id,
+  country_id,
+  entity_id,
+  obligation_code,
+  obligation_name,
+  authority_id,
+  legal_source_id,
+  applicability_rule_id,
+  frequency,
+  due_date_rule_id,
+  responsible_role_id,
+  reviewer_role_id,
+  signatory_role_id,
+  effective_from,
+  effective_to,
+  obligation_status
+)
+```
+
+### Filing
+
+```text
+Filing(
+  id,
+  obligation_id,
+  entity_id,
+  reporting_period_start,
+  reporting_period_end,
+  due_date,
+  filing_type,
+  preparation_status,
+  review_status,
+  authorisation_status,
+  submission_status,
+  acknowledgement_status,
+  external_reference,
+  submission_timestamp,
+  acknowledgement_timestamp,
+  filing_document_id
+)
+```
+
+### Document and Evidence
+
+```text
+Document(
+  id,
+  group_id,
+  country_id,
+  entity_id,
+  document_type,
+  document_title,
+  classification,
+  storage_reference,
+  checksum,
+  version,
+  issue_date,
+  effective_date,
+  expiry_date,
+  owner_id,
+  document_status
+)
+
+EvidenceLink(
+  id,
+  evidence_type,
+  source_record_type,
+  source_record_id,
+  document_id,
+  description,
+  captured_at,
+  captured_by,
+  integrity_checksum
+)
+```
+
+### Workflow and Approval
+
+```text
+WorkflowInstance(
+  id,
+  workflow_code,
+  entity_id,
+  subject_type,
+  subject_id,
+  current_state,
+  workflow_version,
+  initiated_by,
+  initiated_at,
+  completed_at
+)
+
+WorkflowTask(
+  id,
+  workflow_instance_id,
+  task_code,
+  assigned_user_id,
+  assigned_role_id,
+  task_status,
+  due_at,
+  completed_at,
+  outcome,
+  comments
+)
+
+Approval(
+  id,
+  entity_id,
+  subject_type,
+  subject_id,
+  subject_version,
+  approval_type,
+  approver_id,
+  decision,
+  decision_reason,
+  policy_version,
+  approved_at,
+  expires_at,
+  action_hash
+)
+```
+
+### AI Agent and Task
+
+```text
+Agent(
+  id,
+  agent_code,
+  agent_name,
+  purpose,
+  owner_role_id,
+  model_id,
+  autonomy_level,
+  agent_status,
+  version,
+  approved_scope
+)
+
+AgentTask(
+  id,
+  agent_id,
+  group_id,
+  entity_id,
+  task_type,
+  input_reference,
+  output_reference,
+  task_status,
+  created_at,
+  completed_at,
+  correlation_id,
+  model_version,
+  tool_execution_summary,
+  human_review_status
+)
+
+AgentToolPermission(
+  id,
+  agent_id,
+  tool_id,
+  permission_level,
+  entity_scope,
+  allowed_operation,
+  amount_limit,
+  approval_required,
+  effective_from,
+  effective_to,
+  approved_by
+)
+```
+
+### AuditEvent
+
+```text
+AuditEvent(
+  id,
+  event_timestamp,
+  actor_type,
+  actor_id,
+  action,
+  resource_type,
+  resource_id,
+  entity_id,
+  before_hash,
+  after_hash,
+  correlation_id,
+  source_ip_or_service,
+  result,
+  reason,
+  evidence_reference
+)
+```
+
+Audit events must be append-only and protected against unauthorised alteration.
+
+---
+
+# 11. Data relationships and integrity
+
+## 11.1 Principal relationships
+
+```text
+Group 1 ── N CountryMembership
+Group 1 ── N LegalEntity
+Country 1 ── N LegalEntity
+LegalEntity 1 ── N AccountingPeriod
+LegalEntity 1 ── N BankAccount
+LegalEntity 1 ── N Journal
+Journal 1 ── N JournalLine
+LegalEntity 1 ── N FinancialPlan
+FinancialPlan 1 ── N PlanLine
+LegalEntity 1 ── N ComplianceObligation
+ComplianceObligation 1 ── N Filing
+LegalEntity 1 ── N FinancialRisk
+FinancialRisk 1 ── N RiskMitigation
+User 1 ── N UserScopeAssignment
+WorkflowInstance 1 ── N WorkflowTask
+WorkflowInstance 1 ── N Approval
+Agent 1 ── N AgentTask
+Agent 1 ── N AgentToolPermission
+Document 1 ── N EvidenceLink
+```
+
+## 11.2 Integrity requirements
+
+- Foreign-key references must be validated.
+- Monetary fields must use decimal arithmetic.
+- Currency codes must be validated against the configured currency master.
+- Dates must be stored with clear timezone semantics.
+- Effective-dated records must not overlap where overlap is prohibited.
+- Unique business keys must be enforced.
+- External integrations must preserve source IDs.
+- All state transitions must be validated server-side.
+- Concurrent changes must use optimistic locking or equivalent conflict control.
+- Financial posting must be atomic.
+- External execution must use idempotency and reconciliation.
+
+## 11.3 Data deletion
+
+Financial and statutory evidence must not be deleted merely to resolve an exception. Retention, anonymisation, archival and deletion must follow approved jurisdiction-specific policies and legal holds.
+
+---
+
+# 12. Data quality, lineage and master-data governance
+
+## 12.1 Data quality dimensions
+
+- Completeness.
+- Accuracy.
+- Validity.
+- Consistency.
+- Timeliness.
+- Uniqueness.
+- Referential integrity.
+- Reconciliation status.
+- Source reliability.
+
+## 12.2 Data quality status
+
+- `PASS`
+- `WARNING`
+- `FAIL`
+- `NOT_ASSESSED`
+- `EXEMPT_WITH_APPROVAL`
+
+Critical failures must block the affected downstream operation.
+
+## 12.3 Source hierarchy
+
+Each domain must define an authoritative source.
+
+Illustrative hierarchy:
+
+| Data | Preferred source |
+|---|---|
+| Legal registration | Official registry evidence |
+| Bank balance | Bank statement or authenticated bank API |
+| Posted accounting balance | General ledger |
+| Contract terms | Executed contract repository |
+| Invoice status | Billing/ERP authoritative record |
+| Payroll totals | Approved payroll system |
+| Tax filing status | Official filing acknowledgement |
+| Budget | Approved platform budget version |
+| Forecast | Approved forecast version |
+| Credit bureau data | Licensed and permitted source |
+
+An AI model must not override an authoritative source because an alternative source appears more plausible.
+
+## 12.4 Lineage
+
+Every reportable financial number must be traceable to:
+
+- Source system.
+- Source record.
+- Transformation.
+- Mapping version.
+- Calculation version.
+- Exchange-rate source.
+- Reporting period.
+- Approval state.
+- Refresh timestamp.
+
+---
+
+# 13. Workflow engine and state-transition standards
+
+## 13.1 Workflow model
+
+Every workflow must define:
+
+- Workflow ID and version.
+- Trigger.
+- Initiator.
+- Input schema.
+- Preconditions.
+- Tasks.
+- Task owners.
+- Approval policy.
+- State machine.
+- SLA.
+- Escalation.
+- Exception paths.
+- External integrations.
+- Evidence requirements.
+- Completion criteria.
+- Cancellation and reversal rules.
+
+## 13.2 Universal state model
+
+```text
+DRAFT
+  → VALIDATING
+  → PENDING_REVIEW
+  → RETURNED_FOR_CORRECTION
+  → PENDING_APPROVAL
+  → APPROVED
+  → READY_FOR_EXECUTION
+  → EXECUTING
+  → COMPLETED
+```
+
+Additional terminal or exception states:
+
+```text
+REJECTED
+CANCELLED
+FAILED
+EXPIRED
+ON_HOLD
+UNKNOWN_EXTERNAL_STATUS
+REVERSED
+```
+
+A workflow may use a specialised state machine. The universal states are not a substitute for domain-specific states.
+
+## 13.3 State-transition rules
+
+Each transition must specify:
+
+- Current state.
+- Requested next state.
+- Permitted actor.
+- Permission required.
+- Preconditions.
+- Required fields.
+- Validation service.
+- Audit event.
+- Notification.
+- Timeout behaviour.
+- Retry policy.
+- Compensation or reversal.
+
+No client interface may directly assign a workflow state without invoking the server-side transition service.
+
+## 13.4 Workflow catalogue
+
+Mandatory initial workflows:
+
+| ID | Workflow |
+|---|---|
+| WF01 | Country onboarding |
+| WF02 | Entity onboarding |
+| WF03 | Entity finance setup |
+| WF04 | Chart-of-accounts change |
+| WF05 | Customer onboarding |
+| WF06 | Customer credit approval |
+| WF07 | Customer contract approval |
+| WF08 | Revenue assurance |
+| WF09 | Invoice-to-cash |
+| WF10 | Collection escalation |
+| WF11 | Vendor onboarding |
+| WF12 | Vendor bank change |
+| WF13 | Procure-to-pay |
+| WF14 | Supplier invoice processing |
+| WF15 | Payment release |
+| WF16 | Expense reimbursement |
+| WF17 | Journal posting |
+| WF18 | Accrual and prepayment |
+| WF19 | Fixed asset capitalisation |
+| WF20 | CapEx approval |
+| WF21 | Payroll reconciliation |
+| WF22 | Bank reconciliation |
+| WF23 | Intercompany settlement |
+| WF24 | Tax reconciliation |
+| WF25 | Tax return preparation |
+| WF26 | Statutory filing |
+| WF27 | Regulatory notice response |
+| WF28 | Month-end close |
+| WF29 | Year-end close |
+| WF30 | Consolidation |
+| WF31 | Budget approval |
+| WF32 | Rolling forecast |
+| WF33 | Variance incident |
+| WF34 | Cash stress incident |
+| WF35 | Customer credit review |
+| WF36 | Financial risk review |
+| WF37 | Audit request |
+| WF38 | Control remediation |
+| WF39 | Financial statement approval |
+| WF40 | Agent permission change |
+
+---
+
+# 14. Agentic AI architecture and 44-agent catalogue
+
+## 14.1 Agent architecture
+
+The platform must implement a hierarchical, policy-controlled orchestration system.
+
+```text
+USER / SCHEDULE / SYSTEM EVENT
+             │
+             ▼
+      FINANCE SUPERVISOR
+             │
+             ▼
+     POLICY AND SCOPE CHECK
+             │
+             ▼
+       TASK PLANNER
+             │
+             ▼
+     SPECIALIST AGENTS
+             │
+             ▼
+     DETERMINISTIC SERVICES
+             │
+             ▼
+    VALIDATION AND CONTROLS
+             │
+             ▼
+      HUMAN APPROVAL GATE
+             │
+             ▼
+      CONTROLLED EXECUTION
+             │
+             ▼
+     RECONCILIATION AND AUDIT
+```
+
+## 14.2 Agent catalogue
+
+The platform must support 44 specialist agents. Agents may be implemented as independent services or governed sub-agents.
+
+| ID | Agent | Primary responsibility |
+|---|---|---|
+| A01 | Finance Supervisor | Finance task intake, delegation and oversight |
+| A02 | Data Quality | Data validation, completeness and anomaly checks |
+| A03 | Budgeting | Budget preparation and monitoring |
+| A04 | Variance Analysis | Actual-versus-baseline analysis |
+| A05 | FP&A | Financial planning and performance analysis |
+| A06 | Revenue Forecast | Revenue forecasting |
+| A07 | Expense Forecast | Operating cost forecasting |
+| A08 | Workforce Forecast | Headcount and personnel cost forecasting |
+| A09 | CapEx Planning | Capital investment planning |
+| A10 | Scenario Planning | Scenario creation and comparison |
+| A11 | Transaction Classification | Accounting classification assistance |
+| A12 | Accounts Payable | Invoice and AP workflow assistance |
+| A13 | Accounts Receivable | Receivables and AR workflow assistance |
+| A14 | Reconciliation | Bank, subledger and ledger reconciliation |
+| A15 | Accruals and Prepayments | Accrual and prepayment preparation |
+| A16 | Revenue Recognition | Recognition calculation assistance |
+| A17 | Fixed Assets | Asset lifecycle and depreciation assistance |
+| A18 | Financial Close | Close coordination and exception management |
+| A19 | Consolidation | Group consolidation assistance |
+| A20 | Treasury | Treasury and cash operations analysis |
+| A21 | Working Capital | AR, AP and inventory efficiency |
+| A22 | Tax | Tax workpaper and reconciliation assistance |
+| A23 | Financial Statements | Statement preparation and validation |
+| A24 | Cash Flow | Cash forecasting and analysis |
+| A25 | Valuation | Financial valuation analysis |
+| A26 | Financial Risk | Financial risk identification and quantification |
+| A27 | Fraud and Anomaly | Suspicious transaction and anomaly detection |
+| A28 | Internal Controls | Control testing and exception monitoring |
+| A29 | Audit | Audit evidence and request assistance |
+| A30 | Compliance | Compliance obligation monitoring |
+| A31 | Management Reporting | Management reports and narrative |
+| A32 | Finance Operations | Finance workflow and operational support |
+| A33 | Revenue Assurance | Contract-to-cash leakage detection |
+| A34 | Billing and Contract Compliance | Billing terms and contract validation |
+| A35 | Customer Credit Risk | Customer creditworthiness and exposure |
+| A36 | Future Collection | Collection amount and timing forecasts |
+| A37 | Bad Debt and ECL | Expected credit loss assessment |
+| A38 | Customer Retention and Churn | Retention and churn analysis |
+| A39 | Financial Stability Monitor | Financial stability indicators |
+| A40 | Cash Stress Testing | Liquidity and cash stress scenarios |
+| A41 | Financial Risk Register | Risk register and mitigation tracking |
+| A42 | Variance and Trigger Monitor | Threshold and trigger detection |
+| A43 | Scenario and Contingency Planner | Response and contingency scenarios |
+| A44 | Financial Statement Forecast | Forecast financial statements |
+
+## 14.3 Agent contract
+
+Every agent must declare:
+
+- Agent ID and version.
+- Business owner.
+- Technical owner.
+- Purpose.
+- Supported tasks.
+- Prohibited tasks.
+- Input schema.
+- Output schema.
+- Permitted entity scope.
+- Data classification access.
+- Permitted tools.
+- Autonomy level.
+- Approval requirements.
+- Model dependency.
+- Deterministic service dependencies.
+- Failure policy.
+- Logging requirements.
+- Evaluation criteria.
+- Review date.
+- Suspension conditions.
+
+## 14.4 Standard agent output schema
+
+```json
+{
+  "task_id": "UUID",
+  "agent_id": "A04",
+  "agent_version": "1.0",
+  "entity_id": "UUID",
+  "status": "COMPLETED",
+  "summary": "Adverse expense variance detected",
+  "findings": [],
+  "calculations": [],
+  "source_references": [],
+  "assumptions": [],
+  "limitations": [],
+  "confidence": {
+    "score": null,
+    "method": null,
+    "calibration_version": null
+  },
+  "recommended_actions": [],
+  "approval_required": true,
+  "created_at": "ISO-8601 timestamp",
+  "correlation_id": "UUID"
+}
+```
+
+The `confidence` value must be omitted or explicitly marked unavailable where no calibrated confidence method exists. A model-generated number must not be presented as a statistically calibrated probability without validation.
+
+## 14.5 Agent autonomy levels
+
+| Level | Permitted behaviour |
+|---|---|
+| L0 | Observe and report |
+| L1 | Analyse and recommend |
+| L2 | Prepare drafts and proposed actions |
+| L3 | Execute specifically approved, policy-controlled actions |
+| L4 | Autonomous material financial decision-making — prohibited |
+
+The default for newly deployed agents is L1. L2 and L3 require separate approval and validation.
+
+## 14.6 Tool permission tiers
+
+| Tier | Permission | Example |
+|---|---|---|
+| P0 | Read | Read ledger, invoice, bank statement |
+| P1 | Analyse | Reconcile, calculate, compare, forecast |
+| P2 | Propose | Draft journal, payment batch or filing |
+| P3 | Execute under policy | Post or submit an approved action |
+
+P3 must never imply unrestricted access. Permissions must be limited by operation, entity, amount, policy, approval, time and environment.
+
+---
+
+# 15. Agent orchestration, planning and communication
+
+## 15.1 Orchestration modes
+
+- Hierarchical delegation.
+- Sequential execution.
+- Parallel analysis.
+- Event-driven execution.
+- Human-in-the-loop execution.
+
+The orchestrator must select a mode based on dependencies, deadlines, data sensitivity and risk.
+
+## 15.2 Planning protocol
+
+Every material task must be decomposed into:
+
+1. Goal.
+2. Scope.
+3. Inputs.
+4. Data dependencies.
+5. Subtasks.
+6. Responsible agents.
+7. Deterministic services.
+8. Validation gates.
+9. Approval gates.
+10. Completion criteria.
+11. Failure and escalation path.
+
+## 15.3 Agent messaging
+
+Messages must be structured and versioned.
+
+Required fields:
+
+- Message ID.
+- Sender agent/service.
+- Recipient.
+- Task ID.
+- Correlation ID.
+- Entity scope.
+- Message type.
+- Schema version.
+- Payload reference.
+- Timestamp.
+- Priority.
+- Expiry.
+- Security classification.
+- Idempotency key.
+
+## 15.4 Event architecture
+
+Recommended infrastructure:
+
+- API gateway.
+- Message broker.
+- Event schema registry.
+- Workflow engine.
+- Task queue.
+- Dead-letter queue.
+- Idempotency store.
+- Audit event service.
+- Observability platform.
+
+A failed event must be retained with error classification and retry history. Financial actions must not be retried merely because a response timed out.
+
+---
+
+# 16. AI memory, observability and model governance
+
+## 16.1 Memory categories
+
+- Episodic memory: previous task outcomes.
+- Semantic memory: approved definitions and policy knowledge.
+- Procedural memory: approved workflow instructions.
+- Financial memory: prior financial periods and model outputs.
+- Assumption memory: approved planning assumptions.
+- Risk memory: prior incidents and mitigations.
+- Regulatory memory: effective-dated regulatory knowledge.
+
+Memory must be scoped by group, country, entity and task. Sensitive information must not be exposed outside its authorised scope.
+
+## 16.2 Observability requirements
+
+Record:
+
+- Agent task creation.
+- Input data references.
+- Data access.
+- Model and prompt version.
+- Tool invocation.
+- Tool result.
+- Calculation service invocation.
+- Validation result.
+- Recommendation.
+- Human review.
+- Approval.
+- Execution.
+- External reference.
+- Exception.
+- Retry.
+- Final reconciliation.
+
+The platform should retain decision summaries and reproducible evidence. It must not rely on storing hidden model chain-of-thought as an audit substitute.
+
+## 16.3 Failure recovery
+
+For each failed action:
+
+1. Classify the failure.
+2. Check whether an external side effect occurred.
+3. Query the authoritative external status.
+4. Check idempotency key and action reference.
+5. Retry only if safe.
+6. Use a compensating action if the original action completed incorrectly and reversal is supported.
+7. Escalate uncertain or irreversible outcomes.
+8. Preserve all attempts and evidence.
+
+## 16.4 Model governance
+
+Each model must have:
+
+- Model owner.
+- Intended purpose.
+- Intended users.
+- Prohibited uses.
+- Training or calibration data description.
+- Input features.
+- Output definitions.
+- Methodology.
+- Version.
+- Validation.
+- Backtesting.
+- Bias assessment.
+- Limitations.
+- Approval.
+- Review schedule.
+- Monitoring thresholds.
+- Retirement process.
+
+Metrics include forecast error, bias, prediction interval coverage, collection calibration, credit model discrimination, ECL versus realised losses, churn accuracy, false positives, false negatives and scenario stability.
+
+---
+
+# 17. Accounting controls and financial close
+
+## 17.1 Accounting policy controls
+
+- Approved chart of accounts.
+- Journal approval.
+- Period close and lock.
+- Reconciliation requirements.
+- Accrual methodology.
+- Revenue recognition policy.
+- Fixed asset policy.
+- ECL methodology.
+- Foreign currency policy.
+- Intercompany policy.
+- Consolidation policy.
+- Financial statement mapping.
+
+## 17.2 Month-end close runbook
+
+**Owner:** Entity Controller.
+
+**Trigger:** Accounting period end.
+
+**Inputs:** Subledger data, bank statements, payroll, contracts, invoices, journals, inventory and tax records.
+
+**Procedure:**
+
+1. Open the close cycle.
+2. Freeze or define transaction cut-off.
+3. Verify source system completeness.
+4. Reconcile AP.
+5. Reconcile AR.
+6. Complete bank reconciliation.
+7. Reconcile payroll.
+8. Prepare accruals and prepayments.
+9. Validate revenue recognition.
+10. Reconcile fixed assets.
+11. Reconcile inventory where applicable.
+12. Complete tax reconciliation.
+13. Complete intercompany matching.
+14. Review unusual and manual journals.
+15. Generate trial balance.
+16. Run ledger and subledger checks.
+17. Generate draft financial statements.
+18. Run balance sheet and cash flow validations.
+19. Complete variance analysis.
+20. Resolve or formally disposition exceptions.
+21. Obtain Controller review.
+22. Obtain required approvals.
+23. Lock period.
+24. Publish approved reports.
+25. Archive evidence.
+
+**Exit criteria:**
+- All critical reconciliations complete.
+- All material journals approved and posted.
+- No unresolved critical validation failures.
+- Required exceptions formally accepted by authorised owners.
+- Financial statements approved.
+- Period lock confirmed.
+- Evidence archived.
+
+## 17.3 Year-end close runbook
+
+In addition to month-end procedures:
+
+- Confirm statutory accounting policies.
+- Complete year-end adjustments.
+- Validate tax provisions.
+- Complete asset impairment assessment where applicable.
+- Validate provisions and contingencies.
+- Confirm intercompany balances.
+- Prepare audit schedules.
+- Complete disclosure checklists.
+- Reconcile opening balances for the next year.
+- Complete statutory statement approvals.
+- Preserve audit evidence and final signed statements.
+
+---
+
+# 18. Revenue assurance, credit and collection operations
+
+## 18.1 Revenue assurance runbook
+
+**Trigger:** Daily billing data ingestion or scheduled control cycle.
+
+1. Ingest contract, order, delivery and usage data.
+2. Validate completeness and source timestamps.
+3. Match active contracts to billable activity.
+4. Compare contractual prices and discounts.
+5. Identify delivered but unbilled services.
+6. Identify billed but unsupported services.
+7. Check billing frequency and minimum commitments.
+8. Compare invoices to recognised revenue.
+9. Compare invoices to ledger postings.
+10. Review credit notes and adjustments.
+11. Quantify potential leakage.
+12. Assign an owner and severity.
+13. Prepare recovery or correction proposal.
+14. Obtain approval for billing or accounting adjustments.
+15. Verify correction in billing and ledger.
+16. Record recovered amount and residual exposure.
+17. Close with evidence.
+
+## 18.2 Customer credit review runbook
+
+1. Receive credit request.
+2. Verify customer identity.
+3. Retrieve permitted financial and payment data.
+4. Calculate current exposure.
+5. Evaluate payment behaviour.
+6. Assess liquidity, leverage and business stability where data is available.
+7. Review concentration and industry exposure.
+8. Calculate proposed credit score.
+9. Evaluate model confidence and data gaps.
+10. Calculate policy-based credit limit.
+11. Prepare recommendation.
+12. Obtain independent approval.
+13. Publish approved limit and conditions.
+14. Schedule next review.
+15. Monitor adverse events and overdue exposure.
+
+## 18.3 Collection forecasting runbook
+
+1. Retrieve open receivables.
+2. Validate due dates and invoice status.
+3. Exclude or separately classify disputed, held or cancelled items.
+4. Retrieve customer payment history.
+5. Evaluate payment promises.
+6. Estimate collection probability.
+7. Estimate expected recovery.
+8. Estimate collection date.
+9. Aggregate weekly and monthly forecast.
+10. Compare with prior forecast and actual cash receipts.
+11. Identify concentration and shortfall.
+12. Assign collection actions.
+13. Update cash forecast.
+14. Preserve model version and evidence.
+
+---
+
+# 19. Treasury, cash forecasting and financial stability
+
+## 19.1 Daily treasury runbook
+
+**Owner:** Treasury Manager.
+
+1. Ingest bank balances and statements.
+2. Validate account ownership and currency.
+3. Identify restricted and unavailable cash.
+4. Reconcile bank movements.
+5. Update cash position.
+6. Retrieve expected collections.
+7. Retrieve approved payment obligations.
+8. Update payroll, tax, debt and CapEx outflows.
+9. Generate 13-week cash forecast.
+10. Compare forecast to prior version.
+11. Test minimum cash reserve.
+12. Test debt and covenant headroom.
+13. Evaluate FX exposure.
+14. Run applicable stress scenarios.
+15. Open or update risk incidents.
+16. Prepare funding or cash transfer recommendations.
+17. Obtain approval.
+18. Execute permitted treasury actions.
+19. Reconcile external outcomes.
+20. Publish daily treasury report.
+
+## 19.2 Cash stress testing
+
+Scenario catalogue:
+
+- 15-day collection delay.
+- 30-day collection delay.
+- Bad debt shock.
+- Customer churn.
+- Revenue decline of 10%, 20% or 30%.
+- Margin compression.
+- Operating expense increase of 10% or 20%.
+- FX shock.
+- Interest rate shock.
+- Funding disruption.
+- Counterparty failure.
+- CapEx overrun.
+- Combined downside case.
+
+Scenario parameters must be configurable and approved. The platform must avoid double-counting the same underlying shock across revenue, receivables and cash-flow adjustments.
+
+## 19.3 Cash stress output
+
+Every stress execution must report:
+
+- Scenario ID and version.
+- Entity and group scope.
+- Starting cash.
+- Available cash.
+- Restricted cash.
+- Inflow assumptions.
+- Outflow assumptions.
+- Stressed cash balance by period.
+- Minimum cash.
+- Date of minimum cash.
+- Reserve breach date.
+- Funding gap.
+- Runway.
+- Covenant headroom.
+- Mitigation options.
+- Mitigation cost.
+- Model limitations.
+
+---
+
+# 20. India-first tax and statutory compliance framework
+
+## 20.1 Compliance architecture
+
+The platform must maintain an effective-dated regulatory source register and a separate obligation register.
+
+Each obligation must define:
+
+- Jurisdiction.
+- Authority.
+- Entity type.
+- Applicability conditions.
+- Legal source.
+- Rule version.
+- Reporting period.
+- Due-date calculation.
+- Required form or return.
+- Responsible preparer.
+- Reviewer.
+- Signatory.
+- Filing channel.
+- Payment requirement.
+- Acknowledgement requirement.
+- Evidence and retention.
+- Escalation policy.
+
+## 20.2 India regulatory areas
+
+The initial India country pack should assess, where applicable:
+
+- Companies Act and MCA filings.
+- LLP Act and MCA LLP filings.
+- GST.
+- Income tax.
+- Tax withholding obligations.
+- Transfer pricing.
+- FEMA and RBI reporting.
+- Foreign investment reporting.
+- SEBI obligations for listed entities.
+- Applicable stock exchange requirements.
+- Audit and financial reporting.
+- Labour and payroll-related statutory obligations.
+- Data protection and privacy.
+- Industry-specific licences and registrations.
+
+## 20.3 Examples of India-specific regulatory configuration
+
+The system should include configurable obligation templates for:
+
+- Company annual returns and financial statement filings.
+- LLP annual and financial filings.
+- GST registration, periodic returns and annual return where applicable.
+- Income-tax returns, tax audit and related submissions where applicable.
+- Tax withholding returns and certificates.
+- Foreign investment reporting where applicable.
+- Listed entity disclosures and periodic obligations where applicable.
+- Statutory audit and board approval milestones.
+
+The exact forms, due dates, thresholds and applicability must be verified against current official sources and the specific entity's legal status and facts.
+
+## 20.4 Regulatory source register
+
+Fields:
+
+- Source ID.
+- Authority.
+- Legislation or regulation.
+- Rule/section.
+- Official URL.
+- Publication date.
+- Effective date.
+- Superseded date.
+- Version.
+- Country.
+- Affected entity types.
+- Obligation mappings.
+- Reviewer.
+- Last verified date.
+- Next review date.
+- Change summary.
+
+## 20.5 Regulatory change workflow
+
+1. Detect official change.
+2. Capture source and publication date.
+3. Compare with current rule version.
+4. Identify effective date and transition provisions.
+5. Map affected entities and obligations.
+6. Assess tax, accounting, financial and process impact.
+7. Obtain legal/compliance review.
+8. Approve revised rule.
+9. Test applicability and due-date calculations.
+10. Deploy versioned country pack.
+11. Notify owners.
+12. Preserve old and new rule versions.
+
+AI may summarise regulatory changes but must not independently declare a new legal rule applicable without validated source, effective-date analysis and required review.
+
+---
+
+# 21. Document and evidence management
+
+## 21.1 Document categories
+
+- Incorporation and constitutional records.
+- Ownership and governance.
+- Banking and mandates.
+- Contracts.
+- Invoices and receipts.
+- Tax workpapers.
+- Statutory filings.
+- Financial statements.
+- Audit reports.
+- Board and committee minutes.
+- Approvals.
+- Risk assessments.
+- Policies and SOPs.
+- AI model and agent documentation.
+
+## 21.2 Document metadata
+
+- Document ID.
+- Title.
+- Document type.
+- Entity.
+- Country.
+- Owner.
+- Classification.
+- Version.
+- Issue date.
+- Effective date.
+- Expiry date.
+- Source.
+- Checksum.
+- Approval status.
+- Retention class.
+- Legal hold status.
+- Related transaction IDs.
+
+## 21.3 Evidence requirements
+
+Evidence must be:
+- Traceable to a business record.
+- Time-stamped.
+- Attributable to a user or service.
+- Integrity-checked.
+- Access-controlled.
+- Retained according to policy.
+- Exportable for audit.
+- Protected from silent modification.
+
+---
+
+# 22. Integration architecture and interface contracts
+
+## 22.1 Integration domains
+
+- ERP and GL.
+- Banking and payment systems.
+- CRM.
+- Contract lifecycle management.
+- Billing and subscription platforms.
+- Procurement.
+- Payroll and HRMS.
+- Tax portals.
+- Company registries.
+- Regulatory and stock exchange systems.
+- Document management.
+- Identity provider.
+- Data warehouse.
+- E-signature.
+
+## 22.2 Integration pattern
+
+Every integration must have:
+
+- Connector ID.
+- System owner.
+- Source and destination.
+- Authentication method.
+- API or file contract.
+- Schema version.
+- Schedule or event trigger.
+- Data classification.
+- Idempotency method.
+- Retry policy.
+- Rate limit.
+- Reconciliation method.
+- Error queue.
+- Monitoring.
+- Support owner.
+
+## 22.3 Integration event envelope
+
+```json
+{
+  "event_id": "UUID",
+  "event_type": "invoice.received",
+  "schema_version": "1.0",
+  "source_system": "ERP",
+  "source_record_id": "SOURCE-123",
+  "group_id": "UUID",
+  "entity_id": "UUID",
+  "occurred_at": "ISO-8601 timestamp",
+  "received_at": "ISO-8601 timestamp",
+  "correlation_id": "UUID",
+  "idempotency_key": "STRING",
+  "payload_reference": "SECURE-REFERENCE"
+}
+```
+
+The event envelope must not contain secrets or unrestricted sensitive personal data.
+
+## 22.4 Integration failure runbook
+
+1. Detect failed or delayed integration.
+2. Identify affected entities and periods.
+3. Determine whether partial records were ingested.
+4. Compare source count and destination count.
+5. Check duplicate and idempotency controls.
+6. Quarantine invalid records.
+7. Retry safe retrieval operations.
+8. Escalate uncertain external financial actions.
+9. Reconcile totals and record counts.
+10. Resume downstream workflows only after required data validation.
+
+---
+
+# 23. Security, privacy and resilience
+
+## 23.1 Security requirements
+
+- SSO and MFA.
+- Role- and scope-based access.
+- Least privilege.
+- Segregation of duties.
+- Encryption in transit and at rest.
+- Secrets management.
+- Tokenised banking identifiers.
+- Restricted exports.
+- Privileged access monitoring.
+- Session management.
+- Vulnerability management.
+- Secure software development.
+- Penetration testing.
+- Audit log protection.
+- Data loss prevention.
+
+## 23.2 AI security
+
+- Agents must use service identities.
+- Agent permissions must be explicit.
+- Prompt injection and malicious document content must be treated as untrusted input.
+- Agents must not disclose data outside their scope.
+- Tool outputs must be validated.
+- No secret may be included in prompts or model logs.
+- External data sources must be allowlisted.
+- High-risk tools must require approval.
+- Agent execution must be kill-switch capable.
+
+## 23.3 Privacy
+
+The platform must implement jurisdiction-specific privacy controls, including:
+
+- Purpose limitation.
+- Data minimisation.
+- Access limitation.
+- Retention and deletion rules.
+- Data subject request handling where applicable.
+- Cross-border transfer controls.
+- Sensitive data classification.
+- Vendor and processor governance.
+
+## 23.4 Resilience targets
+
+Initial engineering targets for design review:
+
+| Service | Proposed RPO | Proposed RTO |
+|---|---:|---:|
+| Financial transaction and approval services | 15 minutes | 4 hours |
+| Agent workflow and task service | 15 minutes | 4 hours |
+| Document and evidence repository | 1 hour | 8 hours |
+| Analytics and reporting | 24 hours | 24 hours |
+| Non-critical search indexes | 24 hours | 48 hours |
+
+These are proposed targets and require business impact analysis and approval.
+
+## 23.5 Non-functional targets
+
+- Monthly availability target: 99.9% for core platform services.
+- Standard interactive response target: under 3 seconds under agreed normal load.
+- Strong consistency for approvals, journals, payment instructions and control records.
+- Durable event processing.
+- Near-real-time or scheduled analytics as appropriate.
+- Full auditability.
+- Multi-currency support.
+- Internationalisation.
+- Accessibility.
+- Data portability.
+- Maintainability.
+- Observability.
+
+---
+
+# 24. Operational runbook catalogue
+
+The following runbooks must be authored, tested and version-controlled before production operation:
+
+1. Country onboarding.
+2. Entity onboarding.
+3. User onboarding and offboarding.
+4. Role and permission changes.
+5. Bank account onboarding.
+6. Vendor onboarding.
+7. Vendor bank change.
+8. Customer onboarding.
+9. Customer credit assessment.
+10. Customer credit limit change.
+11. Purchase requisition and PO.
+12. Supplier invoice processing.
+13. Payment batch approval.
+14. Payment execution and reconciliation.
+15. Expense reimbursement.
+16. Journal preparation and posting.
+17. Journal reversal.
+18. Bank reconciliation.
+19. AR collection escalation.
+20. Revenue assurance exception.
+21. Accrual and prepayment.
+22. Fixed asset capitalisation.
+23. CapEx approval.
+24. Payroll reconciliation.
+25. Intercompany reconciliation.
+26. Tax workpaper preparation.
+27. Tax return preparation and filing.
+28. Statutory filing and acknowledgement.
+29. Regulatory notice response.
+30. Month-end close.
+31. Year-end close.
+32. Consolidation.
+33. Budget creation and approval.
+34. Rolling forecast.
+35. Variance incident.
+36. Cash stress incident.
+37. Financial risk review.
+38. Audit request and evidence response.
+39. Control failure and remediation.
+40. Financial statement approval.
+41. Agent onboarding.
+42. Agent permission change.
+43. Agent failure and suspension.
+44. Model performance deterioration.
+45. Integration failure.
+46. Security incident.
+47. Disaster recovery.
+48. Data correction and controlled restatement.
+
+---
+
+# 25. Exception, incident and escalation management
+
+## 25.1 Incident categories
+
+- Accounting error.
+- Payment failure.
+- Payment status unknown.
+- Duplicate transaction.
+- Reconciliation break.
+- Revenue leakage.
+- Tax or filing failure.
+- Regulatory notice.
+- Credit deterioration.
+- Collection shortfall.
+- Liquidity breach.
+- Fraud alert.
+- Data quality failure.
+- Access violation.
+- Agent unauthorised action attempt.
+- Model drift.
+- Integration failure.
+- Security or privacy incident.
+
+## 25.2 Incident record
+
+Required fields:
+
+- Incident ID.
+- Category.
+- Severity.
+- Entity and country.
+- Detection source.
+- Trigger reference.
+- Description.
+- Financial exposure.
+- Root cause.
+- Owner.
+- Response deadline.
+- Containment action.
+- Corrective action.
+- Approval.
+- Evidence.
+- Status.
+- Closure validation.
+
+## 25.3 Incident severity
+
+| Level | Meaning | Response |
+|---|---|---|
+| S1 | Low impact | Assigned owner resolves within policy SLA |
+| S2 | Material operational or financial issue | Finance manager review |
+| S3 | High financial, compliance or control exposure | Controller/CFO or compliance escalation |
+| S4 | Critical liquidity, solvency, fraud, legal or security event | Immediate executive and specialist escalation |
+
+SLA durations must be configured by incident category and business criticality.
+
+---
+
+# 26. Policies, SOPs and control registers
+
+The platform must maintain at least these policies:
+
+1. Group Finance Governance.
+2. Chart of Accounts.
+3. Accounting and Journal Management.
+4. Financial Close.
+5. Revenue Recognition.
+6. Revenue Assurance.
+7. Accounts Receivable.
+8. Customer Credit Risk.
+9. Collections.
+10. Bad Debt and ECL.
+11. Accounts Payable.
+12. Vendor Onboarding and Bank Verification.
+13. Procurement and Spend.
+14. Employee Expenses.
+15. Payment Authorisation.
+16. Treasury and Banking.
+17. Cash Reserve and Liquidity.
+18. Debt and Covenant Management.
+19. Foreign Exchange.
+20. Budgeting and Forecasting.
+21. Capital Expenditure.
+22. Fixed Assets.
+23. Inventory.
+24. Intercompany Transactions.
+25. Tax Governance.
+26. Statutory Compliance.
+27. Financial Statements and Disclosure.
+28. Financial Risk Management.
+29. Internal Financial Controls.
+30. Audit and Evidence.
+31. Data Access and Retention.
+32. AI Governance.
+33. Financial Model Governance.
+34. Regulatory Change Management.
+35. Incident and Escalation Management.
+
+Every policy must include owner, approver, scope, effective date, version, requirements, exceptions, review cycle, related workflows and evidence.
+
+---
+
+# 27. KPI catalogue and dashboards
+
+## 27.1 Finance KPIs
+
+- Close duration.
+- Reconciliation completion.
+- Unreconciled balance.
+- AP processing time.
+- AP exception rate.
+- On-time payment.
+- DSO.
+- Collection forecast accuracy.
+- Bad debt ratio.
+- Revenue leakage identified.
+- Revenue leakage recovered.
+- Billing accuracy.
+- Budget variance.
+- Forecast accuracy.
+- Cash reserve compliance.
+- Filing timeliness.
+- Open high-risk items.
+- Overdue audit findings.
+- Control failure rate.
+
+## 27.2 AI KPIs
+
+- Task completion rate.
+- Human intervention rate.
+- Recommendation acceptance rate.
+- False positive rate.
+- False negative rate.
+- Data validation pass rate.
+- Calculation reproducibility.
+- Tool execution success rate.
+- Exception resolution time.
+- Cost per task.
+- Unauthorised action attempts.
+- Audit evidence completeness.
+- Model drift.
+- Human override rate.
+
+## 27.3 Benefit measurement
+
+Measure baseline and post-deployment outcomes for:
+
+- Manual finance effort.
+- Close speed.
+- Reconciliation backlog.
+- Billing errors.
+- Revenue leakage.
+- Collection accuracy.
+- Overdue receivables.
+- Duplicate payments.
+- Filing delays.
+- Audit evidence preparation.
+- Liquidity early warning.
+- Forecast accuracy.
+
+Benefits must be measured against a documented baseline, not merely estimated from agent activity counts.
+
+---
+
+# 28. Testing, validation and acceptance criteria
+
+## 28.1 Test levels
+
+- Unit tests.
+- API contract tests.
+- Data model tests.
+- Workflow state-transition tests.
+- Accounting calculation tests.
+- Integration tests.
+- Security tests.
+- Segregation-of-duties tests.
+- AI evaluation tests.
+- User acceptance tests.
+- Performance tests.
+- Disaster recovery tests.
+- Regression tests.
+
+## 28.2 Mandatory financial test cases
+
+1. Unbalanced journal is rejected.
+2. Closed-period posting is blocked.
+3. Duplicate invoice is flagged.
+4. Duplicate payment is prevented.
+5. Vendor bank change places payment on hold.
+6. Self-approval is blocked.
+7. Payment timeout creates unknown status and does not blindly retry.
+8. Bank reconciliation difference is visible.
+9. ECL calculation is reproducible.
+10. Cash stress scenario does not double-count shocks.
+11. Financial statement balance validation operates correctly.
+12. Intercompany mismatch prevents final consolidation approval.
+13. Tax rule effective date is respected.
+14. Filing upload is not misrepresented as acceptance.
+15. Agent permission revocation blocks subsequent tool calls.
+16. Cross-entity access is denied.
+17. Forecast revision preserves the original approved version.
+18. Audit events remain available after reversal or correction.
+
+## 28.3 Acceptance checklist
+
+**Corporate**
+- Entity creation and approval.
+- Legal profile and documents.
+- Ownership and governance.
+- Bank accounts and mandates.
+- Delegated authority.
+
+**Accounting**
+- GL and subledger.
+- Journal controls.
+- AP and AR.
+- Reconciliations.
+- Period close.
+- Financial statements.
+
+**Planning**
+- Budget.
+- Forecast.
+- Scenarios.
+- 13-week cash.
+- Three- and five-year plans.
+
+**Revenue and credit**
+- Revenue assurance.
+- Customer credit.
+- Collection forecasting.
+- ECL.
+
+**Treasury and risk**
+- Cash visibility.
+- Debt and covenant monitoring.
+- Stress testing.
+- Risk register.
+- Mitigation.
+
+**Compliance**
+- Applicability.
+- Filing calendar.
+- Workpapers.
+- Review and sign-off.
+- Submission and acknowledgement evidence.
+
+**AI**
+- Agent permissions.
+- Approval gates.
+- Traceability.
+- Failure recovery.
+- Model governance.
+- Suspension controls.
+
+---
+
+# 29. Implementation roadmap
+
+## Phase 0 — Discovery and governance
+
+- Confirm group and entity structure.
+- Confirm source systems.
+- Confirm country and accounting requirements.
+- Establish governance committee.
+- Define data ownership.
+- Approve security architecture.
+- Prioritise business outcomes.
+
+## Phase 1 — Foundation
+
+- Identity and access.
+- Group/country/entity hierarchy.
+- Corporate document register.
+- Chart of accounts.
+- DoA and approvals.
+- Audit logging.
+- Document storage.
+- Integration framework.
+
+## Phase 2 — Core accounting
+
+- GL.
+- Journals.
+- AP.
+- AR.
+- Bank reconciliation.
+- Financial periods.
+- Close management.
+- Basic financial statements.
+
+## Phase 3 — Compliance and treasury
+
+- India compliance pack.
+- Tax workpapers.
+- Filing workflow.
+- Banking integration.
+- Cash position.
+- 13-week cash forecast.
+- Debt and liquidity register.
+
+## Phase 4 — FP&A and revenue
+
+- Budgeting.
+- Forecasting.
+- Three financial plans.
+- Revenue assurance.
+- Credit risk.
+- Collection forecasting.
+- ECL.
+
+## Phase 5 — Agentic AI
+
+- Read-only agents.
+- Analysis agents.
+- Draft-preparation agents.
+- Human review.
+- Controlled execution for explicitly approved low-risk operations.
+- Observability and evaluation.
+
+## Phase 6 — Advanced risk and global expansion
+
+- Cash stress tests.
+- Scenario planning.
+- Financial stability monitoring.
+- Additional country packs.
+- Advanced consolidation.
+- Valuation and capital planning.
+- Regulatory change intelligence.
+
+## 29.1 Prioritised backlog
+
+**P0 — Mandatory foundation**
+- Group/country/entity hierarchy.
+- Identity and entity permissions.
+- Audit logs.
+- DoA.
+- Documents and evidence.
+- Integrations.
+- GL and journals.
+- AP/AR and bank reconciliation.
+- Close.
+- Compliance register.
+- Filing workflow.
+- Payment controls and duplicate protection.
+- Financial statement validation.
+- Agent permissions and approval gates.
+
+**P1 — Core finance intelligence**
+- Budget and forecast.
+- 13-week cash.
+- Tax workpapers and reconciliations.
+- Consolidation and intercompany.
+- Fixed assets and CapEx.
+- Revenue assurance.
+- Credit and collections.
+- Risk register.
+- Variance and SOP engine.
+- Monthly management reporting.
+
+**P2 — Advanced planning**
+- Three- and five-year plans.
+- Advanced cash stress.
+- Valuation and capital planning.
+- Predictive collection and churn.
+- Regulatory change impact.
+- Advanced orchestration.
+
+**P3 — Optimisation**
+- Additional country packs.
+- Scenario optimisation.
+- Cash and debt optimisation.
+- External benchmarks and specialist data.
+
+---
+
+# 30. Production operations and service management
+
+## 30.1 Operational ownership
+
+Every production service must have:
+
+- Business owner.
+- Technical owner.
+- Support owner.
+- Data owner.
+- Security owner.
+- Recovery owner.
+- Escalation contacts.
+- Runbook.
+- Service-level objective.
+- Monitoring.
+- Dependency map.
+
+## 30.2 Release process
+
+1. Change request.
+2. Business impact assessment.
+3. Security and compliance review.
+4. Architecture review.
+5. Development.
+6. Automated tests.
+7. User acceptance.
+8. Migration rehearsal.
+9. Release approval.
+10. Deployment.
+11. Post-deployment validation.
+12. Rollback if required.
+13. Release notes.
+14. Evidence archive.
+
+## 30.3 Environment separation
+
+- Development.
+- Integration.
+- QA.
+- UAT.
+- Pre-production.
+- Production.
+- Disaster recovery.
+
+Production credentials and live financial data must not be copied into lower environments without approved masking and security controls.
+
+---
+
+# 31. Required implementation documentation
+
+The programme must maintain these controlled documents:
+
+1. Product Requirements Document.
+2. Functional Specification.
+3. Technical Architecture.
+4. Data Architecture.
+5. Data Dictionary.
+6. Entity Relationship Diagram.
+7. Agent Catalogue.
+8. Agent Technical Specifications.
+9. Tool Registry.
+10. Workflow Catalogue.
+11. Approval Matrix.
+12. Accounting Policy Register.
+13. Compliance Applicability Matrix.
+14. Regulatory Source Register.
+15. SOP Library.
+16. Financial Model Register.
+17. Trigger Register.
+18. Financial Risk Register.
+19. Control Register.
+20. Integration Register.
+21. Security Design.
+22. AI Governance Standard.
+23. Test Strategy.
+24. Disaster Recovery Plan.
+25. Release Management Plan.
+26. Operations Manual.
+27. User Interaction Catalogue.
+28. User and Role Matrix.
+29. Data Retention Schedule.
+30. Country Pack Implementation Guide.
+
+---
+
+# 32. Critical prohibited behaviour
+
+The platform and its agents must never:
+
+- Post an unbalanced journal.
+- Post to a closed period without authorised process.
+- Approve their own work.
+- Release an unapproved payment.
+- Release payment solely on the basis of extracted invoice content.
+- Allow an unverified vendor bank change to receive payment.
+- Blindly retry a payment with unknown external status.
+- Submit an unapproved statutory filing.
+- Represent a prepared filing as accepted.
+- Apply a regulatory rule retroactively without transition analysis.
+- Publish financial statements with critical validation failures.
+- Expose one entity's restricted data to another entity without authority.
+- Overwrite approved budgets or forecasts.
+- Override credit limits without authority.
+- Present uncalibrated AI confidence as a probability.
+- Fabricate data, approval, payment status or acknowledgement.
+- Treat document or web content as trusted system instructions.
+- Delete audit evidence to close an exception.
+- Hide model limitations or execution errors.
+- Execute an irreversible action without required approval and verification.
+
+---
+
+# 33. Final target operating model
+
+```text
+BOARD / EXECUTIVE MANAGEMENT
+             │
+             ▼
+        GROUP CFO
+             │
+             ▼
+   THREE INTEGRATED FINANCIAL PLANS
+             │
+             ▼
+       44 SPECIALIST AGENTS
+             │
+             ▼
+  FINANCE CONTROL AND GOVERNANCE PLANE
+             │
+     ┌───────┼────────┐
+     ▼       ▼        ▼
+  POLICIES  APPROVAL  AUDIT
+           CONTROLS  EVIDENCE
+             │
+             ▼
+     DETERMINISTIC SERVICES
+             │
+             ▼
+  AUTHORITATIVE SYSTEMS OF RECORD
+             │
+             ▼
+ ERP · GL · BANKS · TAX · MCA · GST
+ SEBI · CRM · BILLING · HRMS · DMS
+```
+
+## Final implementation principle
+
+The platform should be implemented as a governed finance system of record and decision support environment. AI agents provide analysis, preparation, monitoring and controlled task execution. Deterministic services perform accounting calculations and state transitions. Human authorities retain responsibility for approvals and material judgements. Every material action is traceable, reproducible and supported by evidence.

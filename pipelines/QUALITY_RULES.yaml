@@ -1,0 +1,25 @@
+rules:
+  - id: Q001
+    name: entity_scope_required
+    severity: critical
+    condition: tenant_id_and_entity_id_present
+  - id: Q002
+    name: currency_required_for_amount
+    severity: high
+    condition: amount_implies_currency
+  - id: Q003
+    name: journal_balances
+    severity: critical
+    condition: total_debits_equals_total_credits
+  - id: Q004
+    name: invoice_duplicate_detection
+    severity: high
+    condition: entity_supplier_invoice_number_amount_date_match
+  - id: Q005
+    name: bank_transaction_unique
+    severity: high
+    condition: source_transaction_id_or_stable_fingerprint_unique
+  - id: Q006
+    name: source_provenance
+    severity: high
+    condition: source_system_and_record_reference_present

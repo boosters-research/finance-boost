@@ -1,0 +1,2096 @@
+# **UX Handoff Pack — Result 5 of 5**
+
+## **Dashboards, analytics, AI/agent UX, design system, responsive behaviour, accessibility, security, error states, QA acceptance criteria and exhaustiveness audit**
+
+Part 5 of 5
+
+Implementation handoff
+
+India-first / globally expandable
+
+This final part specifies the intelligence and oversight layer of the platform. It covers how executives, finance teams, controllers, compliance teams, approvers and auditors understand performance, identify exceptions, act on recommendations and verify outcomes.
+
+The governing UX principle is:
+
+**Every important number, recommendation, approval, risk status and AI-generated action must be explainable, traceable to its source, scoped to the correct entity and period, and distinguishable from an estimate or unverified input.**
+
+# **1. Dashboard and analytics architecture**
+
+## **1.1 Dashboard design objectives**
+
+The dashboard layer must answer six questions:
+
+1. **What is happening?** — current financial and operational position.
+2. **What changed?** — movements against plan, prior period and forecast.
+3. **Why did it change?** — underlying accounts, transactions, customers, vendors, obligations or business units.
+4. **What could happen next?** — forecasts, scenarios, risks and projected obligations.
+5. **What needs action?** — exceptions, tasks, approvals, incidents and overdue items.
+6. **What has been verified?** — source, reconciliation, approval and evidence status.
+
+A dashboard is not a collection of decorative charts. Each KPI should connect to a usable decision or investigation workflow.
+
+## **1.2 Dashboard information hierarchy**
+
+**Group / Board Intelligence**
+
+Group position · profitability · liquidity · risk · governance
+
+**Executive / CFO**
+
+Performance · funding · forecasts · decisions
+
+**Controller / Finance**
+
+Close · controls · accounts · reconciliations
+
+**Compliance / Governance**
+
+Obligations · filings · evidence · risks
+
+**Operations / Treasury**
+
+Cash · collections · payments · working capital
+
+**Transactional and Evidence Layer**
+
+GL · invoices · payments · bank transactions · contracts · filings · documents · approvals · audit logs
+
+Dashboards must share a common metric definition and data lineage layer. The same revenue KPI must not calculate differently in the CFO dashboard, group dashboard and analytics report without a documented reason.
+
+## **1.3 Global dashboard controls**
+
+Every dashboard should provide a consistent filter bar.
+
+| Control        | Behaviour                                                          |
+| -------------- | ------------------------------------------------------------------ |
+| Group          | Select entire corporate group or permitted subgroup                |
+| Country        | Select one or multiple jurisdictions                               |
+| Legal entity   | Select one or multiple entities within authorised scope            |
+| Business unit  | Filter by operational unit                                         |
+| Cost centre    | Filter management accounting view                                  |
+| Financial year | Select applicable financial year                                   |
+| Period         | Month, quarter, year, custom period                                |
+| Currency       | Entity currency, transaction currency, reporting currency          |
+| Scenario       | Actual, Plan, Forecast, Budget, Stress, Custom                     |
+| PCF mode       | Plan / Current / Forecast                                          |
+| Comparison     | Prior period, prior year, budget, approved plan, previous forecast |
+| Owner          | Filter by responsible person or team                               |
+| Status         | Open, pending, approved, overdue, exception, closed                |
+| Source         | ERP, accounting system, bank, CRM, manual, imported                |
+| Data quality   | Verified, partially verified, stale, unreconciled, incomplete      |
+
+**Filter behaviour requirements**
+
+- Filter changes must update all dependent cards, charts, tables and drill-downs.
+- The UI must show the active filter context.
+- A dashboard must never silently show group-wide data when the user has selected one entity.
+- Filters must respect permissions and must not expose restricted entities.
+- Saved views must retain their filter definition and owner.
+- Exports must include the applied filter context and reporting timestamp.
+- Currency conversion methodology and rate date must be visible wherever converted amounts are presented.
+
+## **1.4 Standard KPI card specification**
+
+Every KPI card must contain:
+
+| Element       | Requirement                                           |
+| ------------- | ----------------------------------------------------- |
+| KPI name      | Unambiguous metric name                               |
+| Main value    | Formatted according to currency/unit                  |
+| Comparison    | Plan, prior period, forecast or benchmark             |
+| Variance      | Absolute and percentage variance where meaningful     |
+| Direction     | Favourable, adverse or neutral based on KPI semantics |
+| Period        | Measurement period                                    |
+| As-of date    | Latest included data date                             |
+| Source status | Source systems and refresh status                     |
+| Quality       | Verified, provisional, stale or incomplete            |
+| Trend         | Sparkline or period comparison where useful           |
+| Drill-down    | Opens relevant breakdown or underlying records        |
+| Definition    | Formula, inclusions, exclusions and methodology       |
+
+Do not assume that a positive variance is favourable. For example, higher revenue may be favourable, but higher expenses, overdue receivables or debt may be adverse.
+
+# **2. Role-specific dashboard specifications**
+
+## **2.1 Group executive / board dashboard**
+
+[PerformX AI | From Digital Foundation to Intelligent Performance](https://images.openai.com/static-rsc-4/YwFq58PKdHrePXUiPej0mVyCfnm2dzwrM4ZAnAUCam3SKFp-RPXxBuTFr4oGZh4Bu-sWjfeDHhtxz9cShAVmuecYSuTqeVt2xUgNZ1XcDB5fVacIsvanrsPzfKElmmDHmmKMuYz_uqnLHsKw9hTWBpg4ebxAJianJ1YoEV_p1x0?purpose=inline)
+
+[performx-ai.com](https://performx-ai.com/?utm_source=chatgpt.com)
+
+**Primary question:** Is the group financially healthy, compliant and on track to achieve its strategic objectives?
+
+### **Layout**
+
+| Position     | Component             | Required information                                                          |
+| ------------ | --------------------- | ----------------------------------------------------------------------------- |
+| Top row      | Group KPI cards       | Revenue, EBITDA, operating cash flow, cash balance, net debt, working capital |
+| Upper middle | Performance trend     | Actual vs plan vs forecast                                                    |
+| Upper middle | Entity performance    | Revenue, EBITDA, margin and cash by entity                                    |
+| Middle       | Management attention  | Critical risks, liquidity warnings, major variances                           |
+| Middle       | Governance            | Filing status, audit findings, unresolved control issues                      |
+| Lower        | Strategic initiatives | Budget, investment, CapEx, project performance                                |
+| Lower        | Decisions required    | Board/CFO approvals, funding decisions, major exceptions                      |
+| Lower        | AI intelligence       | Validated forecasts, emerging risks and recommended actions                   |
+
+### **KPI definitions**
+
+- Group revenue: consolidated recognised revenue for the selected period.
+- EBITDA: operating earnings before interest, tax, depreciation and amortisation, with the group’s approved definition.
+- Operating cash flow: cash flow from operating activities under the applicable reporting framework.
+- Net debt: interest-bearing debt less cash and cash equivalents, with restricted cash treatment explicitly defined.
+- Working capital: approved operational definition, with current assets/current liabilities breakdown.
+- Forecast variance: forecast versus approved plan.
+- Entity contribution: entity-level share of group revenue or EBITDA.
+- Compliance completion: completed applicable obligations divided by applicable obligations due in the selected period.
+- Critical risk exposure: aggregate exposure under the approved risk methodology, avoiding double counting.
+
+### **Executive actions**
+
+- Open group performance review.
+- Investigate entity variance.
+- Request revised forecast.
+- Open financial stability incident.
+- Review critical risk.
+- Assign remediation.
+- Approve an authorised decision.
+- Download board reporting pack.
+
+**Board information security:** Board users must see only approved board materials and authorised entity information. Draft financial statements, privileged documents and sensitive personnel data must remain separately controlled.
+
+## **2.2 CFO dashboard**
+
+**Primary question:** What financial decisions require my attention?
+
+| Area            | KPIs / widgets                                     | Actions                   |
+| --------------- | -------------------------------------------------- | ------------------------- |
+| Profitability   | Revenue, gross margin, EBITDA, net profit          | Review margin movement    |
+| Cost control    | Opex, payroll, cost-centre variance                | Request cost action       |
+| Cash            | Available cash, 13-week cash, runway               | Review liquidity          |
+| Working capital | DSO, DPO, DIO, CCC                                 | Assign improvement        |
+| Revenue quality | Billing accuracy, leakage, churn, deferred revenue | Initiate assurance review |
+| Credit          | Exposure, overdue AR, ECL, concentration           | Review credit limit       |
+| Forecast        | Forecast accuracy, variance, downside              | Approve revised forecast  |
+| Capital         | CapEx, project ROI, funding needs                  | Review investment         |
+| Risk            | High residual risks, stress-test breach            | Approve mitigation        |
+| Governance      | Filing, close, audit, control status               | Escalate unresolved items |
+
+CFO actions must be limited by the Delegation of Authority and entity scope. A CFO dashboard is not itself an authority to approve every payment or transaction.
+
+## **2.3 Controller / accounting dashboard**
+
+| Section              | KPI / view                                             |
+| -------------------- | ------------------------------------------------------ |
+| Close progress       | Tasks complete, overdue, blocked, unresolved           |
+| Journals             | Draft, pending, approved, posted, rejected             |
+| Reconciliations      | Complete, unmatched, unreconciled value                |
+| General ledger       | Unusual movements, suspense balances, control accounts |
+| AP                   | Unprocessed invoices, duplicate flags, payment holds   |
+| AR                   | Unallocated receipts, ageing, disputes                 |
+| Fixed assets         | Additions, disposals, depreciation exceptions          |
+| Intercompany         | Open balances, mismatch, overdue confirmations         |
+| Tax                  | Reconciliations, workpapers, pending review            |
+| Financial statements | Draft, validation failed, reviewed, approved           |
+| Audit                | Evidence requests, outstanding findings, remediation   |
+
+**Primary actions:** assign reconciliation, review journal, resolve exception, reopen close task with authority, generate trial balance, review statement validation.
+
+## **2.4 FP&A dashboard**
+
+- Approved annual budget.
+- Monthly actual versus budget.
+- Latest forecast versus plan.
+- Rolling forecast accuracy.
+- Revenue and margin by business line.
+- Workforce and payroll forecast.
+- Opex by cost centre.
+- CapEx forecast and actual.
+- Working capital assumptions.
+- Scenario comparison.
+- Forecast assumptions awaiting owner confirmation.
+- Model changes since previous approved forecast.
+
+The FP&A user must be able to open a variance and trace it to the account, business unit, cost centre, source data, assumption and model version.
+
+## **2.5 Treasury dashboard**
+
+[Solutions for CFOs | Real-Time Cash & Liquidity Insights](https://images.openai.com/static-rsc-4/-XJpfIpvvS2IGd_GHOxD3NQdkmHHBy44Lwl__qAWJfwjHqCKQQ7r4zBfdo2VMgYMqsymRNbd--wpx9gFM1RvLmNEG5CcZvdcN6uJaXIu4oM4r1ejEyaSkxh5BZhDnUukXEE--Yr-mi3VdM7LPAtZBBMiaYUsK2dLT1By1Tlx_vs?purpose=inline)
+
+[trovata.io](https://trovata.io/solutions/for-cfo/?utm_source=chatgpt.com)
+
+**Required widgets**
+
+1. Total cash.
+2. Available cash.
+3. Restricted cash.
+4. Cash by bank and entity.
+5. Daily cash movements.
+6. 13-week cash forecast.
+7. Actual versus forecast cash.
+8. Minimum cash threshold.
+9. Forecast reserve breach date.
+10. Funding gap.
+11. Debt and interest schedule.
+12. Covenant headroom.
+13. FX exposure.
+14. Cash concentration.
+15. Unreconciled bank transactions.
+
+**Critical interaction:** Selecting a forecast cash deficit must open the underlying inflows, outflows, expected collection dates, payroll, debt service, taxes, committed CapEx and assumptions. The user must be able to distinguish contractual cash movements from estimated cash movements.
+
+## **2.6 Revenue assurance and RevOps dashboard**
+
+The revenue assurance journey is:
+
+1
+
+**Contract**
+
+2
+
+**Pricing**
+
+3
+
+**Order / delivery**
+
+4
+
+**Usage / service confirmation**
+
+5
+
+**Billing**
+
+6
+
+**Revenue recognition**
+
+7
+
+**General ledger**
+
+8
+
+**Receivables**
+
+9
+
+**Collection**
+
+Required metrics:
+
+- Contracted value.
+- Delivered but not billed value.
+- Usage not billed.
+- Contract-to-invoice mismatch.
+- Pricing exceptions.
+- Billing accuracy.
+- Credit notes and reversals.
+- Revenue recognition exceptions.
+- Invoice-to-GL mismatch.
+- Unbilled revenue.
+- Deferred revenue.
+- Leakage identified.
+- Leakage confirmed.
+- Leakage recovered.
+- Renewal and churn exposure.
+
+Each leakage item should have an identifiable source, amount, cause, owner, confidence, status, financial treatment and recovery evidence. AI-detected leakage is a candidate exception until verified.
+
+## **2.7 AR, credit and collections dashboard**
+
+| Widget              | Definition / interaction                                             |
+| ------------------- | -------------------------------------------------------------------- |
+| Total receivables   | Gross open invoice balance                                           |
+| Overdue receivables | Amount past due date                                                 |
+| Ageing              | Not due; 1–30; 31–60; 61–90; 91–180; over 180 days                   |
+| DSO                 | Receivables-based calculation with methodology shown                 |
+| Collection forecast | Expected collections by date                                         |
+| Forecast accuracy   | Forecast versus actual receipts                                      |
+| Promise-to-pay      | Promises due, met and missed                                         |
+| Disputes            | Open value, age, owner and reason                                    |
+| Customer exposure   | Receivables plus unbilled/committed exposure, less eligible security |
+| Credit rating       | Approved internal risk band and confidence                           |
+| ECL                 | Expected credit loss under applicable policy                         |
+| Concentration       | Exposure by customer, sector and geography                           |
+
+The user must be able to drill down from portfolio to customer to invoice to receipt to reconciliation.
+
+## **2.8 Compliance dashboard**
+
+**Required cards**
+
+- Applicable obligations.
+- Due this week/month/quarter.
+- Completed.
+- Submitted.
+- Accepted/acknowledged by authority.
+- Pending evidence.
+- Pending reviewer approval.
+- Overdue.
+- Filing rejected or returned.
+- Regulatory changes requiring impact assessment.
+- High-risk compliance gaps.
+- External professional assignments.
+- Upcoming licence and registration renewals.
+
+A filing marked “submitted” must not be shown as “accepted” unless acceptance evidence has been received and verified.
+
+## **2.9 Consolidation dashboard**
+
+- Reporting entity coverage.
+- Entity submission status.
+- Trial balance completeness.
+- Accounting mapping exceptions.
+- Intercompany mismatches.
+- Currency translation status.
+- Consolidation adjustments.
+- Minority interests / non-controlling interests where applicable.
+- Consolidated statements status.
+- Group close progress.
+- Entity-level variance.
+- Late or stale reporting packs.
+
+## **2.10 Risk and financial stability dashboard**
+
+| Risk area       | Required measures                                         |
+| --------------- | --------------------------------------------------------- |
+| Liquidity       | Available cash, runway, reserve headroom, forecast breach |
+| Solvency        | Leverage, debt maturity, interest coverage, covenants     |
+| Profitability   | Margin deterioration, earnings volatility                 |
+| Revenue quality | Concentration, churn, unbilled exposure, disputes         |
+| Credit          | PD, LGD, EAD, ECL, overdue concentration                  |
+| Working capital | DSO, DPO, DIO, cash conversion cycle                      |
+| FX              | Currency exposure and sensitivity                         |
+| Interest rates  | Floating-rate exposure and sensitivity                    |
+| Operations      | Cost overrun, supply disruption, operational dependency   |
+| Compliance      | Regulatory exposure and unresolved obligations            |
+
+Risk cards must distinguish inherent risk, control effectiveness, residual risk, current exposure and potential future exposure.
+
+## **2.11 Workflow and stakeholder dashboard**
+
+- My tasks.
+- Tasks assigned to my team.
+- Submissions awaiting review.
+- Acknowledgements pending.
+- Approvals pending.
+- Overdue tasks.
+- Escalations.
+- Rework requested.
+- Average review turnaround.
+- Approval turnaround.
+- Evidence completeness.
+- Workflow completion rate.
+- Stakeholder response rate.
+- Cycle-on-cycle performance.
+
+The dashboard must not conflate acknowledgement, review, approval and closure.
+
+## **2.12 AI and agent performance dashboard**
+
+Detailed agent governance is covered in Section 5. The dashboard must expose task volume, successful completion, human interventions, exception rates, tool failures, model accuracy, action permissions, cost and audit completeness.
+
+# **3. Analytics and reporting specification**
+
+## **3.1 Analytics hub layout**
+
+[Financial Analytics Software With Insights | Workday SA](https://images.openai.com/static-rsc-4/2bQaeocWMp_8F6VTp859LH4_z-chw-50UetaFko0JbqVSvSd5X4tyMEhpbsNhq9yvW-a8XA0Akgp9ejQ0eYV7XW83csFIgyAd0LWJEuYCjM6QwefeONS2MsDfwm0DZIQxsn8_6BtF7zepkE6jn3Umr3UT4cVVlk2RpbvLoeDacg?purpose=inline)
+
+[workday.com](https://www.workday.com/en-za/products/financial-management/financial-analytics-reporting.html?utm_source=chatgpt.com)
+
+**Screen UX-47 — Analytics Hub**
+
+The analytics hub should provide:
+
+- Searchable report catalogue.
+- Saved reports and favourites.
+- Standard reports.
+- Role-based report recommendations.
+- Report builder.
+- Scheduled reports.
+- Export history.
+- Data lineage.
+- Report access controls.
+
+### **Report categories**
+
+1. Executive performance.
+2. Financial statements and management accounts.
+3. Budget and forecast.
+4. Revenue and RevOps.
+5. Customer credit and collections.
+6. Procurement and payables.
+7. Cash and treasury.
+8. Tax and statutory compliance.
+9. Corporate governance.
+10. Risk and internal controls.
+11. Audit and evidence.
+12. Workflow performance.
+13. AI and model governance.
+14. Group consolidation.
+15. Entity-level reporting.
+
+## **3.2 KPI dictionary**
+
+Every KPI must have a governed definition. A KPI dictionary entry should include:
+
+| Field                   | Description                                                |
+| ----------------------- | ---------------------------------------------------------- |
+| KPI ID                  | Unique identifier                                          |
+| KPI name                | Display name                                               |
+| Domain                  | Finance, accounting, tax, risk, operations, AI             |
+| Description             | Plain-language meaning                                     |
+| Formula                 | Machine-readable calculation specification                 |
+| Numerator / denominator | Where applicable                                           |
+| Unit                    | Currency, percentage, days, count, ratio                   |
+| Direction               | Higher favourable, lower favourable, target range, neutral |
+| Scope                   | Group, country, entity, BU, account, customer              |
+| Periodicity             | Daily, weekly, monthly, quarterly, annual                  |
+| Source                  | Authoritative data system(s)                               |
+| Exclusions              | Explicitly excluded records                                |
+| Currency method         | Conversion and rate date                                   |
+| Owner                   | Business definition owner                                  |
+| Approver                | Metric governance owner                                    |
+| Version                 | Formula version                                            |
+| Effective date          | From when definition applies                               |
+| Quality rules           | Reconciliation and completeness requirements               |
+
+## **3.3 Core financial KPI catalogue**
+
+| KPI                   | Suggested calculation                                                             | Important qualification                          |
+| --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Revenue growth        | (Current revenue − prior revenue) / prior revenue                                 | Comparable scope and currency                    |
+| Gross margin          | (Revenue − cost of revenue) / revenue                                             | Approved classification                          |
+| EBITDA margin         | EBITDA / revenue                                                                  | Approved EBITDA definition                       |
+| Operating margin      | Operating profit / revenue                                                        | Applicable accounting basis                      |
+| Net profit margin     | Net profit / revenue                                                              | After relevant taxes and items                   |
+| Current ratio         | Current assets / current liabilities                                              | Statement-date measure                           |
+| Quick ratio           | (Cash + eligible receivables + eligible liquid investments) / current liabilities | Define eligible components                       |
+| Net debt              | Interest-bearing debt − eligible cash                                             | Restricted cash separately treated               |
+| Interest coverage     | Defined operating earnings / interest expense                                     | Formula must be policy-controlled                |
+| Cash runway           | Available cash / average cash burn                                                | Burn period and negative/positive cash treatment |
+| DSO                   | Average trade receivables / credit sales × days                                   | Use consistent sales and receivable scope        |
+| DPO                   | Average trade payables / eligible purchases × days                                | Define purchases denominator                     |
+| DIO                   | Average inventory / cost of sales × days                                          | Inventory scope and period                       |
+| CCC                   | DIO + DSO − DPO                                                                   | Same period and compatible definitions           |
+| Budget variance       | Actual − budget                                                                   | Absolute and percentage                          |
+| Forecast accuracy     | Approved error measure between forecast and actual                                | Define MAPE/WAPE or other method                 |
+| Bad debt ratio        | Bad debt expense / defined credit revenue                                         | Distinguish expense from write-off               |
+| Collection efficiency | Actual collections / collectible amount                                           | Define collectible population                    |
+| Customer retention    | Retained customer cohort / opening cohort                                         | Cohort and treatment of new customers            |
+| Revenue leakage       | Confirmed recoverable revenue shortfall                                           | Candidate vs confirmed leakage                   |
+
+For zero or near-zero denominators, show “not meaningful” or the approved alternative calculation, not a misleading percentage.
+
+## **3.4 Data visualisation standards**
+
+| Data question                | Preferred visual                   |
+| ---------------------------- | ---------------------------------- |
+| Trend over time              | Line chart                         |
+| Composition                  | Stacked bar or treemap             |
+| Entity comparison            | Horizontal bar chart               |
+| Budget versus actual         | Variance bar / bullet chart        |
+| Cash forecast                | Line with confidence/range band    |
+| Ageing                       | Stacked columns                    |
+| Risk exposure                | Heatmap with accessible labels     |
+| Workflow completion          | Funnel or status distribution      |
+| Revenue leakage pipeline     | Stage funnel                       |
+| Forecast scenario comparison | Multi-line chart or scenario table |
+| Intercompany mismatch        | Entity matrix                      |
+| Reconciliation status        | Status table with value impact     |
+
+**Chart requirements**
+
+- Every chart has a title, unit, period and legend.
+- Hover is not the only way to access exact values.
+- A text/table alternative is available.
+- Negative values and zero values are clearly distinguished.
+- Stacked charts disclose the total and constituent values.
+- Do not truncate axes in ways that materially exaggerate movement.
+- Use consistent colour semantics across the product.
+- Colour must not be the sole indicator of status.
+- Confidence bands must be labelled as forecast ranges, not actual results.
+
+## **3.5 Report builder**
+
+**Screen UX-47A — Report Builder**
+
+**Illustrative report builder layout**
+
+**1. SELECT DATASET**
+
+Finance / General Ledger
+
+Selected
+
+**2. SELECT DIMENSIONS**
+
+Entity
+
+Period
+
+Account
+
+Cost centre
+
+**3. SELECT MEASURES**
+
+Actual
+
+Budget
+
+Variance
+
+**4. FILTER AND GROUP**
+
+Period = Current FY · Entity = Selected entities
+
+**5. OUTPUT**
+
+Table
+
+Chart
+
+Schedule
+
+Export
+
+Illustrative structure, not a final visual design.
+
+### **Builder behaviour**
+
+- Users select from governed datasets and measures.
+- Restricted fields are hidden or masked.
+- Formula creation is permission-controlled.
+- Derived metrics are versioned.
+- Report previews display row counts and source coverage.
+- Report definitions can be saved privately or shared according to permissions.
+- Scheduled reports must preserve the report version and recipient permissions.
+- Exporting sensitive data requires the relevant export permission and audit record.
+
+## **3.6 Drill-down and lineage**
+
+Use the same drill-down pattern throughout the product:
+
+1
+
+Group KPI
+
+2
+
+Country / entity
+
+3
+
+Business unit / cost centre
+
+4
+
+Account / customer / vendor / obligation
+
+5
+
+Transaction / invoice / journal / filing
+
+6
+
+Source document / approval / audit evidence
+
+At each step:
+
+- Keep the parent filter context.
+- Show the selected parent value.
+- Preserve permissions.
+- Show the source record identifier.
+- Offer a route back to the parent report.
+- Explain any difference caused by aggregation, currency translation, timing or accounting treatment.
+
+## **3.7 Report lifecycle**
+
+`DRAFT → VALIDATED → SAVED → SHARED / SCHEDULED → GENERATED → DISTRIBUTED → ARCHIVED`
+
+Additional statuses: `FAILED`, `PERMISSION_BLOCKED`, `DATA_STALE`, `CANCELLED`, `EXPIRED`.
+
+A generated report must retain:
+
+- Report definition and version.
+- Data as-of timestamp.
+- Filters.
+- Currency and exchange-rate basis.
+- Generation user or system identity.
+- Recipient list.
+- Export format.
+- Access classification.
+- Evidence or source references where applicable.
+
+# **4. AI assistant UX**
+
+## **4.1 AI interaction philosophy**
+
+AI should be an integrated finance and compliance assistant, not an unrestricted chat interface.
+
+It must operate on authorised organisation context, understand the active group/country/entity and financial period, and distinguish facts from inferences.
+
+The user should be able to use AI for:
+
+- Asking questions.
+- Analysing financial performance.
+- Preparing reports and reconciliations.
+- Identifying exceptions.
+- Forecasting and scenario analysis.
+- Drafting compliance workpapers.
+- Recommending corrective actions.
+- Executing specifically authorised low-risk tasks.
+- Tracking outcomes.
+
+AI must not replace statutory signatories, financial controllers, directors, auditors, authorised payment approvers or regulated professionals.
+
+## **4.2 AI Assistant screen UX-48**
+
+[capterra.ae](https://www.capterra.ae/software/1087108/Horizon?utm_source=chatgpt.com)
+
+### **Layout**
+
+| Area              | Behaviour                                   |
+| ----------------- | ------------------------------------------- |
+| Context header    | Group, country, entity, period and scenario |
+| Conversation      | User question and AI response               |
+| Context selector  | Switch permitted data scope                 |
+| Suggested prompts | Role-aware, permission-aware prompts        |
+| Evidence panel    | Sources, records, data dates                |
+| Analysis panel    | Calculations, assumptions, methodology      |
+| Action panel      | Proposed tasks and actions                  |
+| Approval panel    | Required human approvals                    |
+| History           | Prior conversations and saved analyses      |
+| Feedback          | Helpful, incorrect, incomplete, unsafe      |
+
+### **Modes**
+
+**Ask**
+
+Answer questions from authorised data and knowledge sources
+
+Read
+
+**Analyse**
+
+Investigate trends, variances, risk and financial performance
+
+Analyse
+
+**Prepare**
+
+Draft workpapers, journals, reports, forecasts and filings
+
+Prepare
+
+**Recommend**
+
+Suggest actions, controls, mitigations and scenarios
+
+Propose
+
+**Execute**
+
+Perform only policy-authorised actions, with approval gates
+
+Controlled
+
+The interface must show which mode is active and whether the response is informational, preparatory, recommendatory or action-taking.
+
+## **4.3 Response format**
+
+All material AI answers should use a consistent structure:
+
+1. **Answer / finding** — concise conclusion.
+2. **Scope** — group, country, entity and period analysed.
+3. **Evidence** — source records and data freshness.
+4. **Calculation** — formula and material assumptions.
+5. **Interpretation** — likely cause and limitations.
+6. **Impact** — financial, operational or compliance consequence.
+7. **Recommendation** — proposed next step.
+8. **Approval requirement** — who must authorise.
+9. **Action status** — not started, prepared, submitted, approved, executed or failed.
+
+Example:
+
+**AI finding: Cash reserve pressure**
+
+Needs review
+
+**Finding**
+
+Forecast available cash may fall below the entity's approved reserve threshold in a future forecast period.
+
+**Evidence**
+
+- 13-week cash forecast
+- Expected collections
+- Payroll and supplier payment schedule
+- Debt service schedule
+
+**Analysis**
+
+- Expected collection delay is a key sensitivity.
+- The forecast should be checked against recent customer payment behaviour.
+- Restricted cash must not be counted as available liquidity.
+
+**Suggested next action**
+
+Prepare a downside scenario and assign collection follow-up to the responsible AR owner.
+
+Illustrative AI output. No payment or cash movement has been initiated.
+
+Source-linked
+
+Assumptions shown
+
+Human review required
+
+## **4.4 AI action confirmation**
+
+For any action that changes records or triggers a workflow, show a preview:
+
+| Preview field    | Required behaviour                                        |
+| ---------------- | --------------------------------------------------------- |
+| Action           | Plain-language description                                |
+| Entity           | Exact legal entity                                        |
+| Target record    | Record ID and type                                        |
+| Current value    | Existing state                                            |
+| Proposed value   | New state                                                 |
+| Financial impact | Amount/currency if applicable                             |
+| Related records  | Dependencies and downstream impact                        |
+| Policy           | Applicable permission and approval rule                   |
+| Reversibility    | Reversible, compensating action required, or irreversible |
+| Approval         | Required approver(s)                                      |
+| Evidence         | Source and supporting documents                           |
+
+The final confirmation must be a separate explicit action. A conversation such as “please proceed” cannot bypass the system's approval workflow.
+
+# **5. Agent activity centre and governance UX**
+
+## **5.1 Agent activity centre UX-49**
+
+[Daniel Danek | Python Backend Engineer for AI Governance and Agent Systems](https://images.openai.com/static-rsc-4/jg-PS4MUoYLh70EGIvznbyg1YsfHOBeHzO--Uuidk6UQ34FVRIIWo0zvxtoufDgbG5KnSroDsYp5ieEZGt9MK4bdPYQLbSxbtMH6ljtQz0PhQj4jCdmW7vaURtUAr06CEplrtMx5ipWz9o09gC3ZEniXow2L34I8NhJf90PG3FY?purpose=inline)
+
+[danieloza.github.io](https://danieloza.github.io/daniel-danek-portfolio/?utm_source=chatgpt.com)
+
+**Purpose:** Provide operational oversight of all finance, accounting and compliance agents.
+
+### **Overview cards**
+
+- Active agents.
+- Tasks running.
+- Tasks completed.
+- Tasks awaiting human review.
+- Failed tasks.
+- Escalated tasks.
+- Tool execution failures.
+- Policy-blocked actions.
+- Average completion time.
+- AI task cost.
+- Open high-risk agent incidents.
+
+### **Agent directory**
+
+| Agent group           | Examples                                      | Main responsibility |
+| --------------------- | --------------------------------------------- | ------------------- |
+| Financial planning    | Budgeting, forecasting, scenario planning     | Plan and forecast   |
+| Accounting            | Journal, close, reconciliation, statements    | Accounting support  |
+| Revenue assurance     | Billing, contract, revenue verification       | Revenue integrity   |
+| Credit and collection | Credit evaluation, collection forecast, ECL   | Receivable risk     |
+| Treasury              | Cash forecasting, stress tests, liquidity     | Cash and funding    |
+| Compliance            | Obligation monitoring, filing preparation     | Compliance support  |
+| Risk                  | Risk register, trigger monitoring, mitigation | Risk oversight      |
+| Consolidation         | Intercompany, translation, group reporting    | Group reporting     |
+| Governance            | Audit, approvals, evidence, policy monitoring | Control integrity   |
+
+The 44-agent catalogue previously defined for the project should be accessible by ID, name, purpose, status, owner and permitted tools.
+
+## **5.2 Agent detail screen**
+
+Required fields:
+
+- Agent ID and name.
+- Description and objective.
+- Responsible business owner.
+- Technical owner.
+- Supported countries/entities.
+- Assigned tasks.
+- Active model/version.
+- Tool permissions.
+- Data sources.
+- Input/output schema.
+- Current autonomy level.
+- Approval requirements.
+- Success metrics.
+- Failure history.
+- Last validation date.
+- Last deployment date.
+- Next review date.
+- Current operational status.
+
+### **Agent status states**
+
+`DRAFT → TESTING → APPROVED → ACTIVE → PAUSED → SUSPENDED → RETIRED`
+
+Task-level states:
+
+`QUEUED → RUNNING → WAITING_FOR_DATA → WAITING_FOR_REVIEW → WAITING_FOR_APPROVAL → COMPLETED`
+
+Exceptions:
+
+`FAILED`, `RETRY_PENDING`, `POLICY_BLOCKED`, `ESCALATED`, `CANCELLED`, `EXPIRED`.
+
+## **5.3 Autonomy and permission display**
+
+| Level | UI label                     | Allowed behaviour                                               |
+| ----- | ---------------------------- | --------------------------------------------------------------- |
+| L0    | Observe                      | Read authorised data and monitor                                |
+| L1    | Recommend                    | Analyse and propose                                             |
+| L2    | Prepare                      | Create drafts and proposed records                              |
+| L3    | Controlled execution         | Execute approved, policy-permitted actions                      |
+| L4    | Prohibited material autonomy | No unrestricted material financial or statutory decision-making |
+
+Tool permissions should use the project control tiers:
+
+- P0 — Read.
+- P1 — Analyse.
+- P2 — Prepare/propose.
+- P3 — Execute subject to policy and required approvals.
+
+The agent UI must show both its maximum authorised capability and the capability granted to the specific task. A task cannot inherit broader permissions merely because its agent has access elsewhere.
+
+## **5.4 Agent task detail**
+
+Display:
+
+- Task ID.
+- Agent ID.
+- Initiating user or system event.
+- Entity and period.
+- Business objective.
+- Input records.
+- Data sources and timestamps.
+- Validation results.
+- Output.
+- Tool actions performed.
+- Approval state.
+- Exceptions.
+- Human interventions.
+- Completion or failure reason.
+- Reproducibility metadata.
+
+Show a concise action trace and decision summary. Do not expose hidden chain-of-thought or private internal reasoning.
+
+## **5.5 Agent governance screen UX-50**
+
+The model and policy governance screen must include:
+
+| Area            | Fields                                       |
+| --------------- | -------------------------------------------- |
+| Model registry  | Model ID, provider/type, version, purpose    |
+| Business owner  | Accountable function                         |
+| Technical owner | Responsible engineering team                 |
+| Data            | Input sources, sensitivity, scope, retention |
+| Methodology     | Calculation/prediction approach              |
+| Assumptions     | Documented and versioned                     |
+| Limitations     | Known constraints and prohibited use         |
+| Validation      | Test results, backtesting and review         |
+| Performance     | Accuracy, bias, drift, stability             |
+| Risk            | Business impact, model risk, security risk   |
+| Permissions     | Data and tool permissions                    |
+| Approval        | Governance approval and effective date       |
+| Monitoring      | Alerts, review cadence, failure conditions   |
+| Lifecycle       | Active, restricted, suspended or retired     |
+
+### **Model validation metrics**
+
+| Model/use case      | Metrics                                                    |
+| ------------------- | ---------------------------------------------------------- |
+| Revenue forecast    | WAPE, bias, forecast interval coverage                     |
+| Cash forecast       | Forecast error, timing error, reserve breach detection     |
+| Collection forecast | Calibration, precision/recall, amount/date error           |
+| Credit risk         | Discrimination, calibration, default capture               |
+| ECL                 | Forecast versus realised loss, segment calibration         |
+| Churn               | Precision, recall, calibration, lead time                  |
+| Anomaly detection   | False positives, false negatives, confirmed exception rate |
+| Scenario planning   | Stability, sensitivity, assumption traceability            |
+| Document extraction | Field-level accuracy, confidence, exception rate           |
+
+Model thresholds should be approved by model governance. The interface should not present one universal accuracy threshold for every model.
+
+## **5.6 Human oversight and override UX**
+
+When a human overrides an AI result, capture:
+
+- Original AI output.
+- Revised value or decision.
+- Reason for override.
+- Supporting evidence.
+- User identity.
+- Date/time.
+- Approval if required.
+- Downstream action.
+- Outcome after review.
+
+Repeated overrides for the same issue should create a model-review signal rather than being silently accepted.
+
+# **6. Notification and alert experience**
+
+## **6.1 Notification centre**
+
+Categories:
+
+1. Task and workflow.
+2. Review and acknowledgement.
+3. Approval.
+4. Payment.
+5. Compliance.
+6. Financial risk.
+7. Data quality.
+8. Integration.
+9. AI agent.
+10. Security and access.
+11. Corporate governance.
+12. Audit.
+
+### **Notification record**
+
+| Field            | Description                                    |
+| ---------------- | ---------------------------------------------- |
+| Notification ID  | Unique identifier                              |
+| Category         | Notification class                             |
+| Severity         | Informational, warning, critical               |
+| Entity           | Relevant entity                                |
+| Record reference | Task, payment, filing, risk or agent task      |
+| Recipient        | User/team                                      |
+| Created at       | Timestamp                                      |
+| Due date         | If applicable                                  |
+| Message          | Short actionable description                   |
+| Action           | Deep link to relevant screen                   |
+| Delivery         | In-app, email, push or other permitted channel |
+| Status           | Unread, read, actioned, expired                |
+| Escalation       | Escalation state                               |
+
+## **6.2 Alert severity**
+
+| Severity      | Example                                         | UX response                                 |
+| ------------- | ----------------------------------------------- | ------------------------------------------- |
+| Informational | Routine workflow update                         | Notification centre                         |
+| Warning       | Forecast variance approaching threshold         | Dashboard alert and task                    |
+| High          | Material payment exception                      | Direct notification and owner assignment    |
+| Critical      | Imminent reserve breach or statutory escalation | Immediate notification and escalation route |
+
+Do not create alerts for every small fluctuation. Use configurable thresholds, persistence rules, materiality and suppression of duplicate alerts.
+
+**Critical alerts must not be silently suppressed by notification grouping.**
+
+## **6.3 Alert action pattern**
+
+Every actionable alert should support:
+
+- Open affected record.
+- Assign owner.
+- Acknowledge receipt.
+- Request review.
+- Initiate an approved workflow.
+- Escalate.
+- Mark resolved with evidence.
+
+Acknowledge receipt is not equivalent to accepting the underlying risk or approving the proposed action.
+
+# **7. Design system handoff**
+
+## **7.1 Visual design principles**
+
+- Professional enterprise finance aesthetic.
+- Neutral backgrounds and restrained colour.
+- High information density without clutter.
+- Consistent alignment and spacing.
+- Strong typographic hierarchy.
+- Readable numeric values.
+- Status colour only where it communicates meaningful state.
+- Avoid excessive cards and decorative charts.
+- Make tables, forms and evidence views first-class components.
+- Optimise common actions for speed and low cognitive load.
+
+## **7.2 Colour semantics**
+
+| Semantic token  | Usage                                            |
+| --------------- | ------------------------------------------------ |
+| Neutral         | Default information and inactive states          |
+| Blue / primary  | Navigation, primary actions and selected context |
+| Green / success | Verified, completed, favourable                  |
+| Amber / warning | Needs attention, approaching threshold           |
+| Red / danger    | Critical, failed, overdue, adverse               |
+| Purple / AI     | AI-generated or AI-assisted content              |
+| Grey / disabled | Unavailable, inactive, archived                  |
+
+Colour is never the only status indicator. Include text labels, icons and accessible contrast.
+
+## **7.3 Typography**
+
+Recommended hierarchy:
+
+| Token      | Usage                                |
+| ---------- | ------------------------------------ |
+| Display    | Page headline, key financial metric  |
+| Heading 1  | Primary page heading                 |
+| Heading 2  | Major page section                   |
+| Heading 3  | Panel and card headings              |
+| Body       | Standard explanatory text            |
+| Body small | Table supporting text                |
+| Caption    | Source, date, status explanation     |
+| Numeric    | Monetary values, percentages, ratios |
+
+Use tabular numerals for aligned financial tables and KPI values.
+
+## **7.4 Spacing and layout**
+
+Use a consistent 4-point base spacing scale.
+
+- Dense tables: compact row heights with sufficient click targets.
+- Forms: clear grouping and one logical subject per section.
+- Dashboards: consistent grid.
+- Side panels: contextual details and evidence.
+- Full-page views: complex workflows, model configuration and financial statements.
+- Modal dialogs: confirmations and short, focused decisions only.
+
+Do not use a modal for an extensive approval or complex multi-step form.
+
+## **7.5 Component library**
+
+The following components should be designed and maintained centrally.
+
+| Component ID | Component                   | Required variants                         |
+| ------------ | --------------------------- | ----------------------------------------- |
+| DS-001       | Entity selector             | Group, country, entity, multi-entity      |
+| DS-002       | Financial period selector   | FY, month, quarter, custom                |
+| DS-003       | Currency selector           | Entity, reporting, transaction            |
+| DS-004       | PCF switcher                | Plan, Current, Forecast                   |
+| DS-005       | KPI card                    | Standard, variance, risk, trend           |
+| DS-006       | Data table                  | Standard, grouped, editable, selectable   |
+| DS-007       | Variance indicator          | Favourable, adverse, neutral              |
+| DS-008       | Status indicator            | Draft, pending, approved, overdue, closed |
+| DS-009       | Risk indicator              | Inherent, residual, severity              |
+| DS-010       | Evidence panel              | Source, file, approval, verification      |
+| DS-011       | File uploader               | Single, bulk, drag-and-drop               |
+| DS-012       | Approval timeline           | Sequential, parallel, conditional         |
+| DS-013       | Audit history               | Field change, approval, access, action    |
+| DS-014       | Task card                   | Assigned, overdue, blocked, escalated     |
+| DS-015       | Workflow tracker            | Definition, instance, task                |
+| DS-016       | Acknowledgement control     | Received, reviewed, aware, no objection   |
+| DS-017       | Exception panel             | Validation, data, policy, integration     |
+| DS-018       | Reconciliation panel        | Matched, unmatched, partially matched     |
+| DS-019       | AI recommendation card      | Finding, source, impact, action           |
+| DS-020       | Source and confidence badge | Verified, provisional, stale, estimated   |
+| DS-021       | Approval preview            | Before/after, impact, policy              |
+| DS-022       | Empty state                 | New, no results, no access                |
+| DS-023       | Notification item           | Category, severity, action                |
+| DS-024       | Search interface            | Global, scoped, recent                    |
+| DS-025       | Document viewer             | Preview, version, metadata                |
+| DS-026       | Timeline                    | Events, comments, approvals               |
+| DS-027       | Filter bar                  | Basic, advanced, saved                    |
+| DS-028       | Chart container             | Trend, composition, comparison            |
+| DS-029       | Scenario comparison         | Base, upside, downside, custom            |
+| DS-030       | Data quality banner         | Stale, incomplete, unreconciled           |
+
+## **7.6 Table design standards**
+
+Financial tables should support:
+
+- Frozen key columns.
+- Column sorting.
+- Search within rows.
+- Filtering.
+- Pagination or virtual scrolling.
+- Grouping and subtotals.
+- Column selection.
+- Saved views.
+- CSV/XLSX export subject to permissions.
+- Row-level drill-down.
+- Bulk action with confirmation.
+- Clear distinction between editable and read-only fields.
+- Visible currency and unit.
+- Negative-value formatting.
+- Totals that reconcile to the filtered data.
+- Accessible keyboard navigation.
+
+Bulk actions must show the number of affected records and the consequences before execution.
+
+## **7.7 Form design standards**
+
+- Label every field.
+- Show required and optional status.
+- Explain why sensitive information is requested.
+- Use conditional fields.
+- Prefill only from authorised sources.
+- Display source and last-updated date for prefilled data.
+- Validate inline where appropriate.
+- Preserve valid input when validation fails.
+- Allow save as draft for noncritical incomplete forms.
+- Show dependent fields when a controlling answer changes.
+- Warn before discarding unsaved work.
+- Provide field-level and summary-level error messages.
+
+## **7.8 Iconography and terminology**
+
+Use consistent icon meanings throughout the platform. Do not use the same icon for materially different states.
+
+Avoid ambiguous labels such as:
+
+- “Done” where a workflow is only submitted.
+- “Approved” where it has only been acknowledged.
+- “Paid” where a bank instruction has only been submitted.
+- “Filed” where the filing has only been prepared.
+- “Verified” where only a user declaration exists.
+
+# **8. Responsive design and device-specific behaviour**
+
+## **8.1 Desktop**
+
+[Sage Intacct Review 2026: Pricing, Features, Pros & Cons | Finlytic](https://images.openai.com/static-rsc-4/BvzB-09b_OD91Q2-o2TST8judSPvFWqBGWZYdDiUy2Zebr371s-uBmDBdu-h4oYydeahLJMjdcD80h2iUPgenX0K0I9ZfX8eqrr_pbjnIh2_SYSlmdROFH4XtPPsIddJmBg2WBfpVhNwEvsZMBfOP_-lj0BG2tdi4vzzs-LH9Tc?purpose=inline)
+
+[finlytic.uk](https://www.finlytic.uk/comparisons/sage-intacct-review-2026-pricing-features-pros-cons?utm_source=chatgpt.com)
+
+Desktop is the primary environment for:
+
+- Financial modelling.
+- Consolidation.
+- General ledger.
+- Month-end close.
+- Large reconciliations.
+- Detailed compliance.
+- Workflow design.
+- Report builder.
+- Model governance.
+- Bulk imports and mappings.
+
+Recommended layout:
+
+- Persistent left navigation.
+- Context header.
+- Main content canvas.
+- Optional right contextual panel.
+- Tables with controlled horizontal scrolling.
+- Persistent filters for analytics screens.
+
+## **8.2 Tablet**
+
+[Finance Admin Dashboard by Atiqur Rahman ✪‌ for ILmix Studio on Dribbble](https://images.openai.com/static-rsc-4/VDPHZTh4DoW1BwuAacFPCCl6-5VFOGZFyA4jeopKI_sqL46El0p5SAYK-qcZiK15AbMobLguXl8jVF1JMn4u-0L9eA-bZOa_2g95TD0vWx3qcBzsY0LB1sNoMfevrnckYV5hdO_m3aj0q3F2mMUdCvzFaHA848otqea0QOUd0PM?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27113121-Finance-Admin-Dashboard?utm_source=chatgpt.com)
+
+Tablet must support:
+
+- Dashboard review.
+- Task completion.
+- Evidence viewing.
+- Approvals.
+- Acknowledgements.
+- Basic reporting.
+- Exception investigation.
+
+Navigation may collapse into a drawer. Tables should retain key fields and allow row expansion rather than shrinking all columns beyond readability.
+
+## **8.3 Mobile**
+
+[Approval Manager App by Michał Dorosz on Dribbble](https://images.openai.com/static-rsc-4/SArx96030u8ldzMRNEgrD1bV4q7rXoNdrriw2Sc5dKCyXPkmd94WZawruFxxw0yuwjCChtmqPToayHqlMtspE7nH8czYq7tdbOLLAvmTObML1sAwabGmNEIMYVlG_V5vn7V11Xe9a9VdSuJo16WnvHcnzSOjjGuYdwrC_xu2wI4?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/6834304-Approval-Manager-App?utm_source=chatgpt.com)
+
+Mobile must prioritise:
+
+1. Home summary.
+2. My Work.
+3. Task details.
+4. Evidence upload.
+5. Review and acknowledgement.
+6. Payment approval.
+7. Critical notifications.
+8. Compliance reminders.
+9. AI summaries.
+10. Risk escalation.
+
+### **Mobile approval requirements**
+
+An approver must be able to see:
+
+- Entity.
+- Beneficiary.
+- Bank account details (masked, with authorised reveal).
+- Amount and currency.
+- Payment purpose.
+- Invoice/contract/PO reference.
+- Budget and cost centre.
+- Duplicate check.
+- Vendor verification.
+- Bank-detail change alert.
+- Prior approvals.
+- Supporting evidence.
+- Approval policy.
+- Material exceptions.
+
+Do not reduce payment approval to a single Approve button without material transaction information.
+
+### **Mobile interaction rules**
+
+- Large touch targets.
+- No hover-only actions.
+- Persistent save/submit status.
+- Camera/document upload.
+- Biometric authentication where supported by platform security.
+- Safe session expiry.
+- Confirmation for irreversible actions.
+- Accessible tables through row expansion or structured detail view.
+- No sensitive values exposed in notification previews by default.
+
+## **8.4 Responsive breakpoint strategy**
+
+Exact breakpoint values should be confirmed in design-system implementation, but the initial design system should cover:
+
+| Layout          | Approximate viewport | Behaviour                                   |
+| --------------- | -------------------- | ------------------------------------------- |
+| Compact mobile  | Below 480 px         | Single column                               |
+| Standard mobile | 480–767 px           | Single column, expandable sections          |
+| Tablet          | 768–1023 px          | Two-column where practical                  |
+| Desktop         | 1024–1439 px         | Full navigation and standard dashboard      |
+| Wide desktop    | 1440 px+             | Expanded data density and multi-panel views |
+
+The application must be usable at zoomed display sizes and not depend on a specific monitor resolution.
+
+# **9. Accessibility and inclusive design**
+
+## **9.1 Accessibility target**
+
+Adopt WCAG 2.2 AA as the design and testing target, with applicable local legal requirements reviewed separately.
+
+### **Accessibility requirements**
+
+| Area           | Requirement                                              |
+| -------------- | -------------------------------------------------------- |
+| Keyboard       | All functions accessible without a mouse                 |
+| Focus          | Visible focus indicator and logical order                |
+| Screen readers | Correct labels, roles and state announcements            |
+| Contrast       | Sufficient text and control contrast                     |
+| Colour         | Status not communicated by colour alone                  |
+| Zoom           | Content remains usable at 200% zoom                      |
+| Reflow         | No unnecessary horizontal scrolling for ordinary content |
+| Tables         | Accessible headers, labels and relationships             |
+| Forms          | Explicit labels and actionable errors                    |
+| Charts         | Text summary and accessible data alternative             |
+| Motion         | Respect reduced-motion preference                        |
+| Timing         | Warn before session expiry and preserve safe work        |
+| Language       | Correct language metadata and understandable labels      |
+| Authentication | Accessible alternatives to complex interaction tests     |
+
+## **9.2 Financial accessibility**
+
+Special care is required for financial data:
+
+- Align values consistently.
+- Label negative values with text or clear notation, not colour alone.
+- Show currency codes.
+- Distinguish zero, blank, unavailable and not applicable.
+- Provide accessible totals and table headings.
+- Explain percentages and ratios.
+- Make exact chart values available without hover.
+
+## **9.3 Error messages**
+
+An error must tell the user:
+
+1. What happened.
+2. Which field or record is affected.
+3. Why the action cannot continue.
+4. How to resolve it.
+5. Whether the entered data has been retained.
+6. Who to contact if the issue cannot be resolved.
+
+Avoid generic messages such as “Something went wrong” where a more specific safe explanation is available.
+
+# **10. Security, permissions and privacy UX**
+
+## **10.1 Security model reflected in the interface**
+
+Access must be determined by the intersection of:
+
+- User identity.
+- Role.
+- Group/country/entity scope.
+- Functional permission.
+- Record-level access.
+- Data classification.
+- Approval authority.
+- Segregation-of-duties restrictions.
+- Applicable legal or contractual restrictions.
+
+A user having access to one subsidiary does not imply access to all subsidiaries.
+
+## **10.2 Permission-aware interface behaviour**
+
+| Situation                 | UI behaviour                                                     |
+| ------------------------- | ---------------------------------------------------------------- |
+| No permission             | Hide unavailable actions or show an appropriate restricted state |
+| Read-only access          | Show values but disable edits                                    |
+| Approval authority absent | Show review options, not approval                                |
+| Entity restricted         | Exclude from selector and search results                         |
+| Sensitive data restricted | Mask or withhold values                                          |
+| Export restricted         | Disable export and explain permission requirement                |
+| Permission pending        | Show request/access status                                       |
+| Permission revoked        | End access and invalidate relevant sessions as required          |
+
+Do not disclose the existence or details of sensitive records to unauthorised users through error messages, search results, notifications or exports.
+
+## **10.3 Sensitive data handling**
+
+The UI must support classifications such as:
+
+- Public.
+- Internal.
+- Confidential.
+- Restricted.
+- Highly restricted.
+
+Examples of restricted information include:
+
+- Bank account details.
+- Personal identification documents.
+- Payroll and employee data.
+- Beneficial ownership and identity records.
+- Board materials.
+- Credit assessments.
+- Tax workpapers.
+- Privileged legal communications.
+- Security credentials and authentication information.
+
+### **Required controls**
+
+- Mask sensitive values by default.
+- Require authorised reveal.
+- Record reveal events where policy requires.
+- Restrict bulk export.
+- Provide secure document sharing.
+- Prevent unauthorised external sharing.
+- Apply retention and legal hold policies.
+- Show access classification and handling instructions.
+- Prevent confidential data from being placed into unapproved AI contexts.
+
+## **10.4 Session and authentication UX**
+
+- MFA support.
+- Session timeout warning.
+- Secure session expiry.
+- Reauthentication for sensitive operations where required.
+- Device/session management.
+- Password reset and account recovery.
+- Login anomaly notifications.
+- Secure invitation and account activation.
+- Role and access-change notifications.
+
+## **10.5 Audit and access logs**
+
+The UI should expose authorised audit records for:
+
+- Login and session events.
+- Data views/reveals where required.
+- Create, edit and delete attempts.
+- Record version changes.
+- Approval and rejection.
+- Payment initiation and execution.
+- Bank account changes.
+- Document upload/download.
+- Export and sharing.
+- Agent tool execution.
+- Permission changes.
+- Configuration changes.
+- Workflow activation and versioning.
+
+Audit records should be tamper-evident and retained under the applicable policy. The user interface must not offer ordinary editing or deletion of audit history.
+
+# **11. Error, empty, loading and exception-state catalogue**
+
+A comprehensive UX handoff must define more than the ideal success path.
+
+## **11.1 Universal UI states**
+
+| State               | Display                           | Required action                      |
+| ------------------- | --------------------------------- | ------------------------------------ |
+| Empty               | No records or first-use guidance  | Create, connect or import            |
+| Loading             | Progress indication               | Wait; prevent duplicate submission   |
+| Partial             | Some data loaded                  | Show missing sections and scope      |
+| Stale               | Data older than expected          | Show last refresh and refresh action |
+| Incomplete          | Required data missing             | Identify missing items               |
+| Unverified          | Source or assertion not validated | Request verification                 |
+| Unreconciled        | Source values not matched         | Open reconciliation                  |
+| Permission denied   | Restricted content                | Explain safe next step               |
+| Validation error    | Field or record issue             | Correct input                        |
+| Conflict            | Concurrent update                 | Compare versions and resolve         |
+| Integration failure | External connection failed        | Retry safely or escalate             |
+| Pending approval    | Waiting for authority             | Show approver and status             |
+| Expired             | Time-bound action expired         | Renew or recreate                    |
+| Locked              | Period/record locked              | Request authorised reopening         |
+| Archived            | Historical record                 | Read-only view                       |
+| Cancelled           | Process cancelled                 | Show cancellation reason             |
+| Unknown             | External result not confirmed     | Reconcile status before retry        |
+
+## **11.2 Finance-specific exceptions**
+
+| Exception                  | Required UX                                             |
+| -------------------------- | ------------------------------------------------------- |
+| Duplicate invoice          | Block or route for review with duplicate reference      |
+| Duplicate payment          | Block execution and show matched payment                |
+| Insufficient budget        | Show budget shortfall and permitted exception route     |
+| Bank details changed       | Hold payment pending independent verification           |
+| Bank status unknown        | Do not claim success or failure; reconcile before retry |
+| Partial settlement         | Show paid and outstanding amounts                       |
+| Returned payment           | Reopen outstanding balance and record return            |
+| Unmatched bank transaction | Create reconciliation exception                         |
+| Unbalanced journal         | Prevent posting                                         |
+| Period closed              | Require authorised reopening or next-period treatment   |
+| Currency mismatch          | Display transaction and functional currency             |
+| Exchange-rate missing      | Block or route according to policy                      |
+| Forecast incomplete        | Mark provisional and identify missing assumptions       |
+| Cash restricted            | Exclude from available cash where appropriate           |
+| Intercompany mismatch      | Show counterpart entity and difference                  |
+| ECL model missing inputs   | Lower confidence and route for review                   |
+
+## **11.3 Compliance-specific exceptions**
+
+| Exception                  | Required UX                                               |
+| -------------------------- | --------------------------------------------------------- |
+| Applicability unknown      | Mark pending legal/subject-matter assessment              |
+| Rule source outdated       | Flag rule review and source date                          |
+| Filing draft               | Never show as submitted                                   |
+| Submitted, no receipt      | Mark submission status unconfirmed                        |
+| Filing rejected            | Create corrective task and deadline                       |
+| Missing evidence           | Block final review where required                         |
+| Signatory unavailable      | Route to authorised alternate if policy allows            |
+| Obligation overdue         | Escalate to assigned owner                                |
+| Licence nearing expiry     | Trigger renewal workflow                                  |
+| Regulatory rule conflict   | Flag for legal/compliance resolution                      |
+| Entity closed/deregistered | Apply controlled status and assess continuing obligations |
+
+## **11.4 AI-specific exceptions**
+
+- Missing or inaccessible source data.
+- Low-confidence extraction.
+- Conflicting source records.
+- Model unavailable.
+- Model outside validated scope.
+- Prediction drift.
+- Unsupported jurisdiction.
+- Tool permission denied.
+- Human approval not received.
+- Approval version invalidated.
+- Execution result unknown.
+- Duplicate task or event.
+- Unsafe or prohibited action request.
+- Model output rejected by business validation.
+- Agent retry exhausted.
+- Agent escalation required.
+
+AI must clearly identify when it cannot complete a task and must not fabricate completion, approvals, data or evidence.
+
+## **11.5 Safe retry and recovery**
+
+A retry must be governed by operation type.
+
+- Read operations can generally be retried safely, subject to rate limits and access.
+- Draft preparation can be retried if idempotent.
+- Payment execution must never be blindly retried when bank status is unknown.
+- Filing submission must be checked for prior submission before retry.
+- Journal posting must be checked for existing posting and idempotency key.
+- External webhook ingestion must deduplicate event identifiers.
+- Failed approvals must not be silently recreated as approved.
+
+# **12. UX content, terminology and communication standards**
+
+## **12.1 Approved terminology**
+
+| Concept                | Preferred label            |
+| ---------------------- | -------------------------- |
+| Plan                   | Approved Plan / Draft Plan |
+| Current                | Actual / Current Position  |
+| Forecast               | Forecast / Projection      |
+| Submitted              | Submitted                  |
+| Acknowledged           | Acknowledged               |
+| Reviewed               | Reviewed                   |
+| Approved               | Approved                   |
+| Executed               | Executed                   |
+| Settled                | Settled                    |
+| Reconciled             | Reconciled                 |
+| Closed                 | Closed                     |
+| AI output              | AI-generated / AI-assisted |
+| Unverified information | Unverified                 |
+| Estimate               | Estimated                  |
+| Rule not determined    | Applicability pending      |
+
+## **12.2 Standard microcopy patterns**
+
+**Before a controlled change**
+
+> This change may affect related records, workflows or reporting. Review the proposed changes and required approvals before continuing.
+
+**When a filing has been submitted but acceptance is pending**
+
+> Submission has been recorded. Acceptance by the relevant authority has not yet been confirmed.
+
+**When bank status is unknown**
+
+> The bank has not yet confirmed the final status. Do not submit the payment again until the transaction has been checked.
+
+**When an AI forecast is provisional**
+
+> This forecast is based on the available data and assumptions shown. It is not an approved plan or actual result.
+
+**When a user cannot access a record**
+
+> You do not have permission to view this information. Contact your organisation administrator if access is required.
+
+# **13. QA and acceptance criteria**
+
+## **13.1 Testing layers**
+
+| Layer                 | Scope                                               |
+| --------------------- | --------------------------------------------------- |
+| Component testing     | Buttons, forms, tables, filters, status components  |
+| Screen testing        | Individual screens and validation                   |
+| Journey testing       | Complete user workflows                             |
+| Role testing          | Permission and authority behaviour                  |
+| Integration testing   | ERP, CRM, banks, tax systems, identity              |
+| Data testing          | Accuracy, reconciliation, lineage, currency         |
+| AI testing            | Output quality, permissions, tool execution, safety |
+| Accessibility testing | WCAG, keyboard, screen readers                      |
+| Responsive testing    | Mobile, tablet, desktop                             |
+| Security testing      | Access, session, data exposure, export              |
+| Performance testing   | Query, report and workflow latency                  |
+| Recovery testing      | Failures, retries, unknown external status          |
+| Regression testing    | Previously working functionality                    |
+| UAT                   | Business owner and finance/compliance sign-off      |
+
+## **13.2 Core acceptance criteria**
+
+### **A. Onboarding and organisation**
+
+- User can create or join an organisation.
+- Essential onboarding can be completed without unnecessary legal or financial detail.
+- User can save and resume setup.
+- Entity and country context is visible.
+- Legal form and operating country are separate.
+- Multi-entity hierarchy can be created.
+- Duplicate entities are detected.
+- Formal records retain original versions.
+- Applicability is not inferred solely from revenue or staff bands.
+- Setup completion identifies outstanding tasks and missing evidence.
+
+### **B. Permissions and security**
+
+- Group, country and entity access are independently configurable.
+- Users cannot see unauthorised entity data.
+- Search results are permission-filtered.
+- Sensitive information is masked by default.
+- Reveal and export actions are governed.
+- Approval authority is distinct from ordinary edit permission.
+- Segregation-of-duties conflicts are detected.
+- Permission changes are audited.
+- Revoked access cannot continue through stale sessions beyond permitted controls.
+
+### **C. Plan–Current–Forecast**
+
+- Approved plan is versioned.
+- Draft plan is not treated as approved.
+- Actual values have source and as-of date.
+- Forecast values are distinct from actuals.
+- Forecast assumptions and model version are retained.
+- Variance uses the correct baseline.
+- Zero-baseline cases do not create misleading percentage variance.
+- Corrections retain the original value and history.
+
+### **D. Dashboards and analytics**
+
+- Dashboard filters update all relevant components.
+- KPI definitions are consistent across screens.
+- KPI cards show period and as-of date.
+- Stale or missing values are not displayed as zero.
+- Currency conversion methodology is visible.
+- Drill-down reaches underlying authorised records.
+- Exports preserve filter context and timestamp.
+- Restricted records are excluded from unauthorised aggregates where required.
+- Chart data has an accessible alternative.
+- Forecasts are visually distinguished from actuals.
+
+### **E. Finance and accounting**
+
+- Journal balancing is enforced.
+- Approval is required where policy mandates.
+- Period locks are respected.
+- Bank reconciliation status is explicit.
+- Duplicate invoice and payment checks operate.
+- Unknown bank status is not automatically retried.
+- Partial settlements are handled.
+- Intercompany differences are traceable.
+- Financial statement validation errors prevent final approval.
+- Audit evidence is linked to relevant transactions.
+
+### **F. Payments and approvals**
+
+- Payment route is derived from approved DoA.
+- Payment version is locked for approval.
+- Material changes invalidate affected approvals.
+- Initiator and approver separation is enforced.
+- Bank detail changes trigger independent verification.
+- External approval evidence is authenticated and checked.
+- Settlement does not imply internal approval.
+- Execution result is reconciled.
+- Returned and partially settled payments are represented correctly.
+- Emergency exception and retrospective review are recorded where permitted.
+
+### **G. Compliance**
+
+- Obligation applicability is traceable to a rule and effective date.
+- Legal and statutory obligations are separated from management tasks.
+- Due dates respect jurisdictional calendars.
+- Draft, submitted, accepted and rejected statuses are distinct.
+- Signatory requirements are enforced.
+- Filing evidence is retained.
+- Regulatory change creates an impact assessment workflow.
+- Overdue obligations are escalated.
+- Superseded rules remain historically traceable.
+
+### **H. Workflow and stakeholders**
+
+- Workflow definition is versioned.
+- Existing workflow instances retain their original version unless migrated under control.
+- Multiple stakeholders can submit independently.
+- One delayed task does not block unrelated tasks.
+- Acknowledgement is distinct from approval.
+- Review and rework history is preserved.
+- Escalation follows configured policy.
+- Closure requires defined dependencies.
+- Reminders and due dates use the correct timezone.
+- Workflow completion can be audited.
+
+### **I. AI and agents**
+
+- AI identifies the active entity and period.
+- AI uses only authorised data.
+- Sources and data dates are displayed.
+- AI-generated values are distinguished from verified actuals.
+- AI recommendations include assumptions and limitations.
+- AI cannot bypass human approval.
+- Agent tool calls respect permission tiers.
+- Duplicate tasks and events are controlled.
+- Material actions require preview and confirmation.
+- Human overrides are logged.
+- Failed or uncertain actions are not reported as successful.
+- Agent performance and model versions are traceable.
+
+### **J. Accessibility and responsive behaviour**
+
+- Keyboard navigation works across all core workflows.
+- Screen-reader labels are provided.
+- Status is not conveyed by colour alone.
+- Text contrast meets the adopted target.
+- Forms expose understandable validation errors.
+- Charts have accessible data alternatives.
+- Mobile approval exposes material transaction details.
+- Touch targets are usable.
+- Zoom and reflow do not hide essential information.
+- Session expiry does not silently discard work.
+
+# **14. High-priority end-to-end UAT scenarios**
+
+The following scenarios should be executed as complete business journeys, not isolated screen tests.
+
+| Test ID | Scenario                                | Expected outcome                                 |
+| ------- | --------------------------------------- | ------------------------------------------------ |
+| UAT-001 | Create organisation and first entity    | Correct hierarchy and minimum setup              |
+| UAT-002 | Add second country and entity           | Independent country/entity configuration         |
+| UAT-003 | Invite finance manager and approver     | Correct scope and permissions                    |
+| UAT-004 | Submit monthly finance information      | Submission, review and acknowledgement separated |
+| UAT-005 | Update approved budget                  | New version and approval route                   |
+| UAT-006 | Import bank transactions                | Dedupe and reconciliation workflow               |
+| UAT-007 | Ingest supplier invoice                 | Validation, duplicate check and routing          |
+| UAT-008 | Initiate supplier payment               | DoA-based approval and execution control         |
+| UAT-009 | Change beneficiary bank details         | Payment hold and independent verification        |
+| UAT-010 | Bank status becomes unknown             | No blind retry; status investigation             |
+| UAT-011 | Payment is partially settled            | Correct outstanding balance                      |
+| UAT-012 | Close accounting period                 | Close checklist and validation                   |
+| UAT-013 | Identify revenue leakage                | Candidate exception, evidence, confirmation      |
+| UAT-014 | Customer credit deterioration           | Credit review and authorised limit workflow      |
+| UAT-015 | Forecast cash reserve breach            | Stress scenario and escalation                   |
+| UAT-016 | Compliance filing submitted             | Submitted, acceptance pending                    |
+| UAT-017 | Filing rejected                         | Corrective workflow and deadline                 |
+| UAT-018 | Regulatory rule changes                 | Impact assessment and obligation update          |
+| UAT-019 | Consolidate multiple entities           | Intercompany and FX exceptions surfaced          |
+| UAT-020 | AI drafts a journal                     | Draft only until approved and posted             |
+| UAT-021 | AI attempts unauthorised payment        | Action blocked and logged                        |
+| UAT-022 | AI model produces low-confidence result | Human review and uncertainty shown               |
+| UAT-023 | User loses entity access                | Data hidden and access revoked                   |
+| UAT-024 | Export restricted report                | Export blocked and logged                        |
+| UAT-025 | Workflow definition changes mid-cycle   | Existing instance version preserved              |
+| UAT-026 | Concurrent edit of formal record        | Conflict resolution and version history          |
+| UAT-027 | Repeated AI overrides                   | Model-review signal created                      |
+| UAT-028 | Mobile payment approval                 | Complete material information displayed          |
+| UAT-029 | Dashboard contains stale source         | Staleness shown, not represented as current      |
+| UAT-030 | Audit evidence request                  | Evidence trace and export permission enforced    |
+
+# **15. UX design handoff deliverables**
+
+The following artefacts should be supplied by the design team before engineering sign-off.
+
+## **15.1 Figma / design source**
+
+- Page and file organisation.
+- Design tokens.
+- Component library.
+- Desktop layouts.
+- Tablet layouts.
+- Mobile layouts.
+- High-fidelity screen designs.
+- Interaction prototypes.
+- Design variants and component states.
+- Redlines and spacing specifications.
+- Icon and illustration sources.
+- Typography and colour specifications.
+
+## **15.2 Screen specification**
+
+Every screen should have a design and implementation record containing:
+
+| Field            | Required content                             |
+| ---------------- | -------------------------------------------- |
+| Screen ID        | Stable identifier                            |
+| Screen name      | User-facing screen name                      |
+| Objective        | Why this screen exists                       |
+| Persona          | Intended users                               |
+| Entry points     | How user arrives                             |
+| Exit points      | Where user can go next                       |
+| Context          | Group, country, entity, period               |
+| Components       | Controls and visual elements                 |
+| Data             | Fields, source, refresh and relationships    |
+| Actions          | User actions and system responses            |
+| Permissions      | Read, create, edit, approve, execute         |
+| Validation       | Field and business-rule validation           |
+| States           | Empty, loading, error, success, locked       |
+| Notifications    | Triggered events                             |
+| Audit            | Events to log                                |
+| Responsive       | Desktop/tablet/mobile behaviour              |
+| Accessibility    | Keyboard, screen reader, contrast            |
+| Dependencies     | API, service, agent, rule or data dependency |
+| Acceptance tests | Expected results                             |
+
+## **15.3 Interaction specification**
+
+Every interactive element must specify:
+
+- Default state.
+- Hover state.
+- Focus state.
+- Active state.
+- Disabled state.
+- Loading state.
+- Error state.
+- Success state.
+- Permission state.
+- Keyboard interaction.
+- Mobile interaction.
+- Confirmation requirement.
+- Audit event, if applicable.
+
+## **15.4 Design-to-engineering handoff**
+
+Engineering must receive:
+
+- Screen-to-API mapping.
+- Component-to-data mapping.
+- State machine definitions.
+- Field-level validation rules.
+- Role and permission matrix.
+- Event and notification contracts.
+- Error code mapping.
+- Audit event mapping.
+- Responsive breakpoints.
+- Accessibility acceptance criteria.
+- Test data and UAT scenarios.
+
+# **16. Cross-platform design and functional consistency**
+
+The platform should provide consistent meaning across web, mobile, tablet, email notifications and exported reports.
+
+| Experience   | Must remain consistent                                  |
+| ------------ | ------------------------------------------------------- |
+| Web          | Full workflow and analytics capability                  |
+| Mobile       | Core tasks, evidence and approvals                      |
+| Tablet       | Review, approval and operational dashboards             |
+| Email        | Notification and secure deep link; no implicit approval |
+| Export       | Reporting context, source date and classification       |
+| API          | Same state and permission semantics                     |
+| AI assistant | Same source and action governance                       |
+| Audit        | One traceable event history across channels             |
+
+Email replies or external messages should not automatically count as formal approvals unless the platform can authenticate the approver, confirm authority, bind the approval to the exact record version and satisfy the configured policy.
+
+# **17. UX analytics and product adoption measurement**
+
+The platform itself needs product analytics, separate from the financial dashboards it provides.
+
+## **17.1 Product usage metrics**
+
+- Onboarding completion rate.
+- Time to first entity activation.
+- Time to first bank/data connection.
+- Time to first completed workflow.
+- Active users by role.
+- Weekly/monthly active organisations.
+- Task completion rate.
+- Workflow completion rate.
+- Mobile versus desktop task completion.
+- Search success rate.
+- Report creation and reuse.
+- AI feature adoption.
+- User satisfaction and reported friction.
+
+## **17.2 Operational usability metrics**
+
+- Form abandonment.
+- Validation error rate.
+- Rework rate.
+- Average task completion time.
+- Average approval time.
+- Number of clicks or steps for frequent actions.
+- Failed uploads.
+- Search with no results.
+- Permission-related support requests.
+- Duplicate submissions.
+- Workflow escalation frequency.
+
+## **17.3 AI usability metrics**
+
+- AI answer usefulness.
+- Source citation coverage.
+- Recommendation acceptance.
+- Human correction rate.
+- AI-generated draft rejection.
+- AI action confirmation rate.
+- AI task abandonment.
+- User-reported incorrect output.
+- Unsafe action attempts blocked.
+- Average time saved per eligible task.
+
+Product analytics must be designed with privacy, employee monitoring and data minimisation requirements in mind. Do not turn UX telemetry into undisclosed employee performance surveillance.
+
+# **18. Exhaustiveness audit**
+
+This section checks the full UX handoff against the platform's product scope and the prior UX specification.
+
+## **18.1 Coverage matrix**
+
+Covered in this handoff
+
+| Domain                   | Required UX coverage                               | Status                   |
+| ------------------------ | -------------------------------------------------- | ------------------------ |
+| Product foundations      | Principles, experience model, roles                | Covered in Parts 1–2     |
+| Information architecture | Navigation, context and search                     | Covered in Part 1        |
+| Onboarding               | Organisation, entity, country and setup            | Covered in Part 2        |
+| Organisation management  | Group/entity structure and registers               | Covered in Part 2        |
+| Users and access         | Roles, permissions and DoA                         | Covered in Parts 2 and 5 |
+| Documents                | Upload, metadata, versions and evidence            | Covered in Parts 2 and 4 |
+| Finance                  | Budget, planning and forecasting                   | Covered in Part 3        |
+| Accounting               | GL, journals, close and statements                 | Covered in Part 3        |
+| Treasury                 | Cash, banks, liquidity and stress                  | Covered in Parts 3 and 5 |
+| Payments                 | Initiation, approval, execution and reconciliation | Covered in Part 3        |
+| Revenue assurance        | Contract-to-cash and leakage                       | Covered in Parts 3 and 5 |
+| AR and collections       | Ageing, credit and collection forecasting          | Covered in Parts 3 and 5 |
+| Compliance               | Applicability, obligations and filings             | Covered in Part 4        |
+| Governance               | Directors, shareholders, corporate registers       | Covered in Part 4        |
+| Workflows                | Builder, schedules and lifecycle                   | Covered in Part 4        |
+| Stakeholders             | Submission, acknowledgement, review and approval   | Covered in Part 4        |
+| Dashboards               | Executive and specialist views                     | Covered in Part 5        |
+| Analytics                | KPI dictionary, reports and drill-down             | Covered in Part 5        |
+| AI assistant             | Modes, response and action controls                | Covered in Part 5        |
+| Agent operations         | Agent centre and model governance                  | Covered in Part 5        |
+| Design system            | Tokens and component library                       | Covered in Part 5        |
+| Responsive design        | Desktop, tablet and mobile                         | Covered in Part 5        |
+| Accessibility            | WCAG-oriented requirements                         | Covered in Part 5        |
+| Security                 | Permissions, privacy and audit                     | Covered in Part 5        |
+| Error handling           | Universal and domain-specific states               | Covered in Part 5        |
+| QA                       | Acceptance criteria and UAT                        | Covered in Part 5        |
+| Product analytics        | Adoption and usability measurement                 | Covered in Part 5        |
+
+## **18.2 Cross-functional completeness audit**
+
+The following controls must be implemented consistently across all domains.
+
+| Control                | Required across platform                                         |
+| ---------------------- | ---------------------------------------------------------------- |
+| Entity context         | Every financial and compliance record                            |
+| Country context        | Every jurisdiction-specific obligation                           |
+| Period context         | Every financial report and workflow                              |
+| Source traceability    | Every material data value                                        |
+| Data freshness         | Every live or imported dataset                                   |
+| Versioning             | Plans, forecasts, policies, workflows, models and formal records |
+| Permission enforcement | Screens, APIs, exports, search and AI                            |
+| Approval governance    | Payments, journals, filings and material changes                 |
+| Segregation of duties  | Conflicting preparation, approval and execution roles            |
+| Audit trail            | Material changes, actions, access and approvals                  |
+| Exception handling     | All critical workflows                                           |
+| Human oversight        | Material AI and regulated decisions                              |
+| Evidence retention     | Statutory, audit and financial records                           |
+| Reconciliation         | Financial and external-source records                            |
+| Accessibility          | All user-facing screens                                          |
+| Responsive design      | Core operational journeys                                        |
+| Localisation           | Country, currency, timezone, language and calendar               |
+
+## **18.3 Gaps that still require explicit product decisions**
+
+A comprehensive UX handoff can specify required behaviour, but the following decisions require policy, regulatory, technical or business-owner confirmation before final production design.
+
+| ID     | Decision / dependency                                                     | Accountable function          |
+| ------ | ------------------------------------------------------------------------- | ----------------------------- |
+| GAP-01 | Final legal and statutory obligation catalogue by country and entity type | Legal / Compliance            |
+| GAP-02 | Accounting framework and group accounting policy                          | CFO / Controller              |
+| GAP-03 | Country-specific filing and regulator integrations                        | Compliance / Technology       |
+| GAP-04 | Bank connectivity and payment execution provider coverage                 | Treasury / Technology         |
+| GAP-05 | Currency conversion sources, rates and consolidation methodology          | Treasury / Controller         |
+| GAP-06 | Group reporting currency and entity-specific reporting basis              | CFO                           |
+| GAP-07 | Detailed DoA thresholds and approval substitutes                          | Board / CFO                   |
+| GAP-08 | Retention, archival and legal-hold schedule                               | Legal / Compliance / Security |
+| GAP-09 | Data residency and cross-border data transfer rules                       | Security / Privacy / Legal    |
+| GAP-10 | Final SSO, MFA and identity-provider configuration                        | IT / Security                 |
+| GAP-11 | AI model provider and approved deployment architecture                    | AI Governance / Security      |
+| GAP-12 | Agent-specific tool allowlists and autonomy levels                        | Finance / AI Governance       |
+| GAP-13 | Model-risk thresholds and validation frequency                            | Model Governance              |
+| GAP-14 | Exact KPI definitions and approved thresholds                             | CFO / FP&A / Controller       |
+| GAP-15 | Accessibility testing and certification process                           | Design / QA                   |
+| GAP-16 | Supported languages and localised legal terminology                       | Product / Country Compliance  |
+| GAP-17 | Mobile offline capability and permitted local caching                     | Product / Security            |
+| GAP-18 | Disaster recovery and degraded-mode user experience                       | Technology / Operations       |
+| GAP-19 | External auditor and advisor access model                                 | Controller / Security         |
+| GAP-20 | Board portal and market-disclosure integration requirements               | Company Secretary / Legal     |
+
+These are not omissions from the UX architecture. They are controlled dependencies that must be resolved through governance and implementation discovery.
+
+## **18.4 Additional screen coverage to add to the master inventory**
+
+The earlier 50-screen inventory provides a strong foundation. The following should be added as explicit sub-screens or standalone screens to avoid design gaps:
+
+| Additional ID | Screen                                         |
+| ------------- | ---------------------------------------------- |
+| UX-51         | Dashboard configuration and saved views        |
+| UX-52         | KPI dictionary and metric governance           |
+| UX-53         | Report builder                                 |
+| UX-54         | Scheduled report distribution                  |
+| UX-55         | Export history and access review               |
+| UX-56         | Data quality and lineage centre                |
+| UX-57         | Integration health and connector monitoring    |
+| UX-58         | Notification preferences                       |
+| UX-59         | Alert rule and threshold configuration         |
+| UX-60         | AI conversation history and saved analyses     |
+| UX-61         | AI action preview and confirmation             |
+| UX-62         | AI task trace and exception detail             |
+| UX-63         | Agent directory and permissions                |
+| UX-64         | Model validation and monitoring                |
+| UX-65         | Human override and model-review log            |
+| UX-66         | Security session and device management         |
+| UX-67         | Access request and approval                    |
+| UX-68         | Data retention and legal hold                  |
+| UX-69         | Product help, guidance and support             |
+| UX-70         | Accessibility preferences and display settings |
+| UX-71         | System status and service availability         |
+| UX-72         | Bulk import validation and mapping             |
+| UX-73         | Data conflict and duplicate resolution         |
+| UX-74         | Workflow exception and recovery centre         |
+| UX-75         | Cross-entity access and permission review      |
+
+These screens should be mapped into the main navigation and role journeys rather than exposed indiscriminately to every user.
+
+# **19. Final implementation priorities**
+
+## **P0 — Essential for a safe operational release**
+
+- Role-aware dashboards and My Work.
+- KPI cards with source, period and freshness.
+- Entity/country/period filters.
+- Basic report catalogue.
+- Permission-aware drill-down.
+- Payment and approval status visibility.
+- Compliance due-date and exception dashboard.
+- Universal empty/loading/error states.
+- Audit and evidence visibility.
+- Responsive task and approval experience.
+- Accessibility for core journeys.
+- AI read/analyse/prepare controls if AI is included in the initial release.
+- No unauthorised AI execution.
+
+## **P1 — Full finance operating experience**
+
+- CFO, controller, treasury, RevOps and compliance dashboards.
+- KPI dictionary and governed definitions.
+- Report builder and scheduled reports.
+- 13-week cash forecast analytics.
+- Credit and collection analytics.
+- Financial stability dashboard.
+- Workflow performance analytics.
+- Agent activity centre.
+- Model registry and validation.
+- Advanced data lineage.
+- Mobile evidence and operational task experience.
+
+## **P2 — Advanced intelligence and enterprise scale**
+
+- Group-level scenario optimisation.
+- Advanced stress testing and risk analytics.
+- Cross-country regulatory impact dashboards.
+- Advanced agent orchestration analytics.
+- Predictive cash, churn, credit and collections.
+- Model drift and bias monitoring.
+- Custom analytics and self-service semantic layer.
+- Board reporting automation.
+- Cross-entity benchmarking.
+- Advanced multi-currency and consolidation visualisation.
+
+# **20. Definition of done for UX**
+
+The UX is ready for engineering handoff only when all of the following are true:
+
+1. Every screen has a unique ID, owner, purpose and defined entry/exit path.
+2. Every important field has a data source, validation and editability classification.
+3. Every action has a permission and approval rule.
+4. Every workflow has a lifecycle and exception state.
+5. Every material number has a metric definition, source and period.
+6. Every dashboard has defined filters, drill-down and export behaviour.
+7. Every AI action has a permission boundary and human approval policy.
+8. Every important screen has empty, loading, stale, error, success and restricted states.
+9. Mobile and tablet behaviour is specified for relevant journeys.
+10. Accessibility requirements are represented in the design and QA plan.
+11. Security and audit requirements are defined at component and workflow level.
+12. UAT scenarios cover normal, exception, recovery and unauthorised-action paths.
+13. Open policy and regulatory dependencies are assigned to accountable owners.
+14. The design source, component library, interaction prototype and engineering handoff are complete.
+
+## **Final handoff conclusion**
+
+**UX architecture coverage**
+
+# **75 screen IDs**
+
+50 foundational screens plus 25 additional screens/sub-screens in this final coverage audit
+
+**Five-part UX handoff**
+
+- Product architecture and user journeys
+- Onboarding and organisation configuration
+- Finance, accounting and payment operations
+- Compliance, governance and workflows
+- Dashboards, AI, design system, security and QA
+
+  **Production readiness condition**
+
+The UX specification is comprehensive at the product-design level. Final production readiness still depends on approved country rules, finance policies, DoA thresholds, integration contracts, data governance and validated model policies.
+
+**Recommendation:** Treat this five-part pack as the master UX requirements baseline. The next design stage should convert the screen inventory into a Figma-ready screen specification set, with one complete interaction prototype per critical journey and a traceable mapping from screen → field → API/data source → permission → workflow → acceptance test.

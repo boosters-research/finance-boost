@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFIP and KBVS canvases</title>
+<style>
+:root{--bg:#ffffff;--fg:#0a0a0a;--muted:#737373;--card:#ffffff;--border:#e5e5e5;--accent:#f5f5f5;--primary:#171717;--primary-fg:#fafafa;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--ring:#a3a3a3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--fg:#fafafa;--muted:#a3a3a3;--card:#141414;--border:#262626;--accent:#1f1f1f;--primary:#fafafa;--primary-fg:#171717;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--ring:#525252}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--fg:#fafafa;--muted:#a3a3a3;--card:#141414;--border:#262626;--accent:#1f1f1f;--primary:#fafafa;--primary-fg:#171717;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--ring:#525252}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 20px}
+.tabs{display:flex;gap:4px;background:var(--accent);padding:4px;border-radius:10px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:16px}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:7px;font:inherit;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.card .hint{color:var(--muted);font-size:12px;margin:0 0 12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border-bottom:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--accent)}
+td[contenteditable="true"]{outline:none;border-radius:4px}
+td[contenteditable="true"]:focus{box-shadow:inset 0 0 0 2px var(--ring)}
+td.block{font-weight:600;width:20%}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:4px 6px;width:100%}
+input[type=number]{max-width:110px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.btn.primary{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--border)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.bar{height:8px;background:var(--accent);border-radius:4px;overflow:hidden;min-width:80px}
+.bar>span{display:block;height:100%;background:var(--primary)}
+.result{font-size:15px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+footer{color:var(--muted);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AFIP and KBVS decision canvases</h1>
+  <p class="sub">Companion to SCOPE-AFIP-KBVS-001. Every cell is editable; edits stay in this browser only. The utility model recalculates as you type and exports JSON for <span class="mono">scripts/decision_model.py</span>.</p>
+
+  <div class="row" style="justify-content:space-between;margin-bottom:8px">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-tab="scope">1 · Scope Canvas</button>
+      <button role="tab" aria-selected="false" data-tab="decision">2 · Rational Decision Canvas</button>
+      <button role="tab" aria-selected="false" data-tab="delivery">3 · Evidence &amp; Delivery Canvas</button>
+      <button role="tab" aria-selected="false" data-tab="model">Utility model</button>
+    </div>
+    <div class="row"><button class="btn" id="reset">Reset to source</button></div>
+  </div>
+
+  <section data-panel="scope" class="card">
+    <h2>Scope Canvas</h2>
+    <p class="hint">RDM stage 1: frame the decision, owner, deadline and boundary.</p>
+    <div class="scroll"><table id="t-scope"></table></div>
+  </section>
+
+  <section data-panel="decision" class="card" hidden>
+    <h2>Rational Decision Canvas</h2>
+    <p class="hint">RDM stages 2–7: objectives, criteria, weights, alternatives, evidence, constraints and choice.</p>
+    <div class="scroll"><table id="t-decision"></table></div>
+  </section>
+
+  <section data-panel="delivery" class="card" hidden>
+    <h2>Evidence &amp; Delivery Canvas</h2>
+    <p class="hint">RDM stage 8: commit, instrument and review.</p>
+    <div class="scroll"><table id="t-delivery"></table></div>
+  </section>
+
+  <section data-panel="model" hidden>
+    <div class="card">
+      <h2>Criteria and weights</h2>
+      <p class="hint">Direction matters. Use <b>benefit</b> when a higher score is better, including a cost criterion already scored as affordability. Use <b>cost</b> only when a higher raw number is worse. Weights are normalised to sum to 1.</p>
+      <div class="scroll"><table id="crit"></table></div>
+    </div>
+    <div class="card">
+      <h2>Alternatives</h2>
+      <div class="row" style="margin-bottom:8px"><label>Budget cap B <input type="number" id="budget" step="10000"></label></div>
+      <div class="scroll"><table id="alts"></table></div>
+    </div>
+    <div class="card" id="utility">
+      <h2>Result</h2>
+      <div id="out" class="result"></div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="export">Export decision JSON</button></div>
+    </div>
+  </section>
+
+  <footer>Rules: hard constraints are never traded for score; K-05 regulatory exclusion, K-06 AI-pair coverage, K-07 human oversight and K-09 data residency are never relaxed. Decision records go to ASM-30.</footer>
+</div>
+
+<script>
+const SOURCE = {
+  scope: {cols:["Block","AFIP","KBVS"], rows:[
+    ["Decision to be made","Which improvements enter the next cycle","Which visualisation architecture to build"],
+    ["Decision owner","Improvement Board chair","CTO"],
+    ["Deadline","End of quarter","6 weeks"],
+    ["Problem statement","Improvements are ad hoc; benefit unproven","Knowledge is findable only by experts; 40% of time is search"],
+    ["Objective","+1 EA-TRL level, zero safety regression","−40% time-to-answer, ≥90% recall"],
+    ["In scope","D22–D25 entities, gates, benefit tracking","Ingest, index, graph, views, search"],
+    ["Out of scope","Model training, vendor negotiation","Authoring, system of record, free-form answers"],
+    ["Actors","Board, CoE, risk, pair-owners","Analysts, auditors, architects"],
+    ["Inputs","Findings, telemetry, evidence","Governed artifacts, metadata, ACLs"],
+    ["Outputs","Portfolio, change requests, benefit records","Views, paths, explanations"],
+    ["Interfaces","ASM, IMP, OBS, COM","CMS, wiki, repos, IdP, graph DB"],
+    ["Assumptions","Evidence exists; assessor independent","Metadata quality ≥80%; ACLs available"],
+    ["Success test","Level up + benefit realised + no incident","Time/recall/latency targets met"],
+    ["Reversibility","Yes — canary + rollback","Yes — feature-flagged views"]]},
+  decision: {cols:["Block","AFIP content","KBVS content"], rows:[
+    ["Decision statement","Select the improvement portfolio for the next quarter under budget and risk constraints.","Select the KBVS architecture for build."],
+    ["Objectives (O)","Value, safety, speed, durability","Time-to-answer, recall, adoption, cost"],
+    ["Criteria (C)","Benefit score, risk score, cycle time, reversibility","TTV, TCO, differentiation, risk, scale, UX"],
+    ["Weights (w)","Benefit .30 · Risk .25 · Speed .25 · Durability .20","TTV .20 · Cost .15 · Diff .15 · Risk .15 · Scale .15 · UX .20"],
+    ["Alternatives (A)","A1 fix gates · A2 add dreaming · A3 scale sim · A4 do nothing","A1 buy · A2 build 3D · A3 hybrid OSS · A4 extend wiki"],
+    ["Evidence","Eval batteries, incident data, PRISMA","Vendor benchmarks, pilot, cost model"],
+    ["Constraints","Budget, WIP, regulatory, precedence","Budget, FTE, 6-month window, WCAG"],
+    ["Scoring","Normalised weighted utility","Normalised weighted utility (see Utility model tab)"],
+    ["Recommendation","Portfolio maximising U within F","A1 Buy — best utility and feasible"],
+    ["Reversibility","Canary + rollback","Feature flag + dual-run"],
+    ["Decision record","ASM-30","ASM-30"],
+    ["Review date","90 days","30 days post-launch"]]},
+  delivery: {cols:["Block","AFIP","KBVS"], rows:[
+    ["Workstreams","Intake · Evaluate · Gate · Rollout · Realise","Ingest · Index · Graph · Views · Harden"],
+    ["Dependencies","Evidence before gate; gate before canary","ACLs before views; graph before search"],
+    ["Risks","Unsafe promotion; benefit illusion","Misleading graph; stale index"],
+    ["Controls","Judge separation, canary metrics, audit","Provenance badges, freshness SLO, recall tests"],
+    ["KPIs","ΔLevel, ΔBenefit, incident rate, cycle time","TTA, recall@k, p95 latency, adoption"],
+    ["Data sources","OBS traces, eval runs, benefit register","Graph store, logs, user studies"],
+    ["Governance","Monthly board, quarterly re-score","Bi-weekly steering"],
+    ["Cost","4 FTE + evaluation compute","$450k build + $90k/yr run"],
+    ["Benefits","Risk reduction, throughput, compliance","12k hours/yr recovered"],
+    ["Exit criteria","Benefit < cost for 2 cycles","Recall < 0.8 after 2 iterations"],
+    ["Decision log","IMP-16 / ASM-26","ASM-26"]]},
+  model: {
+    budget: 600000,
+    criteria: [
+      {id:"ttv",name:"Time-to-value",weight:.20,direction:"benefit"},
+      {id:"cost",name:"Cost (affordability score)",weight:.15,direction:"benefit"},
+      {id:"diff",name:"Differentiation",weight:.15,direction:"benefit"},
+      {id:"risk",name:"Risk (higher = lower risk)",weight:.15,direction:"benefit"},
+      {id:"scale",name:"Scalability",weight:.15,direction:"benefit"},
+      {id:"ux",name:"UX quality",weight:.20,direction:"benefit"}],
+    alternatives: [
+      {id:"A1 Buy",budget:450000,scores:{ttv:9,cost:4,diff:4,risk:8,scale:8,ux:7}},
+      {id:"A2 Build 3D",budget:650000,scores:{ttv:7,cost:2,diff:9,risk:7,scale:7,ux:9}},
+      {id:"A3 Hybrid OSS",budget:560000,scores:{ttv:6,cost:6,diff:7,risk:6,scale:8,ux:8}},
+      {id:"A4 Extend Wiki",budget:120000,scores:{ttv:10,cost:9,diff:2,risk:9,scale:5,ux:4}}]
+  }
+};
+const KEY = "afip-kbvs-canvases-v1";
+let state;
+function load(){ try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){} return JSON.parse(JSON.stringify(SOURCE)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderCanvas(name){
+  const t = document.getElementById("t-"+name), c = state[name];
+  t.innerHTML = "<thead><tr>"+c.cols.map(h=>`<th>${esc(h)}</th>`).join("")+"</tr></thead><tbody>"+
+    c.rows.map((r,i)=>"<tr>"+r.map((v,j)=>`<td ${j===0?'class="block"':'contenteditable="true"'} data-r="${i}" data-c="${j}">${esc(v)}</td>`).join("")+"</tr>").join("")+"</tbody>";
+  t.oninput = e => { const td = e.target.closest("td"); if(!td) return; c.rows[+td.dataset.r][+td.dataset.c] = td.textContent; save(); };
+}
+
+function renderModel(){
+  const m = state.model;
+  document.getElementById("budget").value = m.budget;
+  document.getElementById("crit").innerHTML = "<thead><tr><th>Criterion</th><th>Weight</th><th>Direction</th></tr></thead><tbody>"+
+    m.criteria.map((c,i)=>`<tr><td>${esc(c.name)}</td><td><input type="number" step="0.01" min="0" data-ci="${i}" data-k="weight" value="${c.weight}"></td>
+      <td><select data-ci="${i}" data-k="direction"><option${c.direction==="benefit"?" selected":""}>benefit</option><option${c.direction==="cost"?" selected":""}>cost</option></select></td></tr>`).join("")+"</tbody>";
+  document.getElementById("alts").innerHTML = "<thead><tr><th>Alternative</th><th>Cost</th>"+m.criteria.map(c=>`<th>${esc(c.id)}</th>`).join("")+"</tr></thead><tbody>"+
+    m.alternatives.map((a,i)=>`<tr><td>${esc(a.id)}</td><td><input type="number" step="10000" data-ai="${i}" data-k="budget" value="${a.budget}"></td>`+
+      m.criteria.map(c=>`<td><input type="number" step="1" data-ai="${i}" data-k="${c.id}" value="${a.scores[c.id]}"></td>`).join("")+"</tr>").join("")+"</tbody>";
+  compute();
+}
+
+function compute(){
+  const m = state.model, alts = m.alternatives;
+  const wsum = m.criteria.reduce((s,c)=>s+(+c.weight||0),0) || 1;
+  const U = alts.map(()=>0);
+  m.criteria.forEach(c=>{
+    const v = alts.map(a=>+a.scores[c.id]), lo = Math.min(...v), hi = Math.max(...v);
+    v.forEach((x,i)=>{ const u = hi===lo ? 1 : (c.direction==="cost" ? (hi-x)/(hi-lo) : (x-lo)/(hi-lo)); U[i] += (+c.weight/wsum)*u; });
+  });
+  const feas = alts.map(a=>+a.budget <= +m.budget);
+  let best=-1, bestAll=0;
+  U.forEach((u,i)=>{ if(u>U[bestAll]) bestAll=i; if(feas[i] && (best<0 || u>U[best])) best=i; });
+  const rows = alts.map((a,i)=>`<tr><td>${esc(a.id)}${i===best?' <span class="pill ok">selected</span>':''}</td><td>${U[i].toFixed(3)}</td>
+    <td><div class="bar"><span style="width:${(U[i]*100).toFixed(1)}%"></span></div></td><td>${feas[i]?'<span class="ok">feasible</span>':'<span class="bad">over budget by '+(+a.budget-m.budget).toLocaleString()+'</span>'}</td></tr>`).join("");
+  let msg;
+  if(best<0) msg = '<p class="bad">No feasible alternative. Relax a soft constraint with a named approver, or re-scope.</p>';
+  else if(best===bestAll) msg = `<p><b>${esc(alts[best].id)}</b> has the highest utility and is feasible. The budget is not binding.</p>`;
+  else msg = `<p><b>${esc(alts[best].id)}</b> is the best feasible choice. <b>${esc(alts[bestAll].id)}</b> scores higher (regret ${(U[bestAll]-U[best]).toFixed(3)}) but is over budget, so the decision is a budget question for the board.</p>`;
+  const wnote = Math.abs(wsum-1)>1e-6 ? `<p class="warn">Weights sum to ${wsum.toFixed(2)}; they are normalised for the calculation.</p>` : "";
+  document.getElementById("out").innerHTML = wnote + msg + `<div class="scroll"><table><thead><tr><th>Alternative</th><th>Utility U</th><th></th><th>Budget</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+document.addEventListener("input", e => {
+  const t = e.target, m = state && state.model; if(!m) return;
+  if(t.id==="budget"){ m.budget = +t.value; }
+  else if(t.dataset.ci!==undefined){ m.criteria[+t.dataset.ci][t.dataset.k] = t.dataset.k==="weight" ? +t.value : t.value; }
+  else if(t.dataset.ai!==undefined){ const a = m.alternatives[+t.dataset.ai]; if(t.dataset.k==="budget") a.budget = +t.value; else a.scores[t.dataset.k] = +t.value; }
+  else return;
+  save(); compute();
+});
+document.addEventListener("change", e => { if(e.target.tagName==="SELECT") e.target.dispatchEvent(new Event("input",{bubbles:true})); });
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected", x===b));
+  document.querySelectorAll("[data-panel]").forEach(p=>p.hidden = p.dataset.panel!==b.dataset.tab);
+  try{ localStorage.setItem(KEY+"-tab", b.dataset.tab); }catch(err){}
+});
+document.getElementById("reset").onclick = () => { state = JSON.parse(JSON.stringify(SOURCE)); save(); init(); };
+document.getElementById("export").onclick = () => {
+  const m = state.model, wsum = m.criteria.reduce((s,c)=>s+(+c.weight||0),0)||1;
+  const out = {decision_id:"KBVS-ARCH-001", single_choice:true,
+    criteria: m.criteria.map(c=>({id:c.id,name:c.name,weight:+(c.weight/wsum).toFixed(6),direction:c.direction})),
+    alternatives: m.alternatives.map(a=>({id:a.id.replace(/\s+/g,"_"),scores:a.scores,budget:a.budget})),
+    constraints:{budget:m.budget}};
+  const blob = new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "decision.json"; a.click();
+};
+function init(){ ["scope","decision","delivery"].forEach(renderCanvas); renderModel(); }
+state = load(); init();
+try{ const tab = localStorage.getItem(KEY+"-tab"); if(tab) document.querySelector(`#tabs button[data-tab="${tab}"]`)?.click(); }catch(e){}
+</script>
+</body>
+</html>

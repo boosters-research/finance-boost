@@ -1,0 +1,1 @@
+change_id,source_finding_ids,hypothesis,success_metric,change_type,candidate_variant,generator_model_id,judge_model_ids,battery_id,bias_check,gate_decision,gate_approver,canary_traffic_pct,rollback_trigger,status,decision_record_ref,kpi_id,baseline,realized,verified_by

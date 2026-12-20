@@ -1,0 +1,16 @@
+runtime:
+  mode: adapter
+  orchestrator: cfo
+  queue: finance-agent-tasks
+  event_bus: configurable
+  mcp_enabled: true
+  environments: [dev, integration, qa, uat, preprod, production, dr]
+storage:
+  raw: customer_object_storage
+  canonical: customer_database
+  evidence: customer_object_storage
+  encryption_key: secret-manager-reference
+providers:
+  primary: configure-approved-provider
+  fallback: none-until-validated
+  routing_policy: policies/model_routing.example.yaml

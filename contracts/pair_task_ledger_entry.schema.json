@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/pair_task_ledger_entry.schema.json",
+  "title": "PairTaskLedgerEntry",
+  "description": "ASM-56 append-only attribution of each step of a task to a human or an AI actor (EA-TRL APR-05).",
+  "type": "object",
+  "required": [
+    "entry_id",
+    "tenant_id",
+    "task_id",
+    "covenant_id",
+    "actor_type",
+    "actor_id",
+    "action",
+    "timestamp",
+    "trace_id"
+  ],
+  "properties": {
+    "entry_id": {
+      "type": "string"
+    },
+    "tenant_id": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "covenant_id": {
+      "type": "string"
+    },
+    "actor_type": {
+      "enum": [
+        "human",
+        "agent",
+        "system"
+      ]
+    },
+    "actor_id": {
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "proposed",
+        "drafted",
+        "reviewed",
+        "approved",
+        "rejected",
+        "executed",
+        "overridden",
+        "escalated",
+        "halted"
+      ]
+    },
+    "output_ref": {
+      "type": "string"
+    },
+    "approval_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload_hash": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "prev_entry_hash": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

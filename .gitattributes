@@ -1,0 +1,2 @@
+# Keep exact bytes: the maturity instrument stores SHA-256 hashes of the plan files.
+* -text

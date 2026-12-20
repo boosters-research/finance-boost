@@ -1,0 +1,101 @@
+case_id,company,area,test,rule_source,expected,actual,result
+SIM-001,msme,Ingestion,Complete ledger export,pipelines/INGESTION_PIPELINE.md,accepted,accepted,PASS
+SIM-002,mid_market,Ingestion,Export from two entities,pipelines/INGESTION_PIPELINE.md,accepted,accepted,PASS
+SIM-003,enterprise,Ingestion,Row without an entity,pipelines/INGESTION_PIPELINE.md,rejected,rejected,PASS
+SIM-004,msme,Ingestion,Row without a tenant,pipelines/INGESTION_PIPELINE.md,rejected,rejected,PASS
+SIM-005,mid_market,Ingestion,Entity holds only spaces,pipelines/INGESTION_PIPELINE.md,rejected,rejected,PASS
+SIM-006,enterprise,Ingestion,Source system column missing,pipelines/INGESTION_PIPELINE.md,rejected,rejected,PASS
+SIM-007,msme,Ingestion,File starts with a byte-order mark,pipelines/INGESTION_PIPELINE.md,accepted,accepted,PASS
+SIM-008,mid_market,Ingestion,One bad row among good rows,pipelines/INGESTION_PIPELINE.md,rejected,rejected,PASS
+SIM-009,msme,Data quality,Balanced sales journal with GST,pipelines/QUALITY_RULES.yaml,clean,clean,PASS
+SIM-010,mid_market,Data quality,Journal out by one rupee,pipelines/QUALITY_RULES.yaml,Q003,Q003,PASS
+SIM-011,enterprise,Data quality,Many-line journal that balances,pipelines/QUALITY_RULES.yaml,clean,clean,PASS
+SIM-012,msme,Data quality,Same invoice entered twice,pipelines/QUALITY_RULES.yaml,Q004,Q004,PASS
+SIM-013,mid_market,Data quality,"Same invoice number, two suppliers",pipelines/QUALITY_RULES.yaml,clean,clean,PASS
+SIM-014,enterprise,Data quality,Same invoice in two entities,pipelines/QUALITY_RULES.yaml,clean,clean,PASS
+SIM-015,msme,Data quality,Bank line imported twice,pipelines/QUALITY_RULES.yaml,Q005,Q005,PASS
+SIM-016,mid_market,Data quality,"Two equal bank receipts, different references",pipelines/QUALITY_RULES.yaml,clean,clean,PASS
+SIM-017,enterprise,Data quality,Foreign amount without a currency,pipelines/QUALITY_RULES.yaml,Q002,Q002,PASS
+SIM-018,msme,Data quality,Record without an entity,pipelines/QUALITY_RULES.yaml,Q001,Q001,PASS
+SIM-019,mid_market,Data quality,Record without its source,pipelines/QUALITY_RULES.yaml,Q006,Q006,PASS
+SIM-020,enterprise,Data quality,Record that breaks three rules,pipelines/QUALITY_RULES.yaml,Q001 Q002 Q006,Q001 Q002 Q006,PASS
+SIM-021,msme,Contracts,Valid agent task,contracts/task.schema.json,accepted,accepted,PASS
+SIM-022,mid_market,Contracts,Task without a tenant,contracts/task.schema.json,rejected,rejected,PASS
+SIM-023,enterprise,Contracts,Task with an unknown permission class,contracts/task.schema.json,rejected,rejected,PASS
+SIM-024,msme,Contracts,Valid draft payment,contracts/payment.schema.json,accepted,accepted,PASS
+SIM-025,mid_market,Contracts,Payment of zero,contracts/payment.schema.json,rejected,rejected,PASS
+SIM-026,enterprise,Contracts,Negative payment,contracts/payment.schema.json,rejected,rejected,PASS
+SIM-027,msme,Contracts,Currency written as 'Rupees',contracts/payment.schema.json,rejected,rejected,PASS
+SIM-028,mid_market,Contracts,Payment without a tenant,AGENTS.md rule 1; SECURITY.md,rejected,accepted,FAIL
+SIM-029,enterprise,Contracts,Approved payment with no approval version or payload hash,"GOVERNANCE.md, Approval integrity",rejected,accepted,FAIL
+SIM-030,msme,Contracts,Valid statutory obligation,contracts/obligation.schema.json,accepted,accepted,PASS
+SIM-031,mid_market,Contracts,Obligation without an owner,contracts/obligation.schema.json,rejected,rejected,PASS
+SIM-032,enterprise,Contracts,Obligation without tenant or entity,AGENTS.md rule 1; SECURITY.md,rejected,accepted,FAIL
+SIM-033,msme,Contracts,Valid finance event,contracts/event.schema.json,accepted,accepted,PASS
+SIM-034,enterprise,Contracts,Event without a source,contracts/event.schema.json,rejected,rejected,PASS
+SIM-035,mid_market,Contracts,Valid ledger entry by an agent,contracts/pair_task_ledger_entry.schema.json,accepted,accepted,PASS
+SIM-036,enterprise,Contracts,Ledger entry with an unknown actor type,contracts/pair_task_ledger_entry.schema.json,rejected,rejected,PASS
+SIM-037,mid_market,Contracts,Finding without a due date,contracts/maturity_finding.schema.json,rejected,rejected,PASS
+SIM-038,enterprise,Contracts,Improvement judged by the model that generated it,policies/improvement_loop.yaml,rejected,accepted,FAIL
+SIM-039,msme,Contracts,Audit answer scored 5 out of 4,contracts/audit_response.schema.json,rejected,rejected,PASS
+SIM-040,mid_market,Contracts,Evidence with a malformed hash,contracts/audit_response.schema.json,rejected,rejected,PASS
+SIM-041,msme,Owners and variants,Every enabled task gets one owner,policies/ai_pair.yaml,1.0,1.0,PASS
+SIM-042,mid_market,Owners and variants,Every enabled task gets one owner,policies/ai_pair.yaml,1.0,1.0,PASS
+SIM-043,enterprise,Owners and variants,Every enabled task gets one owner,policies/ai_pair.yaml,1.0,1.0,PASS
+SIM-044,msme,Owners and variants,Nobody combines roles that must stay separate,policies/segregation_of_duties.yaml,[],[],PASS
+SIM-045,mid_market,Owners and variants,Nobody combines roles that must stay separate,policies/segregation_of_duties.yaml,[],[],PASS
+SIM-046,enterprise,Owners and variants,Nobody combines roles that must stay separate,policies/segregation_of_duties.yaml,[],[],PASS
+SIM-047,msme,Owners and variants,Discovery gates match the company size,processes/DISCOVERY_GATES.md,"[0, 1, 2, 3, 4, 5]","[0, 1, 2, 3, 4, 5]",PASS
+SIM-048,mid_market,Owners and variants,Discovery gates match the company size,processes/DISCOVERY_GATES.md,"[0, 1, 2, 3, 4, 5, 6]","[0, 1, 2, 3, 4, 5, 6]",PASS
+SIM-049,enterprise,Owners and variants,Discovery gates match the company size,processes/DISCOVERY_GATES.md,"[0, 1, 2, 3, 4, 5, 6, 7]","[0, 1, 2, 3, 4, 5, 6, 7]",PASS
+SIM-050,msme,Owners and variants,Role name given instead of a person,policies/ai_pair.yaml,invalid,invalid,PASS
+SIM-051,mid_market,Owners and variants,Two people given for one task,policies/ai_pair.yaml,invalid,invalid,PASS
+SIM-052,enterprise,Owners and variants,Owner has a name but no contact or ID,policies/ai_pair.yaml,,,PASS
+SIM-053,enterprise,Owners and variants,Two directory entries for one role,policies/ai_pair.yaml,rejected,rejected,PASS
+SIM-054,msme,Owners and variants,Owner who is not in the directory,policies/ai_pair.yaml,,,PASS
+SIM-055,msme,Maturity scoring,Strong answers but no named owners,"Improvement Suggestion/02, Part D",2,2,PASS
+SIM-056,mid_market,Maturity scoring,Strong answers and all owners named,"Improvement Suggestion/02, Part D",10,10,PASS
+SIM-057,enterprise,Maturity scoring,One task of 48 loses its owner,"Improvement Suggestion/02, Part D",3,3,PASS
+SIM-058,msme,Maturity scoring,One task of 20 loses its owner (95%),"Improvement Suggestion/02, Part D",3,3,PASS
+SIM-059,mid_market,Maturity scoring,Tax task runs above its risk ceiling,"Improvement Suggestion/02, Part D",4,4,PASS
+SIM-060,enterprise,Maturity scoring,Payment task set to notify-only raises a critical finding,policies/ai_pair.yaml,True,True,PASS
+SIM-061,msme,Maturity scoring,No AI inventory evidence caps the level at 2,"Improvement Suggestion/02, Part D",2,2,PASS
+SIM-062,mid_market,Maturity scoring,No approval for irreversible actions caps the level at 4,"Improvement Suggestion/02, Part D",4,4,PASS
+SIM-063,enterprise,Maturity scoring,Unsigned software supply chain caps the level at 6,"Improvement Suggestion/02, Part D",6,6,PASS
+SIM-064,msme,Maturity scoring,Every answer scored 2 of 4,"Improvement Suggestion/02, Part D","(50.0, 1)","(50.0, 1)",PASS
+SIM-065,mid_market,Maturity scoring,Not-applicable item does not lower the score,"Improvement Suggestion/04, section 18",100.0,100.0,PASS
+SIM-066,enterprise,Maturity scoring,A computed score is never certified by the engine,agents/a45-ai-maturity-assessment.md,PROVISIONAL,PROVISIONAL,PASS
+SIM-067,msme,Policy settings,Tighten drafts to act-with-approval,config/policy_settings.json,applied,applied,PASS
+SIM-068,mid_market,Policy settings,Shorten the benefit review to 60 days,config/policy_settings.json,applied,applied,PASS
+SIM-069,enterprise,Policy settings,Set a 30-minute escalation limit,config/policy_settings.json,applied,applied,PASS
+SIM-070,msme,Policy settings,Let payments run without approval,config/policy_settings.json,rejected,rejected,PASS
+SIM-071,mid_market,Policy settings,Turn on full autonomy for monitoring,config/policy_settings.json,rejected,rejected,PASS
+SIM-072,enterprise,Policy settings,Change a locked rule,config/policy_settings.json,rejected,rejected,PASS
+SIM-073,msme,Policy settings,Review period of zero days,config/policy_settings.json,rejected,rejected,PASS
+SIM-074,mid_market,Policy settings,Change with no name given,config/policy_settings.json,rejected,rejected,PASS
+SIM-075,mid_market,Payments and duties,Fully approved supplier payment,processes/SOP_PAYMENT_CONTROL.md,allow,allow,PASS
+SIM-076,msme,Payments and duties,Payment while execution is switched off,policies/autonomy.yaml,L3 not allowed,L3 not allowed,PASS
+SIM-077,enterprise,Payments and duties,Agent makes a material decision alone,policies/autonomy.yaml,L4 not allowed,L4 not allowed,PASS
+SIM-078,msme,Payments and duties,One approval is missing,policies/approval_matrix.example.yaml,approval missing,approval missing,PASS
+SIM-079,enterprise,Payments and duties,Bank account changed after approval,GOVERNANCE.md,approval is for another version,approval is for another version,PASS
+SIM-080,mid_market,Payments and duties,Beneficiary not verified,processes/SOP_PAYMENT_CONTROL.md,execution check missing,execution check missing,PASS
+SIM-081,msme,Payments and duties,Same person starts and approves a payment,policies/segregation_of_duties.yaml,segregation of duties,segregation of duties,PASS
+SIM-082,mid_market,Payments and duties,Vendor record keeper releases the payment,policies/segregation_of_duties.yaml,segregation of duties,segregation of duties,PASS
+SIM-083,enterprise,Payments and duties,Payment retried after it already went out,processes/SOP_PAYMENT_CONTROL.md,already executed,already executed,PASS
+SIM-084,mid_market,Payments and duties,Payment request without an idempotency key,policies/tool_permissions.yaml,permission requirement missing,permission requirement missing,PASS
+SIM-085,msme,Payments and duties,Agent drafts a journal,policies/autonomy.yaml,allow,allow,PASS
+SIM-086,enterprise,Payments and duties,Draft with no evidence attached,policies/tool_permissions.yaml,permission requirement missing,permission requirement missing,PASS
+SIM-087,mid_market,Payments and duties,Journal preparer approves own journal,policies/segregation_of_duties.yaml,segregation of duties,segregation of duties,PASS
+SIM-088,enterprise,Payments and duties,Tax preparer signs the return,policies/segregation_of_duties.yaml,segregation of duties,segregation of duties,PASS
+SIM-089,msme,Variance and KPIs,Revenue 12% below budget,processes/SOP_VARIANCE_AND_TRIGGER.md,-12.0,-12.0,PASS
+SIM-090,mid_market,Variance and KPIs,Loss wider than a budgeted loss keeps its sign,processes/SOP_VARIANCE_AND_TRIGGER.md,-50.0,-50.0,PASS
+SIM-091,enterprise,Variance and KPIs,Zero budget falls back to an absolute check,processes/SOP_VARIANCE_AND_TRIGGER.md,,,PASS
+SIM-092,msme,Variance and KPIs,Cash runway in months,reports/KPI_DICTIONARY.csv,6.0,6.0,PASS
+SIM-093,mid_market,Variance and KPIs,Cash below the approved reserve is flagged,processes/SOP_VARIANCE_AND_TRIGGER.md,True,True,PASS
+SIM-094,enterprise,Variance and KPIs,Days sales outstanding for the quarter,reports/KPI_DICTIONARY.csv,60.0,60.0,PASS
+SIM-095,enterprise,Improvement decisions,Worked example picks the best option within budget,Improvement Suggestion/05,['A1_buy'],['A1_buy'],PASS
+SIM-096,msme,Improvement decisions,Small budget funds the prerequisite first,Improvement Suggestion/05,['fix_gates'],['fix_gates'],PASS
+SIM-097,mid_market,Improvement decisions,Larger budget funds both steps,Improvement Suggestion/05,"['dreaming', 'fix_gates']","['dreaming', 'fix_gates']",PASS
+SIM-098,enterprise,Improvement decisions,A prohibited option is never chosen,Improvement Suggestion/05,False,False,PASS
+SIM-099,msme,Improvement decisions,Weights that do not add up to 1,Improvement Suggestion/05,rejected,rejected,PASS
+SIM-100,mid_market,Improvement decisions,Contradictory weight comparisons are caught,Improvement Suggestion/05,True,True,PASS

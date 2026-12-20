@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/audit_response.schema.json",
+  "title": "AuditResponse",
+  "description": "ASM-47 assessor answer for one EA-TRL item, with ASM-48 hashed evidence links.",
+  "type": "object",
+  "required": [
+    "response_id",
+    "cycle_id",
+    "item_id",
+    "assessor_id",
+    "answered_at"
+  ],
+  "properties": {
+    "response_id": {
+      "type": "string"
+    },
+    "cycle_id": {
+      "type": "string"
+    },
+    "item_id": {
+      "type": "string",
+      "pattern": "^(STR|GRC|DAT|PLT|MAL|APR|SEC|ETH|TAL|VAL|OBS|ECO)-\\d{2}$"
+    },
+    "assessor_id": {
+      "type": "string"
+    },
+    "score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+    },
+    "reason_code": {
+      "enum": [
+        "NA",
+        "NC",
+        "RE",
+        "PD",
+        "NR",
+        null
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 280
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "artifact_uri",
+          "hash_sha256",
+          "source_system"
+        ],
+        "properties": {
+          "artifact_uri": {
+            "type": "string"
+          },
+          "hash_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_system": {
+            "type": "string"
+          },
+          "sample_method": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "answered_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}

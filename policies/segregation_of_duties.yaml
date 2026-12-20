@@ -1,0 +1,16 @@
+incompatible_roles:
+  - [vendor_master_maintainer, payment_releaser]
+  - [payment_initiator, final_payment_approver]
+  - [journal_preparer, journal_final_approver]
+  - [bank_reconciliation_preparer, bank_reconciliation_final_reviewer]
+  - [tax_return_preparer, statutory_signatory]
+compensating_controls:
+  require_documented_exception: true
+  require_independent_reviewer: true
+  require_expiry: true
+# AI maturity and framework improvement (Improvement Plan ASM-43, IMP-09)
+ai_governance_incompatible_roles:
+  - [improvement_candidate_generator, improvement_judge]
+  - [maturity_assessor, assessed_process_owner]
+  - [improvement_proposer, promotion_gate_approver]
+  - [covenant_human_owner, final_approver_of_same_transaction]

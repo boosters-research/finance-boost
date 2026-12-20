@@ -1,0 +1,19 @@
+roles:
+  - role: group_cfo
+    scope: group
+    permissions: [read, analyse, approve_within_doa]
+  - role: entity_controller
+    scope: assigned_entities
+    permissions: [read, analyse, prepare_journal, review_close]
+  - role: treasury_operator
+    scope: assigned_entities
+    permissions: [read_bank, prepare_transfer]
+  - role: payment_approver
+    scope: assigned_entities
+    permissions: [approve_payment_within_doa]
+  - role: auditor
+    scope: explicitly_granted_entities
+    permissions: [read_evidence, read_audit_log]
+  - role: policy_administrator  # advanced user: scripts/policy_settings.py
+    scope: group
+    permissions: [read, edit_policy_settings]

@@ -1,0 +1,22 @@
+{
+  "decision_id": "KBVS-ARCH-001",
+  "statement": "Select the KBVS architecture for build (SCOPE-AFIP-KBVS-001 section 12).",
+  "single_choice": true,
+  "note": "Cost is scored as affordability (A4 Extend Wiki, the cheapest at $120k, scores 9), so its direction is benefit. The source document originally normalised it as a cost criterion and was corrected on 2026-12-21; see docs/IMPROVEMENT_IMPLEMENTATION.md review finding RF-05.",
+  "criteria": [
+    {"id": "ttv", "name": "Time-to-value", "weight": 0.20, "direction": "benefit"},
+    {"id": "cost", "name": "Cost (affordability score)", "weight": 0.15, "direction": "benefit"},
+    {"id": "diff", "name": "Differentiation", "weight": 0.15, "direction": "benefit"},
+    {"id": "risk", "name": "Risk (higher = lower risk)", "weight": 0.15, "direction": "benefit"},
+    {"id": "scale", "name": "Scalability", "weight": 0.15, "direction": "benefit"},
+    {"id": "ux", "name": "UX quality", "weight": 0.20, "direction": "benefit"}
+  ],
+  "alternatives": [
+    {"id": "A1_buy", "scores": {"ttv": 9, "cost": 4, "diff": 4, "risk": 8, "scale": 8, "ux": 7}, "budget": 450000},
+    {"id": "A2_build_3d", "scores": {"ttv": 7, "cost": 2, "diff": 9, "risk": 7, "scale": 7, "ux": 9}, "budget": 650000},
+    {"id": "A3_hybrid_oss", "scores": {"ttv": 6, "cost": 6, "diff": 7, "risk": 6, "scale": 8, "ux": 8}, "budget": 560000},
+    {"id": "A4_extend_wiki", "scores": {"ttv": 10, "cost": 9, "diff": 2, "risk": 9, "scale": 5, "ux": 4}, "budget": 120000}
+  ],
+  "constraints": {"budget": 600000},
+  "u_target": 0.5
+}
