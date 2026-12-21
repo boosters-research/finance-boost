@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from validate_record import validate  # noqa: E402
 
-PAY = dict(payment_id="p", tenant_id="t", entity_id="e", beneficiary_id="b", amount=1, currency="INR", purpose="x", status="DRAFT")
+PAY = dict(payment_id="p", tenant_id="t", entity_id="e", beneficiary_id="b", amount="1.00", currency="INR", purpose="x", status="DRAFT")
 CHG = dict(change_id="c", source_finding_ids=["f"], hypothesis="h", change_type="skill", status="PROPOSED", decision_record_ref="r")
 
 
@@ -28,3 +28,9 @@ def test_generator_never_judges_its_own_change():
     assert change(["m2"], "GATED") == []
     assert change(["m1"]) and change(["m2", " M1 "])
     assert validate("improvement_change", {**CHG, "status": "PROMOTED"})  # separation record is missing
+
+
+def test_payment_amount_is_exact_positive_decimal_text():
+    assert validate("payment", {**PAY, "amount": "11800.50"}) == []
+    for bad in (11800, 11800.5, "0", "0.00", "-5.00", "1,000.00", "12.3456789", "abc", ""):
+        assert validate("payment", {**PAY, "amount": bad}), bad

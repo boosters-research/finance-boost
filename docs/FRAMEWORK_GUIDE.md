@@ -264,7 +264,7 @@ Organisation, CountryProfile, LegalEntity, EntityRelationship, Party, Customer, 
 |---|---|---|
 | `task.schema.json` | task_id, tenant_id, entity_id, skill_id, created_at, inputs, permission_class | Carries autonomy_level, approval_ref, idempotency_key, trace_id |
 | `event.schema.json` | event_id, event_type, tenant_id, entity_id, occurred_at, source | Correlation ID optional |
-| `payment.schema.json` 2.0.0 | payment_id, tenant_id, entity_id, beneficiary_id, amount (>0), currency (3 chars), purpose, status | From APPROVED onwards, approval_version and payload_hash are also required |
+| `payment.schema.json` 3.0.0 | payment_id, tenant_id, entity_id, beneficiary_id, amount (positive decimal text), currency (3 capital letters), purpose, status | From APPROVED onwards, approval_version and payload_hash are also required |
 | `obligation.schema.json` 2.0.0 | obligation_id, tenant_id, entity_id, jurisdiction, category, owner, due_date, status, rule_version | Categories: statutory, regulatory, contractual, board/governance, internal policy, optional management |
 | `journal`, `invoice`, `bank_transaction`, `customer`, `vendor` (0.7.0) | tenant_id, entity_id, source_system, source_record_id and the record's own fields | Decimal amounts as text; journals must balance; invoice total = net + tax; approvals required before posting or paying |
 | 0.2.0 additions | `ai_pair_covenant`, `pair_task_ledger_entry`, `audit_response`, `readiness_score`, `maturity_finding`, `improvement_change` | See section 12 |

@@ -560,7 +560,7 @@ Every detailed interaction in Parts 2 to 5 should record: ID, screen, actor, ent
 
 # **7. Screen index (all parts)**
 
-Screen numbers are unique across the pack. Part 4's screens use the prefix "UX-C" (compliance), because Part 3 already uses UX-36 to UX-46. Part 2's organisation register screens were renumbered UX-15D to UX-15G for the same reason.
+Screen numbers are unique across the pack, with one agreed exception: UX-47. Part 4's screens use the prefix "UX-C" (compliance), because Part 3 already uses UX-36 to UX-46. Part 2's organisation register screens were renumbered UX-15D to UX-15G for the same reason.
 
 | Screens | Area | Part |
 |---|---|---|
@@ -578,7 +578,7 @@ Screen numbers are unique across the pack. Part 4's screens use the prefix "UX-C
 | UX-47 to UX-50 | Analytics hub, AI assistant, agent activity, agent governance | 5 |
 | UX-51 to UX-75 | Dashboards, reports, data quality, notifications, AI history, security, access, retention, help, accessibility, system status, imports, exceptions, permission review | 5 |
 
-**Note on UX-47:** Part 3 uses UX-47 for the Finance AI Agent Workspace, and Part 5 uses it for the Analytics Hub. This clash is open and needs a decision.
+**Note on UX-47:** Part 3 uses UX-47 for the Finance AI Agent Workspace, and Part 5 uses it for the Analytics Hub. Both keep the number, as decided on 21 December 2026. Always name the part or the screen title with UX-47.
 
 ---
 

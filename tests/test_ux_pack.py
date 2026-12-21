@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PARTS = {n: (ROOT / f"Finance Boost {n}.txt").read_text(encoding="utf-8") for n in range(1, 6)}
-OPEN_CLASHES = {"UX-47"}  # part 3 and part 5 both use it; awaiting a decision
+SHARED = {"UX-47"}  # Salil Mishra, 21 Dec 2026: parts 3 and 5 both keep UX-47
 
 
 def defined(text):
@@ -26,7 +26,7 @@ def test_each_screen_number_is_defined_in_one_part_only():
     seen = {}
     for n, text in PARTS.items():
         for i in defined(text):
-            if i in seen and i not in OPEN_CLASHES:
+            if i in seen and i not in SHARED:
                 raise AssertionError(f"{i} is defined in part {seen[i]} and part {n}")
             seen.setdefault(i, n)
     assert {f"UX-{n:02d}" for n in range(1, 15)} <= set(seen)

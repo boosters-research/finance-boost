@@ -74,6 +74,8 @@ def rules(contract: str, record: dict) -> list[str]:
             errs.append("$.total_amount: must equal net_amount plus tax_amount")
         if record["due_date"] < record["invoice_date"]:
             errs.append("$.due_date: is before the invoice date")
+    if contract == "payment" and _decimal(record["amount"]) <= 0:
+        errs.append("$.amount: must be more than zero")
     if contract == "bank_transaction" and _decimal(record["amount"]) == 0:
         errs.append("$.amount: cannot be zero")
     return errs

@@ -3,10 +3,13 @@ Schemas are provider-neutral and should be versioned. Use backward-compatible ad
 
 AI governance contracts (0.2.0): `ai_pair_covenant` (ASM-54/55), `pair_task_ledger_entry` (ASM-56), `audit_response` (ASM-47/48), `readiness_score` (ASM-50/51), `maturity_finding` (ASM-36/37) and `improvement_change` (IMP-01…15, ASM-25/30/40).
 
+## Payment 3.0.0 (21 December 2026)
+Salil Mishra approved this breaking change on 21 December 2026. `amount` is now positive decimal text, such as `"11800.00"`, like the other finance records, so amounts are never rounded. `currency` must be three capital letters.
+
+To convert older records, write the amount as text with its exact decimals, for example `11800` becomes `"11800.00"`. Never convert through a floating-point number. No system used version 2.0.0, so no stored data needs converting.
+
 ## Core finance records (1.0.0, 21 December 2026)
 `journal`, `invoice`, `bank_transaction`, `customer` and `vendor`. Each needs tenant, entity, source system and source record ID. Amounts are decimal text, such as `"11800.00"`, so they are never rounded. The checker also tests that journals balance in each currency and that invoice totals equal net plus tax. A valid example of each contract is in `contracts/examples/`.
-
-`payment` still stores its amount as a number. Changing it to text would be another breaking change, so it waits for a decision.
 
 ## Version 2.0.0 (21 December 2026)
 Salil Mishra approved these breaking changes on 20 December 2026. No system used the earlier versions, so no data needs converting.

@@ -3,7 +3,7 @@
   "tenant_id": "demo",
   "entity_id": "E1",
   "beneficiary_id": "V1",
-  "amount": 11800,
+  "amount": "11800.00",
   "currency": "INR",
   "purpose": "Invoice INV-9",
   "status": "APPROVED",
