@@ -31,7 +31,8 @@ The version lives in three places that must agree, and `build_release.py check` 
 
 ## How a release is built
 
-Pushing the tag starts `.github/workflows/release.yml`:
+Pushing the tag starts `.github/workflows/release.yml`. On a pull request that changes the scripts, tests, `VERSION`, `CHANGELOG.md` or the workflow, steps 1 and 2 also run, without publishing anything.
+
 
 1. **Gates** (Linux): the tag must equal `v` + `VERSION`, then `python scripts/build_release.py check` must pass. That checks the version in all three places, a clean tree, the test suite, `register.py check`, `validate_repository.py`, and the 100-case simulation, and that none of these changed a tracked file.
 2. **Executables** (Windows, Linux, macOS in parallel): PyInstaller builds `fb`, then each runner runs `fb --version` and `fb register check` on the built file before keeping it.
@@ -80,7 +81,8 @@ Copy this list into the release's tracking issue or PR and tick each line. A rel
 
 ### 6. Tag and build
 - [ ] The tag is `v<version>`, on the merge commit that holds the version bump.
-- [ ] The tag is pushed: `git tag v<version> && git push origin v<version>`.
+- [ ] The tag is pushed: `git tag v<version> && git push origin v<version>`. Another way is on the website: Releases, then Draft a new release, then create tag `v<version>` on `main` and publish. The workflow adds the files to that release.
+- [ ] The pull request that changed the release tooling showed the gates and all three executable builds passing.
 - [ ] The release workflow finished with every job green.
 - [ ] If a job failed, the cause is fixed on `main`, and the release goes out under the next PATCH version. The tag is never moved or reused.
 
