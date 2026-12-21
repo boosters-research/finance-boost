@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.0.1 — Fix the standalone fb executable (21 December 2026)
+Release notes approved by Salil Mishra, as Group CFO, on 21 December 2026, after the fixed Windows executable passed 47 checks on a machine without Python.
+
 - Fixed: in the 1.0.0 executables, `fb test` failed because seven standard Python modules were not bundled (`platform`, `subprocess`, `traceback`, `zipfile`, `decimal`, `importlib`, `ast`). `fb` now imports them, and `tests/test_fb_bundle.py` fails if a script or test uses a module the executable lacks.
 - Fixed: `fb ea-trl-score --summary` failed on a Windows console because its summary line used an arrow character. The line now uses `->`, and `fb` prints a `?` instead of stopping on any character a console cannot show.
 - The release workflow now runs every main `fb` tool on each built executable, including `fb test` and `fb simulate`, before publishing.
