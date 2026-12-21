@@ -1,0 +1,11 @@
+{
+  "obligation_id": "o-1",
+  "tenant_id": "demo",
+  "entity_id": "E1",
+  "jurisdiction": "IN",
+  "category": "STATUTORY",
+  "owner": "EMP-07",
+  "due_date": "2027-01-20",
+  "status": "OPEN",
+  "rule_version": "demo-1"
+}

@@ -7,6 +7,7 @@
 | Default human owner role | Credit Manager (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | CRM P0 (read); TALLY P2 (prepare drafts); SAP P2 (prepare drafts). Nothing else. |
 | Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
 | Workflows | WF06 Credit approval, WF35 Credit review |
 | Review | Per run; owner samples 100% |

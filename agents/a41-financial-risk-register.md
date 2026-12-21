@@ -7,6 +7,7 @@
 | Default human owner role | Chief Risk Officer (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | DMS P2 (prepare drafts); BI P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/RISK-ORCHESTRATOR.md` |
 | Workflows | WF36 Financial risk review |
 | Review | Monthly; owner samples 25% |

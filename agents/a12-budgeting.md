@@ -7,6 +7,7 @@
 | Default human owner role | Head of FP&A (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | TALLY P0 (read); SAP P0 (read); HRMS P0 (read); BI P2 (prepare drafts). Nothing else. |
 | Coordinated by | `orchestrators/FPA-ORCHESTRATOR.md` |
 | Workflows | WF31 Budget |
 | Review | Per cycle; owner samples 25% |

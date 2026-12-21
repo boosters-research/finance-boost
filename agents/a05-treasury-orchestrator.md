@@ -7,6 +7,7 @@
 | Default human owner role | Group Treasurer (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Analyse |
+| Tools | BANK P1 (read and analyse); TALLY P1 (read and analyse); SAP P1 (read and analyse); BANK P3 only for the switched-off execution task. Nothing else. |
 | Coordinated by | `orchestrators/TREASURY-ORCHESTRATOR.md` |
 | Workflows | WF15 Payment release, WF22 Bank reconciliation, WF34 Cash stress incident |
 | Review | Weekly; owner samples 25% |

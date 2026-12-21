@@ -7,6 +7,7 @@
 | Default human owner role | FP&A Manager (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | BI P1 (read and analyse); TALLY P0 (read); SAP P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/RISK-ORCHESTRATOR.md` |
 | Workflows | WF33 Variance incident, WF34 Cash stress incident |
 | Review | Weekly; owner samples 10% |

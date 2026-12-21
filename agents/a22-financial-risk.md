@@ -7,6 +7,7 @@
 | Default human owner role | Chief Risk Officer (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse); BI P1 (read and analyse); BANK P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/RISK-ORCHESTRATOR.md` |
 | Workflows | WF36 Financial risk review |
 | Review | Monthly; owner samples 10% |

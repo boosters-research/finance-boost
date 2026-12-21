@@ -14,45 +14,45 @@ It must distinguish statutory obligations from regulatory, contractual, governan
 
 | Domain               | Screen ID | Screen name                              |
 | -------------------- | --------- | ---------------------------------------- |
-| Compliance overview  | UX-36     | Compliance Dashboard                     |
-| Compliance overview  | UX-36A    | Country Compliance Overview              |
-| Compliance overview  | UX-36B    | Entity Compliance Overview               |
-| Applicability        | UX-36C    | Applicability Assessment                 |
-| Obligation register  | UX-37     | Obligation Register                      |
-| Obligation register  | UX-37A    | Obligation Detail                        |
-| Obligation register  | UX-37B    | Applicability Rules and Evidence         |
-| Obligation register  | UX-37C    | Compliance Calendar                      |
-| Filing management    | UX-38     | Filing Workspace                         |
-| Filing management    | UX-38A    | Filing Preparation                       |
-| Filing management    | UX-38B    | Filing Review and Approval               |
-| Filing management    | UX-38C    | Filing Submission and Acknowledgement    |
-| Filing management    | UX-38D    | Filing Corrections and Revisions         |
-| Regulatory change    | UX-39     | Regulatory Change Centre                 |
-| Regulatory change    | UX-39A    | Regulatory Impact Assessment             |
-| Document management  | UX-40     | Document Register                        |
-| Document management  | UX-40A    | Document Detail and Version History      |
-| Document management  | UX-40B    | Document Request and Collection          |
-| Document management  | UX-40C    | Document Classification and Verification |
-| Audit evidence       | UX-41     | Audit Evidence Room                      |
-| Audit evidence       | UX-41A    | Audit Request Management                 |
-| Audit evidence       | UX-41B    | Evidence Review and Sign-off             |
-| Corporate governance | UX-42     | Corporate Registers                      |
-| Corporate governance | UX-42A    | Director and Officer Register            |
-| Corporate governance | UX-42B    | Shareholder and Ownership Register       |
-| Corporate governance | UX-42C    | Beneficial Ownership Register            |
-| Corporate governance | UX-42D    | Banking Mandates and Signatories         |
-| Corporate governance | UX-42E    | Board and Committee Register             |
-| Corporate governance | UX-42F    | Licences and Registrations               |
-| Workflow management  | UX-43     | Workflow Library                         |
-| Workflow management  | UX-44     | Workflow Builder                         |
-| Workflow management  | UX-44A    | Workflow Form Designer                   |
-| Workflow management  | UX-44B    | Workflow Routing and Approval Designer   |
-| Workflow management  | UX-44C    | Workflow Validation and Publishing       |
-| Workflow management  | UX-45     | Workflow Calendar                        |
-| Workflow management  | UX-46     | Workflow Run Detail                      |
-| Workflow management  | UX-46A    | Task and Submission Detail               |
-| Workflow management  | UX-46B    | Review and Acknowledgement               |
-| Workflow management  | UX-46C    | Escalation and Exception Management      |
+| Compliance overview  | UX-C36    | Compliance Dashboard                     |
+| Compliance overview  | UX-C36A   | Country Compliance Overview              |
+| Compliance overview  | UX-C36B   | Entity Compliance Overview               |
+| Applicability        | UX-C36C   | Applicability Assessment                 |
+| Obligation register  | UX-C37    | Obligation Register                      |
+| Obligation register  | UX-C37A   | Obligation Detail                        |
+| Obligation register  | UX-C37B   | Applicability Rules and Evidence         |
+| Obligation register  | UX-C37C   | Compliance Calendar                      |
+| Filing management    | UX-C38    | Filing Workspace                         |
+| Filing management    | UX-C38A   | Filing Preparation                       |
+| Filing management    | UX-C38B   | Filing Review and Approval               |
+| Filing management    | UX-C38C   | Filing Submission and Acknowledgement    |
+| Filing management    | UX-C38D   | Filing Corrections and Revisions         |
+| Regulatory change    | UX-C39    | Regulatory Change Centre                 |
+| Regulatory change    | UX-C39A   | Regulatory Impact Assessment             |
+| Document management  | UX-C40    | Document Register                        |
+| Document management  | UX-C40A   | Document Detail and Version History      |
+| Document management  | UX-C40B   | Document Request and Collection          |
+| Document management  | UX-C40C   | Document Classification and Verification |
+| Audit evidence       | UX-C41    | Audit Evidence Room                      |
+| Audit evidence       | UX-C41A   | Audit Request Management                 |
+| Audit evidence       | UX-C41B   | Evidence Review and Sign-off             |
+| Corporate governance | UX-C42    | Corporate Registers                      |
+| Corporate governance | UX-C42A   | Director and Officer Register            |
+| Corporate governance | UX-C42B   | Shareholder and Ownership Register       |
+| Corporate governance | UX-C42C   | Beneficial Ownership Register            |
+| Corporate governance | UX-C42D   | Banking Mandates and Signatories         |
+| Corporate governance | UX-C42E   | Board and Committee Register             |
+| Corporate governance | UX-C42F   | Licences and Registrations               |
+| Workflow management  | UX-C43    | Workflow Library                         |
+| Workflow management  | UX-C44    | Workflow Builder                         |
+| Workflow management  | UX-C44A   | Workflow Form Designer                   |
+| Workflow management  | UX-C44B   | Workflow Routing and Approval Designer   |
+| Workflow management  | UX-C44C   | Workflow Validation and Publishing       |
+| Workflow management  | UX-C45    | Workflow Calendar                        |
+| Workflow management  | UX-C46    | Workflow Run Detail                      |
+| Workflow management  | UX-C46A   | Task and Submission Detail               |
+| Workflow management  | UX-C46B   | Review and Acknowledgement               |
+| Workflow management  | UX-C46C   | Escalation and Exception Management      |
 
 # **4.2 Compliance UX architecture**
 
@@ -131,7 +131,7 @@ It must distinguish statutory obligations from regulatory, contractual, governan
 
 **Important distinction:** internal approval, submission, acknowledgement and regulatory acceptance are different events. The interface must never treat one as proof of another.
 
-# **4.3 UX-36 — Compliance Dashboard**
+# **4.3 UX-C36 — Compliance Dashboard**
 
 **Purpose:** Give management and compliance teams an actionable view of obligations, upcoming deadlines, overdue items, filings, evidence gaps and regulatory risk.
 
@@ -218,7 +218,7 @@ Completed obligations
 | Evidence        | Missing, pending, verified                                             |
 | Filing state    | Draft, review, submitted, accepted, rejected                           |
 
-### **UX-36 acceptance criteria**
+### **UX-C36 acceptance criteria**
 
 | ID      | Test                      | Expected result                                            |
 | ------- | ------------------------- | ---------------------------------------------------------- |
@@ -231,7 +231,7 @@ Completed obligations
 | CMP-007 | View group completion     | Group totals do not expose restricted entity details       |
 | CMP-008 | Open licence expiry alert | Licence record and renewal workflow are accessible         |
 
-# **4.4 UX-36A / UX-36B — Country and Entity Compliance Overview**
+# **4.4 UX-C36A / UX-C36B — Country and Entity Compliance Overview**
 
 ### **Country compliance workspace**
 
@@ -293,7 +293,7 @@ Completed obligations
 - Each reassessment retains the old and new facts, affected rules and reviewer decision.
 - Group users can identify country-level risk without automatically receiving access to all underlying restricted records.
 
-# **4.5 UX-36C — Applicability Assessment**
+# **4.5 UX-C36C — Applicability Assessment**
 
 **Purpose:** Determine which compliance obligations apply to each legal entity, based on verified entity facts and version-controlled regulatory rules.
 
@@ -410,7 +410,7 @@ This is a critical control screen. A compliance platform must not generate a sup
 | APP-009 | Conditional obligation is created       | Trigger condition and monitoring owner are assigned           |
 | APP-010 | Assessment is approved                  | Obligation generation uses the approved assessment version    |
 
-# **4.6 UX-37 — Obligation Register**
+# **4.6 UX-C37 — Obligation Register**
 
 **Purpose:** Maintain the authoritative register of all obligations across the group, with ownership, applicability, due dates, filing requirements, evidence and status.
 
@@ -499,7 +499,7 @@ This is a critical control screen. A compliance platform must not generate a sup
 | OBL-007 | Export register     | Export preserves filter scope and relevant metadata |
 | OBL-008 | Reassess obligation | New assessment does not erase historic cycle data   |
 
-## **4.6.1 UX-37A — Obligation Detail**
+## **4.6.1 UX-C37A — Obligation Detail**
 
 ### **Obligation detail layout**
 
@@ -533,7 +533,7 @@ This is a critical control screen. A compliance platform must not generate a sup
 | Close cycle            | Require completion criteria                                               |
 | Escalate               | Notify configured escalation owner                                        |
 
-## **4.6.2 UX-37B — Applicability Rules and Evidence**
+## **4.6.2 UX-C37B — Applicability Rules and Evidence**
 
 This is the controlled administration interface for regulatory content owners and legal reviewers.
 
@@ -552,7 +552,7 @@ This is the controlled administration interface for regulatory content owners an
 
 **Rule editor safeguards:** only authorised regulatory-content administrators may modify rules. A rule cannot be published without source, effective date, review evidence, test results and approval. Rule changes must not retroactively rewrite previously approved filing cycles.
 
-## **4.6.3 UX-37C — Compliance Calendar**
+## **4.6.3 UX-C37C — Compliance Calendar**
 
 ### **Calendar views**
 
@@ -597,7 +597,7 @@ Each calendar item should show:
 
 These are example operational reminders, not statutory due dates. Legal due dates must be sourced from the applicable official rule, including extensions and changes.
 
-# **4.7 UX-38 — Filing Workspace**
+# **4.7 UX-C38 — Filing Workspace**
 
 **Purpose:** Manage external filings and submissions from preparation through internal approval, submission, acknowledgement, acceptance, correction and retention.
 
@@ -657,7 +657,7 @@ The system must not assume all listed categories apply to all entity types.
 | Filing document      | Final submitted copy                       |
 | Payment reference    | Fee / tax payment reference where relevant |
 
-## **4.7.1 UX-38A — Filing Preparation**
+## **4.7.1 UX-C38A — Filing Preparation**
 
 ### **Filing preparation sections**
 
@@ -706,7 +706,7 @@ AI-generated content must be visually distinguishable from verified source data 
 | Payment              | Fee / tax payment status where applicable      |
 | Deadline             | Filing due date and extension status           |
 
-## **4.7.2 UX-38B — Filing Review and Approval**
+## **4.7.2 UX-C38B — Filing Review and Approval**
 
 ### **Review workspace**
 
@@ -745,7 +745,7 @@ AI-generated content must be visually distinguishable from verified source data 
 | Reviewer and preparer conflict   | Enforce configured segregation-of-duties policy             |
 | External advisor prepares filing | Require internal authorised review / approval as configured |
 
-## **4.7.3 UX-38C — Filing Submission and Acknowledgement**
+## **4.7.3 UX-C38C — Filing Submission and Acknowledgement**
 
 ### **Submission modes**
 
@@ -796,7 +796,7 @@ Exception states:
 
 **Critical:** the platform must not mark a filing as accepted solely because a user clicked “Submit” or uploaded a file. Acceptance must be supported by a reliable external status or documented manual verification.
 
-## **4.7.4 UX-38D — Filing Corrections and Revisions**
+## **4.7.4 UX-C38D — Filing Corrections and Revisions**
 
 | Scenario                                        | Required handling                                 |
 | ----------------------------------------------- | ------------------------------------------------- |
@@ -824,7 +824,7 @@ Exception states:
 | FIL-009 | View filing history                        | All submissions, receipts and corrections are visible                |
 | FIL-010 | Export filing package                      | Includes final submitted copy, approval and acknowledgement          |
 
-# **4.8 UX-39 — Regulatory Change Centre**
+# **4.8 UX-C39 — Regulatory Change Centre**
 
 **Purpose:** Monitor changes to laws, regulations, circulars, notifications, regulator directions and official filing requirements, then determine which entities, obligations, workflows and policies may be affected.
 
@@ -845,7 +845,7 @@ The platform should separate regulatory information discovery from approved lega
 | Workflow changes required   | Changes to filing or compliance workflows    |
 | Unresolved interpretation   | Items requiring legal opinion                |
 
-### **UX-39 change register fields**
+### **UX-C39 change register fields**
 
 | Field                | Description                                                   |
 | -------------------- | ------------------------------------------------------------- |
@@ -877,7 +877,7 @@ The platform should separate regulatory information discovery from approved lega
 
 Rejected or irrelevant changes should be retained with a reason rather than deleted.
 
-## **4.8.1 UX-39A — Regulatory Impact Assessment**
+## **4.8.1 UX-C39A — Regulatory Impact Assessment**
 
 ### **Impact assessment sections**
 
@@ -924,7 +924,7 @@ Rejected or irrelevant changes should be retained with a reason rather than dele
 | REG-009 | AI proposes a legal interpretation   | Require human review before rule publication                    |
 | REG-010 | Rule update is published             | New rule version and affected obligations are traceable         |
 
-# **4.9 UX-40 — Document Register**
+# **4.9 UX-C40 — Document Register**
 
 **Purpose:** Provide a central, searchable, version-controlled repository for corporate, finance, compliance, tax, governance, contractual and audit documents.
 
@@ -951,7 +951,7 @@ The document register is not merely a file-storage screen. It must manage docume
 | Internal policies  | Finance policy, DoA, procurement policy, compliance policy                        |
 | Operational        | Process records, certifications, operating licences                               |
 
-### **UX-40 main register layout**
+### **UX-C40 main register layout**
 
 | Column              | Description                                        |
 | ------------------- | -------------------------------------------------- |
@@ -1009,7 +1009,7 @@ The document register is not merely a file-storage screen. It must manage docume
 | Place on legal hold | Prevent deletion / disposition where required          |
 | Supersede           | Link replacement document                              |
 
-## **4.9.1 UX-40A — Document Detail and Version History**
+## **4.9.1 UX-C40A — Document Detail and Version History**
 
 ### **Document detail layout**
 
@@ -1042,7 +1042,7 @@ The document register is not merely a file-storage screen. It must manage docume
 
 A replacement document must not silently overwrite the previous version. A document uploaded by a user must not automatically be considered verified.
 
-## **4.9.2 UX-40B — Document Request and Collection**
+## **4.9.2 UX-C40B — Document Request and Collection**
 
 **Purpose:** Collect missing records from directors, employees, entity administrators, finance teams and external advisors.
 
@@ -1088,7 +1088,7 @@ Exceptions:
 - Reminders and escalations are recorded.
 - External contributors cannot browse the wider document repository.
 
-## **4.9.3 UX-40C — Document Classification and Verification**
+## **4.9.3 UX-C40C — Document Classification and Verification**
 
 ### **Classification fields**
 
@@ -1137,7 +1137,7 @@ Exceptions:
 | DOC-011 | User downloads restricted document     | Permission and audit checks apply                           |
 | DOC-012 | OCR extracts uncertain value           | Value is flagged for verification, not treated as confirmed |
 
-# **4.10 UX-41 — Audit Evidence Room**
+# **4.10 UX-C41 — Audit Evidence Room**
 
 **Purpose:** Provide a controlled workspace for internal, statutory, tax, external and regulatory audit requests, supporting evidence, review comments, findings and remediation.
 
@@ -1169,7 +1169,7 @@ Exceptions:
 - Process and control review
 - Information security / systems audit
 
-## **4.10.1 UX-41A — Audit Request Management**
+## **4.10.1 UX-C41A — Audit Request Management**
 
 ### **Audit engagement fields**
 
@@ -1220,7 +1220,7 @@ Exceptions:
 - Withdrawn
 - Closed
 
-## **4.10.2 UX-41B — Evidence Review and Sign-off**
+## **4.10.2 UX-C41B — Evidence Review and Sign-off**
 
 ### **Evidence package**
 
@@ -1295,7 +1295,7 @@ Exceptions:
 | AUD-009 | Export audit package            | Index, evidence references and submission history are included |
 | AUD-010 | End engagement                  | Access is revoked or changed according to retention policy     |
 
-# **4.11 UX-42 — Corporate Registers**
+# **4.11 UX-C42 — Corporate Registers**
 
 **Purpose:** Maintain authoritative corporate records for each legal entity, with effective-dated changes, evidence, approvals and statutory reporting links.
 
@@ -1324,7 +1324,7 @@ Corporate registers should be entity-specific, with group-level visibility and c
 | Insurance register         | Policies, coverage and claims                        | Renewal and coverage monitoring            |
 | Contract register          | Material agreements and obligations                  | Renewal, termination and covenant alerts   |
 
-## **4.11.1 UX-42A — Director and Officer Register**
+## **4.11.1 UX-C42A — Director and Officer Register**
 
 ### **Register table fields**
 
@@ -1376,7 +1376,7 @@ Corporate registers should be entity-specific, with group-level visibility and c
 
 **Control:** A proposed appointment must not appear as an effective appointment until the required approval, effective date and supporting evidence are recorded.
 
-## **4.11.2 UX-42B — Shareholder and Ownership Register**
+## **4.11.2 UX-C42B — Shareholder and Ownership Register**
 
 ### **Ownership table**
 
@@ -1427,7 +1427,7 @@ The platform should compare:
 
 A difference must create an exception rather than silently adjusting the register.
 
-## **4.11.3 UX-42C — Beneficial Ownership Register**
+## **4.11.3 UX-C42C — Beneficial Ownership Register**
 
 **Purpose:** Identify and document ultimate beneficial ownership and control through direct and indirect ownership structures, in line with applicable local definitions and reporting requirements.
 
@@ -1482,7 +1482,7 @@ Illustrative structure only. Actual ownership and control must be supported by v
 - Restrict sensitive personal information to authorised users.
 - Do not infer beneficial ownership solely from names or incomplete ownership data.
 
-## **4.11.4 UX-42D — Banking Mandates and Signatories**
+## **4.11.4 UX-C42D — Banking Mandates and Signatories**
 
 ### **Banking mandate register**
 
@@ -1520,7 +1520,7 @@ Illustrative structure only. Actual ownership and control must be supported by v
 | Signatory leaves organisation | Trigger access and mandate review                        |
 | Bank account closes           | Preserve historic mandate and closure evidence           |
 
-## **4.11.5 UX-42E — Board and Committee Register**
+## **4.11.5 UX-C42E — Board and Committee Register**
 
 ### **Board and committee records**
 
@@ -1561,7 +1561,7 @@ Exceptions:
 - Preserve signed / approved minutes as controlled records.
 - Distinguish draft minutes from approved minutes.
 
-## **4.11.6 UX-42F — Licences and Registrations**
+## **4.11.6 UX-C42F — Licences and Registrations**
 
 ### **Licence register fields**
 
@@ -1617,7 +1617,7 @@ Exceptions:
 | CORP-013 | View corporate records              | Sensitive records are permission-filtered                                          |
 | CORP-014 | Export statutory register           | Export uses jurisdiction-specific format and effective-date logic where configured |
 
-# **4.12 UX-43 — Workflow Library**
+# **4.12 UX-C43 — Workflow Library**
 
 **Purpose:** Provide a reusable catalogue of standard, approved workflows that organisations can activate, configure and run without having to design every process from scratch.
 
@@ -1693,7 +1693,7 @@ Exceptions:
 | 12   | Approve activation  | Require configured authority            |
 | 13   | Activate            | Create active workflow version          |
 
-# **4.13 UX-44 — Workflow Builder**
+# **4.13 UX-C44 — Workflow Builder**
 
 **Purpose:** Allow authorised administrators to configure reusable workflows using controlled triggers, forms, validations, assignments, reviews, acknowledgements, approvals, evidence, reminders and escalations.
 
@@ -1778,7 +1778,7 @@ Validate completeness and exceptions
 | Risk classification    | Risk / criticality                          |
 | Status                 | Draft, validated, approved, active, retired |
 
-## **4.13.1 UX-44A — Workflow Form Designer**
+## **4.13.1 UX-C44A — Workflow Form Designer**
 
 ### **Form field catalogue**
 
@@ -1835,7 +1835,7 @@ Validate completeness and exceptions
 
 Conditional visibility must not erase previously submitted information. If a condition becomes false, historical responses remain preserved and the current form shows the field as not currently required.
 
-## **4.13.2 UX-44B — Workflow Routing and Approval Designer**
+## **4.13.2 UX-C44B — Workflow Routing and Approval Designer**
 
 ### **Routing configuration**
 
@@ -1889,7 +1889,7 @@ Conditional visibility must not erase previously submitted information. If a con
 - Changes to active workflows create a new version.
 - Existing workflow instances retain their original definition unless a controlled migration is approved.
 
-## **4.13.3 UX-44C — Workflow Validation and Publishing**
+## **4.13.3 UX-C44C — Workflow Validation and Publishing**
 
 ### **Pre-publication validation**
 
@@ -1943,7 +1943,7 @@ Conditional visibility must not erase previously submitted information. If a con
 | WF-011 | Configure acknowledgement          | Acknowledgement is not treated as approval       |
 | WF-012 | Change active workflow             | Change history and new version are recorded      |
 
-# **4.14 UX-45 — Workflow Calendar**
+# **4.14 UX-C45 — Workflow Calendar**
 
 **Purpose:** Provide an operational calendar of scheduled workflow cycles, compliance deadlines, approvals, reporting tasks and recurring management processes.
 
@@ -1990,7 +1990,7 @@ Conditional visibility must not erase previously submitted information. If a con
 - Group calendar summaries must not expose restricted underlying details.
 - Timezone display must distinguish local entity time from the user's display timezone.
 
-# **4.15 UX-46 — Workflow Run Detail**
+# **4.15 UX-C46 — Workflow Run Detail**
 
 **Purpose:** Show the complete lifecycle of an individual workflow execution, including its tasks, submissions, evidence, decisions, notifications and exceptions.
 
@@ -2045,7 +2045,7 @@ Exception states:
 
 An item can be submitted but not approved; acknowledged but not reviewed; approved but not closed if additional dependencies remain.
 
-## **4.15.1 UX-46A — Task and Submission Detail**
+## **4.15.1 UX-C46A — Task and Submission Detail**
 
 ### **Task fields**
 
@@ -2090,7 +2090,7 @@ An item can be submitted but not approved; acknowledged but not reviewed; approv
 | Reviewer comments  | Linked comments                         |
 | Status             | Submitted, returned, accepted, rejected |
 
-## **4.15.2 UX-46B — Review and Acknowledgement**
+## **4.15.2 UX-C46B — Review and Acknowledgement**
 
 ### **Review screen**
 
@@ -2133,7 +2133,7 @@ An item can be submitted but not approved; acknowledged but not reviewed; approv
 | Evidence           | Supporting material                          |
 | Delegation         | If acting under valid delegation             |
 
-## **4.15.3 UX-46C — Escalation and Exception Management**
+## **4.15.3 UX-C46C — Escalation and Exception Management**
 
 ### **Exception types**
 

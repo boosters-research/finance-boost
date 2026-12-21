@@ -7,6 +7,7 @@
 | Default human owner role | Group CFO (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse); BI P1 (read and analyse); DMS P0 (read). Nothing else. |
 | Coordinated by | CFO Orchestrator (`CFO-ORCHESTRATOR.md`) |
 | Workflows | WF33 Variance incident, WF34 Cash stress incident, WF36 Financial risk review |
 | Review | Weekly; owner samples 25% |

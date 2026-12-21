@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrganisationConfig",
+  "type": "object",
+  "required": [
+    "tenant",
+    "group",
+    "entities",
+    "governance"
+  ],
+  "properties": {
+    "tenant": {
+      "type": "object",
+      "required": [
+        "tenant_id",
+        "organisation_name",
+        "operating_countries",
+        "deployment_mode",
+        "greenfield_or_brownfield"
+      ],
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organisation_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operating_countries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "deployment_mode": {
+          "enum": [
+            "customer_cloud",
+            "provider_managed",
+            "self_hosted",
+            "hybrid"
+          ]
+        },
+        "greenfield_or_brownfield": {
+          "enum": [
+            "greenfield",
+            "brownfield"
+          ]
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "group_id",
+        "reporting_currency"
+      ],
+      "properties": {
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reporting_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "consolidation_enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "legal_name",
+          "country",
+          "functional_currency",
+          "financial_year"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "legal_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "functional_currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "financial_year": {
+            "type": "object",
+            "required": [
+              "start_month",
+              "start_day",
+              "end_month",
+              "end_day"
+            ],
+            "properties": {
+              "start_month": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "start_day": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 31
+              },
+              "end_month": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "end_day": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 31
+              }
+            }
+          }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "cfo_owner",
+        "controller_owner",
+        "compliance_owner",
+        "doa_policy",
+        "autonomy_policy"
+      ],
+      "properties": {
+        "doa_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autonomy_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

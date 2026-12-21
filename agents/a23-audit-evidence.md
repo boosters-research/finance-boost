@@ -7,6 +7,7 @@
 | Default human owner role | Internal Audit Lead (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | DMS P2 (prepare drafts); TALLY P0 (read); SAP P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/AUDIT-ORCHESTRATOR.md` |
 | Workflows | WF37 Audit request, WF38 Control remediation |
 | Review | Per run; owner samples 25% |

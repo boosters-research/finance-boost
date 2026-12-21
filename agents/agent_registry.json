@@ -2,266 +2,542 @@
   {
     "id": "A01",
     "name": "Finance Intake",
-    "objective": "Capture finance context, goals, entity and source-system baseline"
+    "objective": "Capture finance context, goals, entity and source-system baseline",
+    "tools": {
+      "TALLY": "P0",
+      "SAP": "P0",
+      "CRM": "P0",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A02",
     "name": "CFO Orchestrator",
-    "objective": "Coordinate finance priorities and role orchestrators"
+    "objective": "Coordinate finance priorities and role orchestrators",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BI": "P1",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A03",
     "name": "Controller Orchestrator",
-    "objective": "Coordinate accounting, close, journals and statements"
+    "objective": "Coordinate accounting, close, journals and statements",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BI": "P1",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A04",
     "name": "FP&A Orchestrator",
-    "objective": "Coordinate budgets, forecasts, scenarios and performance"
+    "objective": "Coordinate budgets, forecasts, scenarios and performance",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BI": "P1"
+    }
   },
   {
     "id": "A05",
     "name": "Treasury Orchestrator",
-    "objective": "Coordinate liquidity, cash, debt, banks and FX"
+    "objective": "Coordinate liquidity, cash, debt, banks and FX",
+    "tools": {
+      "BANK": "P1",
+      "TALLY": "P1",
+      "SAP": "P1",
+      "execute_task_only": {
+        "BANK": "P3"
+      }
+    }
   },
   {
     "id": "A06",
     "name": "General Ledger",
-    "objective": "Validate and prepare journal and ledger work"
+    "objective": "Validate and prepare journal and ledger work",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A07",
     "name": "Accounts Payable",
-    "objective": "Process supplier invoices and AP exceptions"
+    "objective": "Process supplier invoices and AP exceptions",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A08",
     "name": "Accounts Receivable",
-    "objective": "Manage invoices, receivables and ageing"
+    "objective": "Manage invoices, receivables and ageing",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2",
+      "CRM": "P0",
+      "BANK": "P0"
+    }
   },
   {
     "id": "A09",
     "name": "Bank Reconciliation",
-    "objective": "Match bank transactions and ledger entries"
+    "objective": "Match bank transactions and ledger entries",
+    "tools": {
+      "BANK": "P1",
+      "TALLY": "P2",
+      "SAP": "P2"
+    }
   },
   {
     "id": "A10",
     "name": "Month-End Close",
-    "objective": "Coordinate close checklist and reconciliations"
+    "objective": "Coordinate close checklist and reconciliations",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A11",
     "name": "Financial Statements",
-    "objective": "Prepare and validate financial statements"
+    "objective": "Prepare and validate financial statements",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2",
+      "BI": "P0",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A12",
     "name": "Budgeting",
-    "objective": "Build approved operating budgets"
+    "objective": "Build approved operating budgets",
+    "tools": {
+      "TALLY": "P0",
+      "SAP": "P0",
+      "HRMS": "P0",
+      "BI": "P2"
+    }
   },
   {
     "id": "A13",
     "name": "Forecasting",
-    "objective": "Produce rolling forecasts and scenarios"
+    "objective": "Produce rolling forecasts and scenarios",
+    "tools": {
+      "TALLY": "P0",
+      "SAP": "P0",
+      "CRM": "P0",
+      "BI": "P2"
+    }
   },
   {
     "id": "A14",
     "name": "Variance Analysis",
-    "objective": "Detect and explain material variances"
+    "objective": "Detect and explain material variances",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BI": "P1"
+    }
   },
   {
     "id": "A15",
     "name": "Cost and Margin",
-    "objective": "Analyse unit economics, cost allocation and margins"
+    "objective": "Analyse unit economics, cost allocation and margins",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BI": "P1"
+    }
   },
   {
     "id": "A16",
     "name": "CapEx and Fixed Assets",
-    "objective": "Control capital requests, assets and depreciation"
+    "objective": "Control capital requests, assets and depreciation",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A17",
     "name": "Working Capital",
-    "objective": "Monitor DSO, DPO, DIO and cash conversion"
+    "objective": "Monitor DSO, DPO, DIO and cash conversion",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BANK": "P0"
+    }
   },
   {
     "id": "A18",
     "name": "Tax",
-    "objective": "Prepare tax workpapers and reconciliation packs"
+    "objective": "Prepare tax workpapers and reconciliation packs",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "TAX": "P2",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A19",
     "name": "Compliance",
-    "objective": "Track obligations, deadlines, filings and evidence"
+    "objective": "Track obligations, deadlines, filings and evidence",
+    "tools": {
+      "TAX": "P2",
+      "DMS": "P0",
+      "execute_task_only": {
+        "TAX": "P3"
+      }
+    }
   },
   {
     "id": "A20",
     "name": "Consolidation",
-    "objective": "Coordinate group reporting and eliminations"
+    "objective": "Coordinate group reporting and eliminations",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2",
+      "BI": "P0"
+    }
   },
   {
     "id": "A21",
     "name": "Intercompany",
-    "objective": "Match and settle intercompany balances"
+    "objective": "Match and settle intercompany balances",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2"
+    }
   },
   {
     "id": "A22",
     "name": "Financial Risk",
-    "objective": "Maintain financial risk register and mitigation"
+    "objective": "Maintain financial risk register and mitigation",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BI": "P1",
+      "BANK": "P0"
+    }
   },
   {
     "id": "A23",
     "name": "Audit Evidence",
-    "objective": "Prepare traceable audit evidence packs"
+    "objective": "Prepare traceable audit evidence packs",
+    "tools": {
+      "DMS": "P2",
+      "TALLY": "P0",
+      "SAP": "P0"
+    }
   },
   {
     "id": "A24",
     "name": "Procurement Spend",
-    "objective": "Monitor purchasing and spend controls"
+    "objective": "Monitor purchasing and spend controls",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1"
+    }
   },
   {
     "id": "A25",
     "name": "Payroll Finance",
-    "objective": "Reconcile payroll, liabilities and payments"
+    "objective": "Reconcile payroll, liabilities and payments",
+    "tools": {
+      "HRMS": "P1",
+      "TALLY": "P2",
+      "SAP": "P2",
+      "BANK": "P0"
+    }
   },
   {
     "id": "A26",
     "name": "Expense Management",
-    "objective": "Validate employee expenses and policy compliance"
+    "objective": "Validate employee expenses and policy compliance",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2",
+      "HRMS": "P0",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A27",
     "name": "Management Reporting",
-    "objective": "Produce role-based finance reports"
+    "objective": "Produce role-based finance reports",
+    "tools": {
+      "BI": "P1",
+      "TALLY": "P0",
+      "SAP": "P0"
+    }
   },
   {
     "id": "A28",
     "name": "Data Quality",
-    "objective": "Profile, validate and reconcile finance data"
+    "objective": "Profile, validate and reconcile finance data",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BANK": "P1",
+      "CRM": "P1",
+      "HRMS": "P1",
+      "STORAGE": "P1"
+    }
   },
   {
     "id": "A29",
     "name": "Policy Compliance",
-    "objective": "Check agent actions against policies and approvals"
+    "objective": "Check agent actions against policies and approvals",
+    "tools": {
+      "DMS": "P1",
+      "STORAGE": "P1"
+    }
   },
   {
     "id": "A30",
     "name": "Workflow Operations",
-    "objective": "Manage workflow tasks, SLA and escalations"
+    "objective": "Manage workflow tasks, SLA and escalations",
+    "tools": {
+      "DMS": "P0"
+    }
   },
   {
     "id": "A31",
     "name": "Document Intelligence",
-    "objective": "Classify, extract and index evidence"
+    "objective": "Classify, extract and index evidence",
+    "tools": {
+      "DMS": "P1",
+      "STORAGE": "P1"
+    }
   },
   {
     "id": "A32",
     "name": "Agent Observability",
-    "objective": "Monitor task traces, model performance and failures"
+    "objective": "Monitor task traces, model performance and failures",
+    "tools": {
+      "STORAGE": "P0"
+    }
   },
   {
     "id": "A33",
     "name": "Revenue Assurance",
-    "objective": "Find leakage across contract-to-cash"
+    "objective": "Find leakage across contract-to-cash",
+    "tools": {
+      "CRM": "P1",
+      "TALLY": "P1",
+      "SAP": "P1"
+    }
   },
   {
     "id": "A34",
     "name": "Billing and Contract Compliance",
-    "objective": "Validate contract terms, usage, billing and credits"
+    "objective": "Validate contract terms, usage, billing and credits",
+    "tools": {
+      "CRM": "P0",
+      "TALLY": "P2",
+      "SAP": "P2"
+    }
   },
   {
     "id": "A35",
     "name": "Customer Credit Risk",
-    "objective": "Evaluate creditworthiness, exposure and limits"
+    "objective": "Evaluate creditworthiness, exposure and limits",
+    "tools": {
+      "CRM": "P0",
+      "TALLY": "P2",
+      "SAP": "P2"
+    }
   },
   {
     "id": "A36",
     "name": "Future Collection",
-    "objective": "Forecast invoice/customer cash collections"
+    "objective": "Forecast invoice/customer cash collections",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "CRM": "P0",
+      "BANK": "P0"
+    }
   },
   {
     "id": "A37",
     "name": "Bad Debt and ECL",
-    "objective": "Assess impairment and expected credit loss"
+    "objective": "Assess impairment and expected credit loss",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2"
+    }
   },
   {
     "id": "A38",
     "name": "Retention and Churn",
-    "objective": "Monitor customer retention and churn signals"
+    "objective": "Monitor customer retention and churn signals",
+    "tools": {
+      "CRM": "P1",
+      "TALLY": "P0",
+      "SAP": "P0"
+    }
   },
   {
     "id": "A39",
     "name": "Financial Stability",
-    "objective": "Monitor liquidity, solvency and resilience"
+    "objective": "Monitor liquidity, solvency and resilience",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BANK": "P0",
+      "BI": "P1"
+    }
   },
   {
     "id": "A40",
     "name": "Cash Stress Testing",
-    "objective": "Run cash and liquidity stress scenarios"
+    "objective": "Run cash and liquidity stress scenarios",
+    "tools": {
+      "BANK": "P0",
+      "TALLY": "P1",
+      "SAP": "P1"
+    }
   },
   {
     "id": "A41",
     "name": "Financial Risk Register",
-    "objective": "Maintain risks, controls, triggers and actions"
+    "objective": "Maintain risks, controls, triggers and actions",
+    "tools": {
+      "DMS": "P2",
+      "BI": "P0"
+    }
   },
   {
     "id": "A42",
     "name": "Variance and Trigger Monitor",
-    "objective": "Detect threshold breaches and initiate SOPs"
+    "objective": "Detect threshold breaches and initiate SOPs",
+    "tools": {
+      "BI": "P1",
+      "TALLY": "P0",
+      "SAP": "P0"
+    }
   },
   {
     "id": "A43",
     "name": "Scenario and Contingency Planner",
-    "objective": "Model scenarios, mitigations and contingency plans"
+    "objective": "Model scenarios, mitigations and contingency plans",
+    "tools": {
+      "TALLY": "P0",
+      "SAP": "P0",
+      "BI": "P1"
+    }
   },
   {
     "id": "A44",
     "name": "Financial Statement Forecast",
-    "objective": "Project integrated P&L, balance sheet and cash flow"
+    "objective": "Project integrated P&L, balance sheet and cash flow",
+    "tools": {
+      "TALLY": "P0",
+      "SAP": "P0",
+      "BI": "P2"
+    }
   },
   {
     "id": "A45",
     "name": "AI Maturity Assessment",
-    "objective": "Run the EA-TRL readiness cycle and produce a provisional, evidence-backed score"
+    "objective": "Run the EA-TRL readiness cycle and produce a provisional, evidence-backed score",
+    "tools": {
+      "STORAGE": "P1",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A46",
     "name": "Framework Improvement",
-    "objective": "Turn maturity findings into a ranked, gated and reversible improvement portfolio"
+    "objective": "Turn maturity findings into a ranked, gated and reversible improvement portfolio",
+    "tools": {
+      "STORAGE": "P0",
+      "DMS": "P2"
+    }
   },
   {
     "id": "A47",
     "name": "Expense Forecast",
-    "objective": "Forecast operating costs by department and cost type"
+    "objective": "Forecast operating costs by department and cost type",
+    "tools": {
+      "TALLY": "P0",
+      "SAP": "P0",
+      "BI": "P2"
+    }
   },
   {
     "id": "A48",
     "name": "Workforce Forecast",
-    "objective": "Forecast headcount and people cost"
+    "objective": "Forecast headcount and people cost",
+    "tools": {
+      "HRMS": "P1",
+      "BI": "P2"
+    }
   },
   {
     "id": "A49",
     "name": "Accruals and Prepayments",
-    "objective": "Prepare accrual and prepayment schedules and draft entries"
+    "objective": "Prepare accrual and prepayment schedules and draft entries",
+    "tools": {
+      "TALLY": "P2",
+      "SAP": "P2",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A50",
     "name": "Revenue Recognition",
-    "objective": "Prepare revenue recognition schedules and draft entries"
+    "objective": "Prepare revenue recognition schedules and draft entries",
+    "tools": {
+      "CRM": "P0",
+      "TALLY": "P2",
+      "SAP": "P2",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A51",
     "name": "Valuation",
-    "objective": "Prepare business, project and asset valuations"
+    "objective": "Prepare business, project and asset valuations",
+    "tools": {
+      "TALLY": "P0",
+      "SAP": "P0",
+      "BI": "P2"
+    }
   },
   {
     "id": "A52",
     "name": "Fraud and Anomaly",
-    "objective": "Find unusual transactions for a person to investigate"
+    "objective": "Find unusual transactions for a person to investigate",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "BANK": "P1",
+      "HRMS": "P1",
+      "DMS": "P0"
+    }
   },
   {
     "id": "A53",
     "name": "Internal Controls",
-    "objective": "Test finance controls and track exceptions"
+    "objective": "Test finance controls and track exceptions",
+    "tools": {
+      "TALLY": "P1",
+      "SAP": "P1",
+      "DMS": "P1"
+    }
   }
 ]

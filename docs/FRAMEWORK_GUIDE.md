@@ -264,8 +264,9 @@ Organisation, CountryProfile, LegalEntity, EntityRelationship, Party, Customer, 
 |---|---|---|
 | `task.schema.json` | task_id, tenant_id, entity_id, skill_id, created_at, inputs, permission_class | Carries autonomy_level, approval_ref, idempotency_key, trace_id |
 | `event.schema.json` | event_id, event_type, tenant_id, entity_id, occurred_at, source | Correlation ID optional |
-| `payment.schema.json` 2.0.0 | payment_id, tenant_id, entity_id, beneficiary_id, amount (>0), currency (3 chars), purpose, status | From APPROVED onwards, approval_version and payload_hash are also required |
+| `payment.schema.json` 3.0.0 | payment_id, tenant_id, entity_id, beneficiary_id, amount (positive decimal text), currency (3 capital letters), purpose, status | From APPROVED onwards, approval_version and payload_hash are also required |
 | `obligation.schema.json` 2.0.0 | obligation_id, tenant_id, entity_id, jurisdiction, category, owner, due_date, status, rule_version | Categories: statutory, regulatory, contractual, board/governance, internal policy, optional management |
+| `journal`, `invoice`, `bank_transaction`, `customer`, `vendor` (0.7.0) | tenant_id, entity_id, source_system, source_record_id and the record's own fields | Decimal amounts as text; journals must balance; invoice total = net + tax; approvals required before posting or paying |
 | 0.2.0 additions | `ai_pair_covenant`, `pair_task_ledger_entry`, `audit_response`, `readiness_score`, `maturity_finding`, `improvement_change` | See section 12 |
 
 Contract changes follow `contracts/README.md`: backward-compatible additions preferred; breaking changes need a new major version, migration plan, contract tests and consumer sign-off.
@@ -344,7 +345,7 @@ These are inputs the scaffold was derived from. They are much larger than the sc
 |---|---|
 | `Corporate Finance and Accounting Boost.txt` (MNC-FIN-PRD-001 v1.1, 21 Dec 2026) | Master product specification: vision, scope, group/country/entity architecture, roles and access, interaction catalogue, modules, three plans, calculation standards, canonical data model, workflow engine, the agent catalogue, orchestration, memory and observability, close controls, revenue/credit/collections, treasury, India-first tax and compliance, documents and evidence, integrations, security, runbooks, incidents, KPIs, testing, a Phase 0–6 implementation roadmap with a P0 backlog, production operations and prohibited behaviour |
 | `Finance Boost.txt` | Product spec for adaptive client intake, Plan–Current–Forecast and the periodic governance workflow builder (MECE segmentation, minimum intake formats, editability rules, payment approval and periodic workflow catalogues, India recordkeeping) |
-| `Finance Boost 2.txt` … `Finance Boost 5.txt` | UX handoff pack parts 2–5: onboarding and organisation setup; finance, accounting, treasury, reporting and consolidation screens (UX-29…47); compliance, tax, filings, documents, audit evidence and workflows; dashboards, AI/agent UX, design system, accessibility, security, error states, QA and UAT. Part 1 of the pack is not in the folder. |
+| `Finance Boost 2.txt` … `Finance Boost 5.txt` | UX handoff pack parts 1–5: product architecture, roles, navigation, journeys and global screens (part 1, written on 21 December 2026 because the original was missing); onboarding and organisation setup; finance, accounting, treasury, reporting and consolidation screens (UX-29…47); compliance, tax, filings, documents, audit evidence and workflows; dashboards, AI/agent UX, design system, accessibility, security, error states, QA and UAT. Part 1 was missing and was written from the other parts and the master specification. Screen numbers are unique across the pack; part 4 uses the prefix UX-C. |
 | `Agentic AI Framework for Corporate Finance.docx` | Narrative framework document (about 138k characters) |
 | `TOGAF_*.xlsx` (2 files) | 100-process discovery question banks by organisation size, with Gate 0, process mapping and scoring guides |
 | `Improvement Suggestion/` 00–06 | The Improvement Plan: D22–D25 data models, EA-TRL audit and scoring, stakeholder interaction model, intake form, AFIP/KBVS scope with decision model; 06 canvases page added in 0.2.0 |
@@ -375,7 +376,7 @@ py scripts/build_register_canvas.py
 
 Open `docs/REGISTER_CANVAS.html` in a browser to preview and proof every register and info document. Re-run the build after changing a register, contract or doc; the test suite fails if the canvas is stale.
 
-`tests/run_tests.py` runs the pytest-style tests with the standard library. With dev dependencies installed (`scripts/requirements-dev.txt`), `py -m pytest tests` runs the same suite.
+With the dev tools in `.venv`, run `.venv\\Scripts\\python -m pytest tests`. `tests/run_tests.py` runs the same tests with the standard library. With dev dependencies installed (`scripts/requirements-dev.txt`), `py -m pytest tests` runs the same suite.
 
 ---
 
@@ -384,10 +385,8 @@ Open `docs/REGISTER_CANVAS.html` in a browser to preview and proof every registe
 | # | Gap | Effect | Next step |
 |---|---|---|---|
 | G1 | No running application, agent service or live connectors | The framework can guide and check work, but cannot run finance operations by itself | Build per `DEPLOYMENT.md`, phases R1 to R6 |
-| G2 | No data contracts for journals, invoices, bank transactions, customers or vendors | These records cannot be checked automatically | Add a contract for each core record |
-| G3 | Payment, approval and separation rules have no production engine | The simulation tests reference code, not a live control | Build the policy and approval service in phase R6 |
-| G4 | Country rules are not included | Tax and filing due dates cannot be calculated | Build and verify the India country pack with a qualified reviewer |
-| G5 | Part 1 of the five-part UX pack is missing | Navigation and first-use screens are not described | Add the file if it exists |
-| G6 | Size variants are first drafts | Agent choice and owner groups may not fit a client | Redesign with real client examples |
+| G2 | Payment, approval and separation rules have no production engine | The simulation tests reference code, not a live control | Build the policy and approval service in phase R6 |
+| G3 | Country rules are not included | Tax and filing due dates cannot be calculated | Build and verify the India country pack with a qualified reviewer |
+| G5 | Size variants are first drafts | Agent choice and owner groups may not fit a client | Redesign with real client examples |
 
-Closed since the first review: different agent numbers in the specifications; generic agent, orchestrator and skill files; unreadable skill headers; missing tenant and approval rules in the payment and obligation contracts.
+Closed since the first review: missing UX pack part 1; no tool allowlist per agent; no contracts for journals, invoices, bank transactions, customers and vendors; shallow config validation; different agent numbers in the specifications; generic agent, orchestrator and skill files; unreadable skill headers; missing tenant and approval rules in the payment and obligation contracts.

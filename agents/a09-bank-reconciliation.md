@@ -7,6 +7,7 @@
 | Default human owner role | Treasury Accountant (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | BANK P1 (read and analyse); TALLY P2 (prepare drafts); SAP P2 (prepare drafts). Nothing else. |
 | Coordinated by | `orchestrators/CONTROLLER-ORCHESTRATOR.md`, `orchestrators/TREASURY-ORCHESTRATOR.md` |
 | Workflows | WF22 Bank reconciliation |
 | Review | Per run; owner samples 25% |

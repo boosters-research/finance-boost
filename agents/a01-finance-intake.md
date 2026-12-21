@@ -7,6 +7,7 @@
 | Default human owner role | Implementation Lead (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | TALLY P0 (read); SAP P0 (read); CRM P0 (read); DMS P0 (read). Nothing else. |
 | Coordinated by | CFO Orchestrator (`CFO-ORCHESTRATOR.md`) |
 | Workflows | WF01 Country onboarding, WF02 Entity onboarding, WF03 Entity finance setup |
 | Review | Per cycle; owner samples 25% |

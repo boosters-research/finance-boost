@@ -7,6 +7,7 @@
 | Default human owner role | AR Manager (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | TALLY P2 (prepare drafts); SAP P2 (prepare drafts); CRM P0 (read); BANK P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
 | Workflows | WF05 Customer onboarding, WF09 Invoice-to-cash, WF10 Collection escalation |
 | Review | Weekly; owner samples 10% |

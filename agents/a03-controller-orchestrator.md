@@ -7,6 +7,7 @@
 | Default human owner role | Group Controller (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse); BI P1 (read and analyse); DMS P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/CONTROLLER-ORCHESTRATOR.md` |
 | Workflows | WF17 Journal posting, WF28 Month-end close, WF29 Year-end close, WF39 Financial statement approval |
 | Review | Weekly; owner samples 25% |

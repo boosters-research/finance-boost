@@ -26,13 +26,13 @@
       "type": "string"
     },
     "amount": {
-      "type": "number",
-      "exclusiveMinimum": 0
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d{1,6})?$",
+      "description": "Positive decimal amount as text, such as \"11800.00\", so it is never rounded"
     },
     "currency": {
       "type": "string",
-      "minLength": 3,
-      "maxLength": 3
+      "pattern": "^[A-Z]{3}$"
     },
     "purpose": {
       "type": "string"
@@ -66,7 +66,7 @@
       "minLength": 1
     }
   },
-  "version": "2.0.0",
+  "version": "3.0.0",
   "if": {
     "required": [
       "status"

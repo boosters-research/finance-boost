@@ -26,7 +26,7 @@ Download a release from the repository's Releases page: the framework zip plus t
 4. Configure model providers and secrets through a secret manager; never commit credentials.
 5. Configure source systems and storage in `integrations/`.
 6. Run `python scripts/validate_repository.py`.
-7. Run `python scripts/validate_config.py config/org.example.yaml`.
+7. Run `python scripts/validate_config.py config/org.example.yaml config/roles.example.yaml config/runtime.example.yaml` (install `scripts/requirements-dev.txt` first for full checks).
 8. Open `docs/REGISTER_CANVAS.html` to preview and proof every register and document (rebuild with `python scripts/build_register_canvas.py`).
 9. Run `python tests/run_tests.py` and `python scripts/build_maturity_instrument.py --check`.
 10. Copy the registers into the client workspace with `python scripts/register.py init customers/<client>`, and write to them only through `register.py append` and `register.py correct`, which refuse duplicates and invalid rows.

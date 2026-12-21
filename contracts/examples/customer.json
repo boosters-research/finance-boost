@@ -1,0 +1,15 @@
+{
+  "customer_id": "C1",
+  "tenant_id": "demo",
+  "entity_id": "E1",
+  "source_system": "CRM",
+  "source_record_id": "ACC-1",
+  "legal_name": "Example Buyer Ltd (fictional)",
+  "country": "IN",
+  "status": "ACTIVE",
+  "approval_ref": "APR-57",
+  "screening_status": "CLEAR",
+  "credit_terms_days": 30,
+  "credit_limit": "500000.00",
+  "credit_currency": "INR"
+}

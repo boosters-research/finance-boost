@@ -7,6 +7,7 @@
 | Default human owner role | Group Treasurer (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | BANK P0 (read); TALLY P1 (read and analyse); SAP P1 (read and analyse). Nothing else. |
 | Coordinated by | `orchestrators/RISK-ORCHESTRATOR.md`, `orchestrators/TREASURY-ORCHESTRATOR.md` |
 | Workflows | WF34 Cash stress incident |
 | Review | Monthly; owner samples 10% |

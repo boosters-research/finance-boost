@@ -158,7 +158,7 @@ for a in [("M", "Balanced sales journal with GST", "clean", [rec(lines=[(11800, 
 
 # ---------------------------------------------------------------- C. contracts (20)
 TASK = dict(task_id="t", tenant_id="sim", entity_id="e", skill_id="bank-reconciliation", created_at="2026-12-01T00:00:00Z", inputs={}, permission_class="P1")
-PAY = dict(payment_id="p", tenant_id="sim", entity_id="e", beneficiary_id="b", amount=100, currency="INR", purpose="Invoice", status="DRAFT")
+PAY = dict(payment_id="p", tenant_id="sim", entity_id="e", beneficiary_id="b", amount="100.00", currency="INR", purpose="Invoice", status="DRAFT")
 OBL = dict(obligation_id="o", tenant_id="sim", entity_id="e", jurisdiction="IN", category="STATUTORY", owner="SIM-01", due_date="2026-12-20", status="OPEN", rule_version="1")
 EVT = dict(event_id="e", event_type="invoice.received", tenant_id="sim", entity_id="e", occurred_at="2026-12-01T00:00:00Z", source="SIM")
 LED = dict(entry_id="1", tenant_id="sim", task_id="T-A07", covenant_id="c", actor_type="agent", actor_id="A07", action="drafted", timestamp="2026-12-01T00:00:00Z", trace_id="x")
@@ -167,8 +167,8 @@ CHG = dict(change_id="c", source_finding_ids=["f"], hypothesis="h", change_type=
 RSP = dict(response_id="r", cycle_id="c", item_id="GRC-01", assessor_id="SIM-09", answered_at="2026-12-01T00:00:00Z", score=3)
 for a in [("M", "Valid agent task", "accepted", "task", TASK, {}), ("D", "Task without a tenant", "rejected", "task", TASK, {"drop": ["tenant_id"]}),
           ("E", "Task with an unknown permission class", "rejected", "task", TASK, {"permission_class": "P9"}),
-          ("M", "Valid draft payment", "accepted", "payment", PAY, {}), ("D", "Payment of zero", "rejected", "payment", PAY, {"amount": 0}),
-          ("E", "Negative payment", "rejected", "payment", PAY, {"amount": -5}), ("M", "Currency written as 'Rupees'", "rejected", "payment", PAY, {"currency": "Rupees"}),
+          ("M", "Valid draft payment", "accepted", "payment", PAY, {}), ("D", "Payment of zero", "rejected", "payment", PAY, {"amount": "0.00"}),
+          ("E", "Negative payment", "rejected", "payment", PAY, {"amount": "-5.00"}), ("M", "Currency written as 'Rupees'", "rejected", "payment", PAY, {"currency": "Rupees"}),
           ("D", "Payment without a tenant", "rejected", "payment", PAY, {"drop": ["tenant_id"]}),
           ("E", "Approved payment with no approval version or payload hash", "rejected", "payment", PAY, {"status": "APPROVED"}),
           ("M", "Valid statutory obligation", "accepted", "obligation", OBL, {}), ("D", "Obligation without an owner", "rejected", "obligation", OBL, {"drop": ["owner"]}),

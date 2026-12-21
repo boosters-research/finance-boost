@@ -7,6 +7,7 @@
 | Default human owner role | Head of FP&A (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse); BI P1 (read and analyse). Nothing else. |
 | Coordinated by | `orchestrators/FPA-ORCHESTRATOR.md` |
 | Workflows | WF31 Budget, WF32 Rolling forecast, WF33 Variance incident |
 | Review | Monthly; owner samples 10% |

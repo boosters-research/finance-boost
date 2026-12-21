@@ -1,5 +1,9 @@
 # Tool Registry
 
+Each agent's allowed tools and highest permission class are listed in `agents/agent_registry.json` (`tools`) and in its agent file. Read-only tools allow P0 and P1. Tools that prepare or write allow P2. P3 is allowed only for BANK and TAX, only for the two execution tasks, and only after L3 is enabled.
+
+Each agent's allowed tools and highest permission class are listed in `agents/agent_registry.json` (`tools`) and in its agent file. Read-only tools allow P0 and P1. Tools that prepare or write allow P2. P3 is allowed only for BANK and TAX, only for the two execution tasks, and only after L3 is enabled.
+
 | Tool ID | System | Mode | Typical use | Control |
 |---|---|---|---|---|
 | TALLY | Tally / TallyPrime | Read / prepare / controlled write | Vouchers, ledgers, masters, reports | Company scope, voucher approval, audit trail |

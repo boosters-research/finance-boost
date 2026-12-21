@@ -7,6 +7,7 @@
 | Default human owner role | Procurement Head (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse). Nothing else. |
 | Coordinated by | `orchestrators/AP-ORCHESTRATOR.md`, `orchestrators/PROCUREMENT-ORCHESTRATOR.md` |
 | Workflows | WF13 Procure-to-pay |
 | Review | Monthly; owner samples 10% |

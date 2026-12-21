@@ -7,6 +7,7 @@
 | Default human owner role | Head of Internal Control (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | DMS P1 (read and analyse); STORAGE P1 (read and analyse). Nothing else. |
 | Coordinated by | `orchestrators/AUDIT-ORCHESTRATOR.md` |
 | Workflows | WF38 Control remediation, WF40 Agent permission change |
 | Review | Weekly; owner samples 25% |
