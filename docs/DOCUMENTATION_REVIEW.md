@@ -31,4 +31,3 @@ The master specification, the intake specification, two UX documents and the Wor
 | Field-level mapping for Tally and SAP | Access to a client's system or a sample export |
 | Client policies, such as credit and revenue recognition | Each client's decisions |
 | Training material for each role | The redesigned size variants |
-| Onboarding screens (UX pack, part 1) | The missing source file |

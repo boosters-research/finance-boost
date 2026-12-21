@@ -3,6 +3,8 @@
 ## 0.7.0 — Tool allowlists, core finance contracts and full validation (21 December 2026)
 - **G1:** every agent now lists the tools it may use and its highest permission on each (`agents/agent_registry.json` and each agent file). P3 is allowed only on BANK and TAX for the two switched-off execution tasks. A test keeps each allowlist within the agent's action class and the tool's mode.
 - **G6:** new contracts for journals, invoices, bank transactions, customers and vendors, with exact decimal amounts and approval gates. The checker now tests that journals balance in each currency and that invoice totals add up. Every contract has a valid example in `contracts/examples/`.
+- **G7:** wrote UX handoff pack part 1 (`Finance Boost 1.txt`), which was missing: principles, roles and views, navigation, context bar, search, notifications, eight cross-module journeys, global screens UX-16 to UX-28 and an index of all screens. Approved by Salil Mishra on 21 December 2026.
+- Made screen numbers unique across the pack, as approved: part 4's screens are now UX-C36 to UX-C46C, and part 2's register screens are now UX-15D to UX-15G. UX-47 is still used by both part 3 and part 5, pending a decision.
 - **G5:** dev tools (PyYAML, jsonschema, pytest) install into `.venv`. `scripts/validate_config.py` now checks configs against `config/schema/` and cross-checks entities, financial years and policy files. `scripts/validate_record.py` uses jsonschema, including date formats, when it is installed.
 
 ## 0.6.0 — Registers kept by the framework, and the first binary release (21 December 2026)

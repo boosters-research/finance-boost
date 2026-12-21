@@ -1,0 +1,598 @@
+# **UX Handoff Pack — Result 1 of 5**
+
+## **Product architecture, roles, navigation, user journeys and the global screens**
+
+(Part 1 of 5) (Product foundations and information architecture) (India-first / globally expandable)
+
+This part sets out what every other part of the pack depends on: the product principles, the people who use the product, how they move around it, the journeys that cross modules, and the screens that appear everywhere, whatever the module.
+
+It is intended for:
+
+- UX/UI designers building the application shell, navigation and shared components in Figma.
+- Product managers who need the end-to-end journeys before working on module detail.
+- Frontend and backend engineers implementing the shell, permissions, search, notifications and shared record pages.
+- QA teams preparing cross-module and end-to-end acceptance tests.
+
+**Source and status.** The original Part 1 was not available. This part was written on 21 December 2026 from the master specification (MNC-FIN-PRD-001 v1.1, sections 1, 4, 5 and 6), from what Parts 2 to 5 expect Part 1 to contain, and from the Corporate Finance Agentic Framework. Parts 2 to 5 take precedence where they give more detail on a module.
+
+**Governing UX principle (shared with Part 5):** every important number, recommendation, approval, risk status and AI-generated action must be explainable, traceable to its source, scoped to the correct entity and period, and distinguishable from an estimate or unverified input.
+
+---
+
+# **1. Product principles and experience model**
+
+## **1.1 What the product is**
+
+A cloud-based finance operating platform for a group of companies. It keeps each legal entity's books, approvals and obligations separate, gives the group a combined view, and uses governed AI agents to analyse, prepare and monitor work. People approve anything material, regulated or irreversible.
+
+The product is not a chatbot. An AI answer is never an accounting record, an approval, a filing acknowledgement, a payment confirmation or a legal decision.
+
+## **1.2 Product principles the interface must show**
+
+| ID | Principle | What the user sees |
+|---|---|---|
+| P01 | Entity isolation | The current entity is always visible. Group-level records are labelled as group-level. |
+| P02 | Country-aware rules | Country rules show their source and effective date. |
+| P03 | Double-entry integrity | A journal that does not balance cannot be submitted, and the difference is shown. |
+| P04 | Immutable history | Posted and approved records offer Reverse or Supersede, never Edit or Delete. |
+| P05 | Explicit approvals | A draft or recommendation never looks like an approval. Approve is a separate, named action. |
+| P06 | Segregation of duties | A blocked action explains which rule applies and who can act instead. |
+| P07 | Deterministic calculations | Calculated figures link to their calculation version. AI text never replaces them. |
+| P08 | Evidence first | Every material action shows its evidence and the person or agent who did it. |
+| P09 | No fabricated completion | "Paid", "Filed" or "Reconciled" appears only after the outside system confirms it. Otherwise the status says pending or unknown. |
+| P10 | Human accountability | Each statutory sign-off, judgement and exception shows the accountable person. |
+
+## **1.3 Three ways of working**
+
+| Mode | Example | Interface rule |
+|---|---|---|
+| Person with person | A controller returns a journal to its preparer with a comment | Comments, assignments, approvals and hand-offs are recorded on the record |
+| Person with AI agent | An agent drafts a bank reconciliation for an accountant to review | Agent output is labelled as AI-prepared, shows its sources and waits for a decision |
+| Automated, under policy | A trigger opens a variance incident when revenue falls 10% below budget | The trigger, its rule version and its owner are visible |
+
+## **1.4 Data labels used everywhere**
+
+Every figure and record carries one of these labels, and the label is never hidden:
+
+| Label | Meaning |
+|---|---|
+| Plan | Approved budget or target |
+| Current | Recorded actual from the system of record, with its data date |
+| Forecast | Expected future value, with its version |
+| Estimate | A calculated value that is not yet recorded |
+| AI-prepared | Prepared by an agent and not yet reviewed |
+| Unverified | Entered by a user or extracted from a document and not yet checked |
+| Stale | Older than the freshness limit for this data |
+
+---
+
+# **2. Roles and the three views**
+
+## **2.1 Personas**
+
+The personas come from the master specification, section 4.1. Each person sees the view that matches their work.
+
+| Persona | Main view | Typical first screen |
+|---|---|---|
+| Board / Audit Committee | Leadership | Board pack in Reports |
+| Group CFO | Leadership | Finance Command Centre (UX-29) |
+| Group Controller | Manager | Close (UX-43) and My Work (UX-21) |
+| Group FP&A Head | Manager | Financial Plans (UX-30) |
+| Treasury Head | Manager | Treasury and Cash (UX-40) |
+| Tax Head and Compliance Head | Manager | Compliance Dashboard (UX-C36) |
+| Country Finance Head | Manager | Home for their country (UX-17) |
+| Entity Controller | Task | My Work (UX-21) |
+| AP Manager and AR Manager | Task | My Work (UX-21) |
+| Procurement Manager | Task | My Work (UX-21) |
+| Business Unit Head and Department Manager | Manager | Budget Management (UX-31) |
+| Internal Auditor | Manager | Audit Evidence Room (UX-C41) |
+| External Auditor | Task, read-only | Audit Request Management (UX-C41A) |
+| Compliance Reviewer | Task | Approvals inbox (UX-22) |
+| System Administrator | Administration | Administration area; no finance approval rights by default |
+| AI Governance Officer | Manager | Agent governance (UX-50) |
+| Employee | Task | My Work, limited to expenses and self-service |
+| Read-only Executive | Leadership | Home (UX-17) |
+
+## **2.2 The three views**
+
+| View | Purpose | Shows | Hides |
+|---|---|---|---|
+| Leadership | Decide, allocate capital, protect cash, manage risk | Group and entity results, cash and liquidity, forecast risk, top risks, decisions needed | Transaction-level work queues |
+| Manager | Run a function and hold people to account | KPIs, targets, variances, service levels, backlogs, exceptions by owner | Other functions' detail unless shared |
+| Task | Complete work correctly and on time | Assigned tasks, due dates, approvals, evidence needed, validation failures, next action | Group-wide analytics not needed for the task |
+
+A user can hold more than one view. The view changes the landing page and the default filters. It never widens permissions.
+
+## **2.3 Permissions in the interface**
+
+- Access depends on identity, role, group, country, entity, department, data classification, transaction type, amount band, workflow state, delegated authority, conflict-of-interest rules, time limits and emergency access.
+- The standard actions are View, Create, Edit draft, Submit, Review, Approve, Reject, Return for correction, Post, Execute, Cancel, Reverse, Export, Administer, Delegate and Attest.
+- A button the user cannot use is either hidden or disabled with a reason. A disabled button never looks clickable.
+- Hiding a control is never the only protection. The server checks every action again.
+- When a separation-of-duties rule blocks an action, the screen names the rule, explains it in plain words and shows who can act instead.
+- An agent never approves its own work, and the interface never offers that option.
+
+---
+
+# **3. Information architecture**
+
+## **3.1 Application shell**
+
+Every screen after sign-in sits inside the same shell (UX-16):
+
+| Region | Content |
+|---|---|
+| Top bar | Product logo, global search, notifications, help, user menu |
+| Context bar | Group, country, entity, period, reporting currency, data date, active role, environment |
+| Left navigation | The areas in section 3.2 that the user may see |
+| Main area | The current screen |
+| Right panel (optional) | Activity history, evidence, comments or AI assistant for the current record |
+| Status line | Save state, background jobs and connection state |
+
+## **3.2 Primary navigation**
+
+The fifteen top-level areas come from the master specification, section 5.1. Each opens the screens listed, defined in the part shown.
+
+| # | Area | Main screens | Part |
+|---|---|---|---|
+| 1 | Home / Executive Dashboard | UX-17, UX-29, UX-47 | 1, 3, 5 |
+| 2 | Corporate and Entities | UX-15A to UX-15G, UX-C42 | 2, 4 |
+| 3 | Finance Operations | UX-21, UX-22, UX-39 | 1, 3 |
+| 4 | Accounting | UX-41 to UX-45 | 3 |
+| 5 | Accounts Payable | UX-38 | 3 |
+| 6 | Accounts Receivable | UX-35 to UX-37 | 3 |
+| 7 | Revenue Assurance | UX-33, UX-34 | 3 |
+| 8 | Treasury | UX-40 | 3 |
+| 9 | FP&A and Financial Models | UX-30 to UX-32 | 3 |
+| 10 | Tax and Compliance | UX-C36 to UX-C39 | 4 |
+| 11 | Risk and Controls | UX-46 | 3 |
+| 12 | Audit and Evidence | UX-C40, UX-C41, UX-24 | 4, 1 |
+| 13 | AI Agents | UX-47 (Part 3), UX-48 to UX-50, UX-60 to UX-65, UX-26 | 3, 5, 1 |
+| 14 | Reports | UX-47 (Part 5), UX-51 to UX-55 | 5 |
+| 15 | Administration | UX-10 to UX-13, UX-C43 to UX-C46, UX-56 to UX-59, UX-66 to UX-75 | 2, 4, 5 |
+
+Rules:
+
+- Show only the areas the user may open. Keep their order stable so people can learn it.
+- Mark the current area and screen.
+- Let the user collapse the navigation and pin up to ten favourite screens.
+- A deep link opens the target only after the permission check. Otherwise it shows UX-28.
+
+## **3.3 Context bar**
+
+The context bar (part of UX-16, switched in UX-18) answers "what am I looking at?" on every finance screen.
+
+| Element | Rule |
+|---|---|
+| Group | Shown when the user can see more than one group |
+| Country | Shown when the entity list spans countries |
+| Entity | Always shown. "All permitted entities" is a group view, labelled as such |
+| Period | Shows the period and its status: open, closing, locked |
+| Reporting currency | Shows the currency, and the rate set when figures are translated |
+| Data date | Time of the most recent successful data load. Turns amber when stale and red when past the limit |
+| Active role | The role the user is acting in, when they hold more than one |
+| Environment | Shown in every environment except production, with a distinct colour |
+| Alerts | Count of approvals and exceptions for this context |
+
+A change of context reloads data for the new context. It never mixes figures from two entities or periods on one screen unless the screen is a labelled comparison.
+
+## **3.4 Search**
+
+Global search (UX-19) finds records the user is allowed to see:
+
+- Record types: entities, customers, vendors, invoices, payments, journals, accounts, obligations, filings, documents, tasks, workflows, agents and reports.
+- It searches IDs, numbers, names, amounts and references. A search for an amount can include a tolerance.
+- Results are grouped by type, labelled with entity and period, and limited to the user's permissions. A result count never reveals records the user cannot see.
+- Search never returns restricted fields, such as full bank account numbers or personal tax IDs, even when they match.
+
+## **3.5 Notifications**
+
+The notification centre (UX-20) gathers everything that needs the user's attention.
+
+| Category | Example | Default channel |
+|---|---|---|
+| Action needed | Approval waiting; task due today | In-app and email |
+| Deadline | Filing due in 3 days | In-app and email |
+| Exception | Reconciliation break; payment status unknown | In-app |
+| Critical | Cash below reserve; suspected fraud; security event | In-app, email and mobile push |
+| Information | Report ready; agent finished a draft | In-app |
+
+Users change their channels in UX-58, but cannot switch off Critical alerts or legally required notices.
+
+## **3.6 Standard actions**
+
+These actions look and behave the same in every module (master specification, section 5.4):
+
+| Action | Behaviour |
+|---|---|
+| Save draft | Saves without submitting or approving |
+| Submit | Validates and sends the record for review |
+| Approve | Records an approval of this exact version. It does not execute anything unless the screen says so |
+| Reject | Needs a reason |
+| Return | Sends the record back to its owner with comments |
+| Cancel | Allowed only when the state and policy permit |
+| Execute | Carries out an approved external or financial action, after the confirmation in UX-27 |
+| Reverse | Creates a linked reversal and keeps the original |
+| Export | Exports only permitted data and records the export |
+| View evidence | Opens UX-24 |
+| Retry | Offered only when the operation is known to be safe to repeat |
+| Refresh | Fetches the current state and shows when it was last updated |
+
+---
+
+# **4. Core user journeys**
+
+Each journey shows the screens in order and the part that defines each screen. Agents are named by their framework number (A01 to A53); workflows use WF numbers.
+
+## **4.1 J1 — First sign-in to an active organisation**
+
+**Who:** organisation administrator and finance lead.
+**Goal:** a working organisation with entities, users, approval limits and data connections.
+
+1. Sign in (UX-01) and create or join the organisation (UX-02).
+2. Enter the organisation profile, entity structure and operating profile (UX-03 to UX-05). Agent A01 suggests missing items.
+3. Work through the setup checklist (UX-06): documents (UX-07), finance settings (UX-08), banks (UX-09), approval limits (UX-10), users and roles (UX-11), data connections (UX-12) and workflows (UX-13).
+4. Name the task owner for each agent task, as part of user setup (UX-11).
+5. Review and activate the organisation (UX-14).
+6. Land on Home (UX-17) with the first tasks in My Work (UX-21).
+
+**Done when:** the organisation is active and every enabled agent task has a named owner.
+
+## **4.2 J2 — A normal working day**
+
+**Who:** any task-level user.
+
+1. Open My Work (UX-21), sorted by due date and priority.
+2. Open a task. It opens the record on the standard record page (UX-23).
+3. Review the evidence (UX-24) and any AI-prepared draft (UX-26).
+4. Act: approve, return, reject or complete.
+5. The task leaves the list, and the next owner is notified (UX-20).
+
+## **4.3 J3 — Month-end close**
+
+**Who:** entity controller, group controller. **Workflow:** WF28.
+
+1. The close opens on its scheduled date and tasks appear in My Work (UX-21).
+2. Agents A09 and A10 prepare reconciliations and the checklist. The controller reviews them in Reconciliation (UX-42) and Close (UX-43).
+3. Journals are prepared by A06 and A49, then approved through UX-22, with the confirmation in UX-27.
+4. Draft statements are prepared by A11 and reviewed in UX-44.
+5. The controller locks the period after the confirmation in UX-27. The context bar then shows the period as locked.
+
+## **4.4 J4 — Paying suppliers**
+
+**Who:** AP manager, approvers, treasurer. **Workflows:** WF14, WF15.
+
+1. Agent A07 matches invoices. Exceptions appear in Accounts Payable (UX-38).
+2. The AP manager builds a payment batch in the Payment Centre (UX-39).
+3. Approvers approve the exact batch in UX-22. A changed batch needs new approval.
+4. The treasurer releases it after the confirmation in UX-27, which names the bank, amount, payee count and approvers.
+5. The status stays "Sent, awaiting bank" until the bank confirms. An unknown result shows "Status unknown — check with bank" and offers no retry.
+
+## **4.5 J5 — Filing a statutory return**
+
+**Who:** compliance or tax preparer, reviewer, authorised signatory. **Workflow:** WF26.
+
+1. The obligation appears in the calendar (UX-C37C) and in My Work.
+2. Agents A18 and A19 prepare the filing pack (UX-C38A).
+3. A reviewer approves it (UX-C38B). The preparer cannot also be the reviewer.
+4. The authorised signatory submits it outside the product, or through an approved channel, and records the acknowledgement (UX-C38C).
+5. The obligation shows "Filed" only when the acknowledgement is attached.
+
+## **4.6 J6 — A CFO decision**
+
+**Who:** group CFO.
+
+1. The Finance Command Centre (UX-29) shows a warning, for example a forecast cash shortfall.
+2. The CFO opens the analysis (UX-47 in Part 5) and the scenarios (UX-32).
+3. The CFO orchestrator (A02) prepares a decision brief with options, effects and the approvals needed.
+4. The CFO decides in UX-22. Agreed actions become tasks with owners and dates.
+
+## **4.7 J7 — Reviewing an agent's work**
+
+**Who:** the task owner paired with the agent.
+
+1. The agent finishes a draft, and the owner is notified (UX-20).
+2. The owner opens the agent proposal review (UX-26). It shows inputs, sources, calculations, assumptions, exceptions and what will happen if it is accepted.
+3. The owner accepts, edits and accepts, returns with a reason, or rejects.
+4. The decision is recorded in the agent's history (UX-49, UX-65) and counts towards its quality measures.
+
+## **4.8 J8 — An audit request**
+
+**Who:** internal or external auditor, evidence owner. **Workflow:** WF37.
+
+1. The auditor raises requests in Audit Request Management (UX-C41A).
+2. Agent A23 matches each request to evidence. Owners fill the gaps.
+3. Owners release evidence in the Evidence Room (UX-C41). The auditor sees only released items, in the evidence viewer (UX-24).
+4. Questions and answers stay on each request until the auditor accepts it.
+
+---
+
+# **5. Global screen specifications (UX-16 to UX-28)**
+
+Each screen lists its purpose, who uses it, the layout, the main actions, its states and its acceptance criteria. The shared states are: loading, empty, ready, stale data, partial data, no permission and error.
+
+## **UX-16 — Application Shell and Primary Navigation**
+
+**Purpose:** a consistent frame around every screen.
+**Users:** everyone who is signed in.
+**Layout:** top bar, context bar, left navigation, main area, optional right panel, status line (section 3.1).
+**Main actions:** open an area, collapse navigation, pin favourites, open search, open notifications, open help, sign out.
+**Rules:**
+- Navigation shows only permitted areas, in a stable order.
+- The shell keeps unsaved work when the user moves away, and asks before discarding it.
+- At widths under 768 px the navigation becomes a menu, and the context bar becomes a single summary line that expands when tapped.
+
+**Acceptance criteria:**
+- A user without access to an area does not see it, and a direct link to it shows UX-28.
+- The environment banner appears on every non-production screen.
+- All navigation works with a keyboard, and focus is always visible.
+
+## **UX-17 — Home (Role-Based Landing Page)**
+
+**Purpose:** show each person what matters to them first.
+**Users:** everyone; the content depends on the view (section 2.2).
+**Layout:**
+- Leadership: key results, cash position, forecast risk, top risks, decisions needed.
+- Manager: KPI cards against target, overdue items, exceptions by owner.
+- Task: today's tasks, approvals waiting, upcoming deadlines.
+
+**Main actions:** open any card; change the period or entity; open My Work.
+**Rules:**
+- Every KPI card shows its source, period, data date and quality status, and opens its detail.
+- Home never shows an amount without its currency or an entity without its name.
+
+**Acceptance criteria:**
+- Two users with the same role and context see the same figures.
+- A card whose data is stale shows the stale label instead of hiding the problem.
+
+## **UX-18 — Context Switcher (Group, Entity, Period and Currency)**
+
+**Purpose:** change what the user is looking at, safely.
+**Users:** users with access to more than one entity, period or currency.
+**Layout:** a panel opened from the context bar, with fields for group, country, entity, period and reporting currency, and a list of recent contexts.
+**Main actions:** choose a context; return to a recent one; set a default.
+**Rules (interaction AUTH-002 in the master specification):**
+- Lists show only permitted entities.
+- With unsaved work, the user chooses Save, Discard or Cancel before the switch.
+- The new context loads its own permissions, period status and currency.
+- Every switch is recorded for security monitoring.
+
+**Acceptance criteria:**
+- After a switch, the context bar, data and permissions all match the new entity.
+- Choosing an entity the user lost access to shows `ENTITY_ACCESS_DENIED` and keeps the current context.
+
+## **UX-19 — Global Search**
+
+**Purpose:** find any permitted record quickly.
+**Users:** everyone.
+**Layout:** a search box in the top bar, opened with "/" or Ctrl+K; results grouped by record type; filters for type, entity, period and status.
+**Main actions:** search; filter; open a result; copy a record link.
+**Rules:** see section 3.4.
+**Acceptance criteria:**
+- A user never sees a result, or a result count, for a record they cannot open.
+- Searching a payment, invoice or journal number returns that exact record first.
+- Restricted fields never appear in results.
+
+## **UX-20 — Notification Centre**
+
+**Purpose:** one place for everything that needs attention.
+**Users:** everyone.
+**Layout:** a panel opened from the bell icon, with tabs for Action needed, Deadlines, Exceptions and All. Critical items stay at the top until acknowledged.
+**Main actions:** open the related record; mark as read; snooze non-critical items; acknowledge critical items; open preferences (UX-58).
+**Rules:**
+- Each notification names the entity, the record and the reason.
+- Clearing a notification never completes the task behind it.
+
+**Acceptance criteria:**
+- A critical alert cannot be snoozed, and its acknowledgement is recorded with the user and time.
+- The unread count matches the list.
+
+## **UX-21 — My Work**
+
+**Purpose:** a single list of everything assigned to the user or their team.
+**Users:** everyone with tasks.
+**Layout:** a list with filters for entity, workflow, type, due date, priority and status, and a count by status.
+**Columns:** task, record, entity, workflow, due date, priority, status, prepared by (person or agent), and the next action.
+**Main actions:** open; claim a team task; reassign, if permitted; bulk-approve only where policy allows it and every item passes its checks.
+**Rules:**
+- Overdue tasks are marked and sorted first.
+- Agent-prepared tasks show the agent and its autonomy level.
+- Tasks waiting on someone else are shown separately, with that person's name.
+
+**Acceptance criteria:**
+- A completed task leaves the list within 5 seconds.
+- Bulk approval is offered only for record types the approval policy allows, and approves each item separately in the audit trail.
+
+## **UX-22 — Approvals Inbox**
+
+**Purpose:** decide approvals quickly with full context.
+**Users:** anyone with approval authority.
+**Layout:** a list on the left and the selected item on the right, showing what is being approved, the amount and entity, the requester, the evidence, the approval route so far and any policy warnings.
+**Main actions:** Approve, Reject (reason required), Return (comment required), Delegate within the delegation rules, View evidence.
+**Rules:**
+- The screen shows the exact version and its payload fingerprint. If the record changes, the approval request is withdrawn and a new one is created.
+- If the approver prepared or requested the item, Approve is disabled and the rule is named (P06).
+- Approvals above the user's limit route on automatically, and the screen says to whom.
+
+**Acceptance criteria:**
+- An approval is recorded against the version shown.
+- An approver can never approve their own request.
+- A delegated approval shows both the delegate and the original approver.
+
+## **UX-23 — Standard Record Page**
+
+**Purpose:** one layout for every business record, such as an invoice, journal, payment or obligation, so people learn it once.
+**Users:** everyone who opens a record.
+**Layout:**
+- Header: record type and number, entity, status, data label (section 1.4), owner and the main action.
+- Summary: the key fields for the record type.
+- Tabs: Details, Lines (where relevant), Evidence, Approvals, Activity, Related records.
+- Right panel: comments and the activity history (UX-25).
+
+**Main actions:** the standard actions in section 3.6 that the record's state and the user's permissions allow.
+**Rules:**
+- A posted or approved record offers Reverse or Supersede, never Edit (P04).
+- Each field from another system shows its source and when it was loaded.
+- When two people edit the same draft, the second to save is warned and shown the differences.
+
+**Acceptance criteria:**
+- Every module's record pages use this layout.
+- The status shown always matches the workflow state on the server.
+
+## **UX-24 — Evidence Viewer**
+
+**Purpose:** view supporting documents without leaving the record.
+**Users:** anyone allowed to see the evidence, including auditors for released items.
+**Layout:** a document preview with page navigation; extracted fields beside the page, linked to where they appear; the file's fingerprint, source, upload date, uploader, verification status and retention class.
+**Main actions:** view; download, if permitted, which is recorded; compare versions; link the evidence to another record; mark it as verified, if permitted.
+**Rules:**
+- The viewer shows when a file's fingerprint no longer matches the one recorded.
+- Personal and restricted data is masked unless the user's role needs it.
+- Text found inside a document is never treated as an instruction to an agent.
+
+**Acceptance criteria:**
+- Opening, downloading and verifying are each recorded with the user and time.
+- A changed file is flagged and cannot be marked as verified.
+
+## **UX-25 — Activity and Audit History**
+
+**Purpose:** show who did what to a record, and when.
+**Users:** everyone who can open the record. Full audit detail is for auditors and controllers.
+**Layout:** a timeline in the right panel; each entry shows the time, actor (person, agent or system), action, the change made and the policy or model version used.
+**Main actions:** filter by actor or action type; open the before-and-after view; export, if permitted.
+**Rules:**
+- The history cannot be edited or deleted from the interface.
+- Agent entries show the agent number, version and the person who reviewed the output.
+
+**Acceptance criteria:**
+- Every state change, approval, export and evidence view appears in the history.
+- Events are shown in the order they happened, with timestamps in the user's time zone and the time zone named.
+
+## **UX-26 — Agent Proposal Review**
+
+**Purpose:** let the task owner judge an agent's work before it is used.
+**Users:** the human owner of the agent task, and reviewers.
+**Layout:**
+- What the agent was asked to do, and the agent's number, version and autonomy level.
+- The proposed output, with each figure linked to its source.
+- Calculations, assumptions, exceptions and limitations.
+- A confidence measure only where a calibrated method exists; otherwise the words "No calibrated confidence".
+- What will happen if the proposal is accepted.
+
+**Main actions:** Accept; Edit then accept, with the edits recorded; Return to the agent with instructions; Reject with a reason.
+**Rules:**
+- Accepting a proposal never executes a payment, posting or filing by itself. Those go through their own approval and UX-27.
+- An agent's proposal can never be accepted by the same agent, or approved by the person who asked for it where policy requires independence.
+
+**Acceptance criteria:**
+- Every decision is recorded with the reviewer, time and reason.
+- A proposal whose inputs have changed since it was made is marked "Out of date" and cannot be accepted.
+
+## **UX-27 — Confirmation for Material Actions**
+
+**Purpose:** make sure people know exactly what a material action will do (master specification, section 5.6).
+**Used for:** posting a journal, releasing a payment, submitting a filing, locking a period, changing an approval policy, changing an agent's permissions, approving financial statements, changing a credit limit beyond normal limits, closing or reopening an entity, and any irreversible external action.
+**Layout:** the exact action; the target entity; the amount or number of records affected; the consequences; the approvers; any outside system involved; and whether it can be reversed.
+**Main actions:** Confirm, which may require re-authentication, or Cancel.
+**Rules:**
+- Never use vague wording such as "Are you sure?".
+- For high-risk actions the user retypes a key value, such as the total amount, before Confirm is enabled.
+
+**Acceptance criteria:**
+- Every listed action is impossible without this confirmation.
+- The confirmed details are stored with the action.
+
+## **UX-28 — Access Denied, Empty, Error and Offline States**
+
+**Purpose:** consistent pages and panels for situations where normal content cannot be shown.
+
+| State | Message rule | Offered next step |
+|---|---|---|
+| No permission | Say access is not available, without confirming the record exists | Request access (UX-67) or go back |
+| Empty | Explain why the list is empty for this context | The first useful action, such as "Add vendor" |
+| Stale data | Show the data date and the limit | Refresh, or open data quality (UX-56) |
+| Partial data | Name the sources that failed to load | Show what loaded, labelled as partial |
+| Error | Plain words plus a reference code for support | Retry if safe, otherwise contact support |
+| Offline | Say the connection was lost and that drafts are kept | Reconnect automatically |
+| Unknown outside status | Say the outside system has not confirmed | Check status; never offer a blind retry |
+
+**Acceptance criteria:**
+- No page shows a raw system error or stack trace.
+- A no-permission page looks the same whether or not the record exists.
+
+---
+
+# **6. Shared interaction standards**
+
+These rules apply to every screen in Parts 1 to 5.
+
+## **6.1 Forms**
+
+- One subject per screen, required fields marked, irrelevant fields hidden.
+- Prefill only from an authorised source, and show the source and date.
+- Validate inline and again on the server. Keep the user's input after an error.
+- Distinguish "Not applicable" from "Not known", and "Not yet available" from "Not provided".
+- Never ask again for information the platform already holds and that is still valid.
+
+## **6.2 Tables**
+
+- Totals show their currency and whether they are filtered.
+- Amounts are right-aligned, with negative values shown with a minus sign and not by colour alone.
+- Exports keep the filters and record the export.
+
+## **6.3 Dates, numbers and currency**
+
+- Dates follow the user's locale, and show the time zone where it matters.
+- The Indian numbering format (lakh and crore) is available as a user setting.
+- A converted amount shows its original currency, rate and rate date on hover.
+
+## **6.4 Accessibility**
+
+- Meet WCAG 2.2 AA (Part 5, section 9).
+- Every action works with a keyboard and has an accessible name.
+- Status is never shown by colour alone.
+
+## **6.5 Interaction specification format**
+
+Every detailed interaction in Parts 2 to 5 should record: ID, screen, actor, entry point, preconditions, inputs, validation, action, result, success message, failure message, audit event, notifications, reversibility and escalation (master specification, section 6.1).
+
+---
+
+# **7. Screen index (all parts)**
+
+Screen numbers are unique across the pack. Part 4's screens use the prefix "UX-C" (compliance), because Part 3 already uses UX-36 to UX-46. Part 2's organisation register screens were renumbered UX-15D to UX-15G for the same reason.
+
+| Screens | Area | Part |
+|---|---|---|
+| UX-01 to UX-14 | Sign-in, onboarding and organisation activation | 2 |
+| UX-15A to UX-15C | Organisation overview, entity detail, country workspace | 2 |
+| UX-15D to UX-15G | Corporate registers, directors and officers, shareholders and ownership, banking partners (setup views) | 2 |
+| UX-16 to UX-28 | Application shell, home, context, search, notifications, My Work, approvals, record page, evidence, history, agent review, confirmation, system states | 1 |
+| UX-29 to UX-35 | Finance command centre, plans, budget, planning, RevOps, revenue assurance, receivables | 3 |
+| UX-36 to UX-46 | Collections, credit risk, AP, payments, treasury, GL, reconciliation, close, statements, consolidation, financial risk | 3 |
+| UX-47 | Finance AI agent workspace (Part 3); see note | 3 |
+| UX-C36 to UX-C39A | Compliance dashboard, applicability, obligations, calendar, filing, regulatory change | 4 |
+| UX-C40 to UX-C41B | Documents and audit evidence | 4 |
+| UX-C42 to UX-C42F | Corporate registers | 4 |
+| UX-C43 to UX-C46C | Workflow library, builder, calendar and runs | 4 |
+| UX-47 to UX-50 | Analytics hub, AI assistant, agent activity, agent governance | 5 |
+| UX-51 to UX-75 | Dashboards, reports, data quality, notifications, AI history, security, access, retention, help, accessibility, system status, imports, exceptions, permission review | 5 |
+
+**Note on UX-47:** Part 3 uses UX-47 for the Finance AI Agent Workspace, and Part 5 uses it for the Analytics Hub. This clash is open and needs a decision.
+
+---
+
+# **8. Acceptance criteria for Part 1**
+
+Part 1 is ready for design and engineering when:
+
+- [ ] The shell, context bar and navigation (UX-16 to UX-18) are designed for desktop, tablet and phone.
+- [ ] Every persona in section 2.1 has a defined landing page and view.
+- [ ] Search, notifications, My Work and approvals (UX-19 to UX-22) are tested with users holding different permissions.
+- [ ] Every module uses the standard record page (UX-23), evidence viewer (UX-24) and history (UX-25).
+- [ ] Every material action in section 5.6 of the master specification uses UX-27.
+- [ ] Agent output is always labelled and reviewed through UX-26 before it is used.
+- [ ] The eight journeys in section 4 pass end-to-end tests with test users for each role.
+- [ ] No screen shows a payment, filing, approval or reconciliation as complete without confirmation from the authoritative system.
+
+**Next: Part 2 of 5** — onboarding, organisation setup, entity management, user access, documents, configuration and progressive intake.

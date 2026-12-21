@@ -1403,7 +1403,7 @@ Status changes must not erase historic records or automatically terminate obliga
 
 # 5. Corporate registers and governance configuration
 
-## UX-42A — Corporate Registers
+## UX-15D — Corporate Registers
 
 **Objective:** Maintain core legal and governance registers at group and entity level.
 
@@ -1447,7 +1447,7 @@ Status changes must not erase historic records or automatically terminate obliga
 - Historical records must remain available to authorised users.
 - The register should support country-specific required fields.
 
-## UX-42B — Directors and Officers
+## UX-15E — Directors and Officers
 
 ### Fields
 
@@ -1474,7 +1474,7 @@ Status changes must not erase historic records or automatically terminate obliga
 - Request verification.
 - View appointment history.
 
-## UX-42C — Shareholders and Ownership
+## UX-15F — Shareholders and Ownership
 
 ### Fields
 
@@ -1491,7 +1491,7 @@ Status changes must not erase historic records or automatically terminate obliga
 
 Support ownership chains without confusing legal shareholder, ultimate beneficial owner and economic beneficiary.
 
-## UX-42D — Banking Partners and Services
+## UX-15G — Banking Partners and Services
 
 Maintain:
 
@@ -1985,10 +1985,10 @@ The design team should produce the following screens and prototypes.
 | UX-15A    | Organisation overview            | P0       |
 | UX-15B    | Entity detail                    | P0       |
 | UX-15C    | Country workspace                | P1       |
-| UX-42A    | Corporate registers              | P1       |
-| UX-42B    | Directors and officers           | P1       |
-| UX-42C    | Shareholders and ownership       | P1       |
-| UX-42D    | Banking partners and services    | P1       |
+| UX-15D    | Corporate registers              | P1       |
+| UX-15E    | Directors and officers           | P1       |
+| UX-15F    | Shareholders and ownership       | P1       |
+| UX-15G    | Banking partners and services    | P1       |
 | UX-CR01   | Controlled change request        | P0       |
 
 ### Required Figma states for each screen
