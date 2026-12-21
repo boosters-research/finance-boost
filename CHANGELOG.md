@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — Tool allowlists, core finance contracts and full validation (21 December 2026)
+- **G1:** every agent now lists the tools it may use and its highest permission on each (`agents/agent_registry.json` and each agent file). P3 is allowed only on BANK and TAX for the two switched-off execution tasks. A test keeps each allowlist within the agent's action class and the tool's mode.
+- **G6:** new contracts for journals, invoices, bank transactions, customers and vendors, with exact decimal amounts and approval gates. The checker now tests that journals balance in each currency and that invoice totals add up. Every contract has a valid example in `contracts/examples/`.
+- **G5:** dev tools (PyYAML, jsonschema, pytest) install into `.venv`. `scripts/validate_config.py` now checks configs against `config/schema/` and cross-checks entities, financial years and policy files. `scripts/validate_record.py` uses jsonschema, including date formats, when it is installed.
+
 ## 0.6.0 — Registers kept by the framework, with no duplicates (21 December 2026)
 - Added `templates/registers/registers.json`, at Salil Mishra's request. It describes all 20 registers: owner, agent, key, the business fields that must not repeat, required fields, types and allowed values (taken from the contracts where one exists).
 - Added `scripts/register.py`: `init` copies every register into a client workspace, `check` validates them, `append` adds a row and refuses an invalid one or a duplicate, and `correct` replaces a row and records the old one in the new register change log. Append-only registers (approvals, evidence, ledger, reassessments, policy changes) cannot be corrected. The pair task ledger's hash chain is now built and verified.

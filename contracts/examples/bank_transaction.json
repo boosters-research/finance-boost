@@ -1,0 +1,17 @@
+{
+  "transaction_id": "b-1",
+  "tenant_id": "demo",
+  "entity_id": "E1",
+  "source_system": "BANK",
+  "source_record_id": "STMT-30-7",
+  "bank_account_ref": "tok_ac_01",
+  "booking_date": "2026-11-30",
+  "value_date": "2026-11-30",
+  "amount": "-11800.00",
+  "currency": "INR",
+  "bank_reference": "INV-9",
+  "status": "MATCHED",
+  "matched_refs": [
+    "p-1"
+  ]
+}

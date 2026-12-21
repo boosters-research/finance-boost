@@ -7,6 +7,7 @@
 | Default human owner role | Data Steward (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse); BANK P1 (read and analyse); CRM P1 (read and analyse); HRMS P1 (read and analyse); STORAGE P1 (read and analyse). Nothing else. |
 | Coordinated by | `orchestrators/REPORTING-ORCHESTRATOR.md` |
 | Workflows | WF38 Control remediation |
 | Review | Weekly; owner samples 10% |

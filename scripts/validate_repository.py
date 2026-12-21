@@ -4,6 +4,11 @@ from pathlib import Path
 import json, sys
 
 ROOT = Path(__file__).resolve().parents[1]
+SKIP = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", "customer-data"}  # local or ignored folders
+
+
+def files():
+    return (p for p in ROOT.rglob("*") if p.is_file() and not SKIP & set(p.relative_to(ROOT).parts))
 required = [
     "README.md", "AGENTS.md", "INITIATOR.md", "CFO-ORCHESTRATOR.md",
     "GOVERNANCE.md", "ARCHITECTURE.md", "DEPLOYMENT.md",
@@ -20,17 +25,17 @@ if missing:
     print("\n".join(missing))
     sys.exit(1)
 
-for path in ROOT.rglob("*"):
-    if path.is_file() and path.suffix == ".json":
+for path in files():
+    if path.suffix == ".json":
         try:
             json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:
             print(f"Invalid JSON {path.relative_to(ROOT)}: {exc}")
             sys.exit(1)
 
-for path in ROOT.rglob("*"):
-    if path.is_file() and path.suffix.lower() in {".env", ".pem", ".key"}:
+for path in files():
+    if path.suffix.lower() in {".env", ".pem", ".key"}:
         print(f"Potential secret-bearing file: {path.relative_to(ROOT)}")
         sys.exit(1)
 
-print(f"Repository validation passed. Files checked: {sum(p.is_file() for p in ROOT.rglob('*'))}")
+print(f"Repository validation passed. Files checked: {sum(1 for _ in files())}")

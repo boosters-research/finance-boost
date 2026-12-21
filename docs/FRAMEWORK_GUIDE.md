@@ -266,6 +266,7 @@ Organisation, CountryProfile, LegalEntity, EntityRelationship, Party, Customer, 
 | `event.schema.json` | event_id, event_type, tenant_id, entity_id, occurred_at, source | Correlation ID optional |
 | `payment.schema.json` 2.0.0 | payment_id, tenant_id, entity_id, beneficiary_id, amount (>0), currency (3 chars), purpose, status | From APPROVED onwards, approval_version and payload_hash are also required |
 | `obligation.schema.json` 2.0.0 | obligation_id, tenant_id, entity_id, jurisdiction, category, owner, due_date, status, rule_version | Categories: statutory, regulatory, contractual, board/governance, internal policy, optional management |
+| `journal`, `invoice`, `bank_transaction`, `customer`, `vendor` (0.7.0) | tenant_id, entity_id, source_system, source_record_id and the record's own fields | Decimal amounts as text; journals must balance; invoice total = net + tax; approvals required before posting or paying |
 | 0.2.0 additions | `ai_pair_covenant`, `pair_task_ledger_entry`, `audit_response`, `readiness_score`, `maturity_finding`, `improvement_change` | See section 12 |
 
 Contract changes follow `contracts/README.md`: backward-compatible additions preferred; breaking changes need a new major version, migration plan, contract tests and consumer sign-off.
@@ -371,7 +372,7 @@ py scripts/build_register_canvas.py
 
 Open `docs/REGISTER_CANVAS.html` in a browser to preview and proof every register and info document. Re-run the build after changing a register, contract or doc; the test suite fails if the canvas is stale.
 
-`tests/run_tests.py` runs the pytest-style tests with the standard library. With dev dependencies installed (`scripts/requirements-dev.txt`), `py -m pytest tests` runs the same suite.
+With the dev tools in `.venv`, run `.venv\\Scripts\\python -m pytest tests`. `tests/run_tests.py` runs the same tests with the standard library. With dev dependencies installed (`scripts/requirements-dev.txt`), `py -m pytest tests` runs the same suite.
 
 ---
 
@@ -380,10 +381,9 @@ Open `docs/REGISTER_CANVAS.html` in a browser to preview and proof every registe
 | # | Gap | Effect | Next step |
 |---|---|---|---|
 | G1 | No running application, agent service or live connectors | The framework can guide and check work, but cannot run finance operations by itself | Build per `DEPLOYMENT.md`, phases R1 to R6 |
-| G2 | No data contracts for journals, invoices, bank transactions, customers or vendors | These records cannot be checked automatically | Add a contract for each core record |
-| G3 | Payment, approval and separation rules have no production engine | The simulation tests reference code, not a live control | Build the policy and approval service in phase R6 |
-| G4 | Country rules are not included | Tax and filing due dates cannot be calculated | Build and verify the India country pack with a qualified reviewer |
-| G5 | Part 1 of the five-part UX pack is missing | Navigation and first-use screens are not described | Add the file if it exists |
-| G6 | Size variants are first drafts | Agent choice and owner groups may not fit a client | Redesign with real client examples |
+| G2 | Payment, approval and separation rules have no production engine | The simulation tests reference code, not a live control | Build the policy and approval service in phase R6 |
+| G3 | Country rules are not included | Tax and filing due dates cannot be calculated | Build and verify the India country pack with a qualified reviewer |
+| G4 | Part 1 of the five-part UX pack is missing | Navigation and first-use screens are not described | Add the file if it exists |
+| G5 | Size variants are first drafts | Agent choice and owner groups may not fit a client | Redesign with real client examples |
 
-Closed since the first review: different agent numbers in the specifications; generic agent, orchestrator and skill files; unreadable skill headers; missing tenant and approval rules in the payment and obligation contracts.
+Closed since the first review: no tool allowlist per agent; no contracts for journals, invoices, bank transactions, customers and vendors; shallow config validation; different agent numbers in the specifications; generic agent, orchestrator and skill files; unreadable skill headers; missing tenant and approval rules in the payment and obligation contracts.

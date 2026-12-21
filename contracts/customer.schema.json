@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/customer.schema.json",
+  "title": "Customer",
+  "version": "1.0.0",
+  "description": "A customer master record. Personal data is kept to what billing and credit need.",
+  "type": "object",
+  "required": [
+    "tenant_id",
+    "entity_id",
+    "source_system",
+    "source_record_id",
+    "customer_id",
+    "legal_name",
+    "country",
+    "status"
+  ],
+  "properties": {
+    "source_system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "customer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legal_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "tax_id_reference": {
+      "type": "string",
+      "description": "Reference to a stored tax ID, not the number itself"
+    },
+    "screening_status": {
+      "enum": [
+        "NOT_SCREENED",
+        "CLEAR",
+        "REVIEW",
+        "BLOCKED"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "credit_terms_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "credit_limit": {
+      "type": "string",
+      "pattern": "^-?\\d+(\\.\\d{1,6})?$",
+      "description": "Decimal amount as text, so it is never rounded"
+    },
+    "credit_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "PENDING_APPROVAL",
+        "ACTIVE",
+        "ON_HOLD",
+        "BLOCKED",
+        "CLOSED"
+      ]
+    }
+  },
+  "if": {
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "const": "ACTIVE"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "approval_ref",
+      "screening_status"
+    ]
+  }
+}

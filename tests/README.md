@@ -8,5 +8,4 @@
 - UAT: process owner sign-off and evidence-based acceptance.
 - AI governance: EA-TRL instrument sync, scoring, caps, pair coverage, autonomy ceilings, decision model reproduction.
 
-Run `python tests/run_tests.py` (standard library only) or `python -m pytest tests` when dev requirements are installed.
-
+Run `.venv\Scripts\python -m pytest tests` after installing `scripts/requirements-dev.txt` in `.venv` (see `docs/USER_GUIDE.md`), or `py tests/run_tests.py` with the standard library only. Tests that need PyYAML or jsonschema skip those parts when they are missing.

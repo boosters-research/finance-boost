@@ -7,6 +7,7 @@
 | Default human owner role | Head of Tax (a named person is set at onboarding) |
 | Autonomy | A1: a person approves before the output is used |
 | Action class | Prepare |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse); TAX P2 (prepare drafts); DMS P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/TAX-ORCHESTRATOR.md` |
 | Workflows | WF24 Tax reconciliation, WF25 Tax return preparation |
 | Review | Per run; owner samples 100% |

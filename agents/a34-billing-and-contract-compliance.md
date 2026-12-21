@@ -7,6 +7,7 @@
 | Default human owner role | Billing Manager (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | CRM P0 (read); TALLY P2 (prepare drafts); SAP P2 (prepare drafts). Nothing else. |
 | Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
 | Workflows | WF07 Customer contract approval, WF09 Invoice-to-cash |
 | Review | Weekly; owner samples 25% |

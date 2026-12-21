@@ -7,6 +7,7 @@
 | Default human owner role | Group Controller (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | TALLY P2 (prepare drafts); SAP P2 (prepare drafts). Nothing else. |
 | Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
 | Workflows | WF18 Accrual and prepayment, WF28 Month-end close |
 | Review | Per cycle; owner samples 100% |

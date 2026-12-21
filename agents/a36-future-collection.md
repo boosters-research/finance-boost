@@ -7,6 +7,7 @@
 | Default human owner role | AR Manager (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse); CRM P0 (read); BANK P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
 | Workflows | WF10 Collection escalation, WF32 Rolling forecast |
 | Review | Weekly; owner samples 10% |

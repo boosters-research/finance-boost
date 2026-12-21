@@ -7,6 +7,7 @@
 | Default human owner role | Revenue Assurance Lead (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | CRM P1 (read and analyse); TALLY P1 (read and analyse); SAP P1 (read and analyse). Nothing else. |
 | Coordinated by | `orchestrators/AR-ORCHESTRATOR.md` |
 | Workflows | WF08 Revenue assurance |
 | Review | Monthly; owner samples 10% |

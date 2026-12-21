@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RuntimeConfig",
+  "type": "object",
+  "required": [
+    "runtime",
+    "storage",
+    "providers"
+  ],
+  "properties": {
+    "runtime": {
+      "type": "object",
+      "required": [
+        "mode",
+        "orchestrator",
+        "environments"
+      ],
+      "properties": {
+        "environments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "required": [
+        "raw",
+        "canonical",
+        "evidence",
+        "encryption_key"
+      ]
+    },
+    "providers": {
+      "type": "object",
+      "required": [
+        "primary",
+        "fallback",
+        "routing_policy"
+      ]
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/bank_transaction.schema.json",
+  "title": "BankTransaction",
+  "version": "1.0.0",
+  "description": "One line of a bank statement or feed. A credit is positive and a debit negative.",
+  "type": "object",
+  "required": [
+    "tenant_id",
+    "entity_id",
+    "source_system",
+    "source_record_id",
+    "transaction_id",
+    "bank_account_ref",
+    "booking_date",
+    "value_date",
+    "amount",
+    "currency",
+    "status"
+  ],
+  "properties": {
+    "source_system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "transaction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bank_account_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Token or masked reference, never the full account number"
+    },
+    "booking_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "value_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^-?\\d+(\\.\\d{1,6})?$",
+      "description": "Decimal amount as text, so it is never rounded"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "bank_reference": {
+      "type": "string"
+    },
+    "counterparty_name": {
+      "type": "string"
+    },
+    "statement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "UNMATCHED",
+        "MATCHED",
+        "PART_MATCHED",
+        "EXCLUDED",
+        "QUERIED"
+      ]
+    },
+    "matched_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "if": {
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "enum": [
+          "MATCHED",
+          "PART_MATCHED"
+        ]
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "matched_refs"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "payment_id": "p-1",
+  "tenant_id": "demo",
+  "entity_id": "E1",
+  "beneficiary_id": "V1",
+  "amount": 11800,
+  "currency": "INR",
+  "purpose": "Invoice INV-9",
+  "status": "APPROVED",
+  "approval_version": "3",
+  "payload_hash": "sha256:ab12"
+}

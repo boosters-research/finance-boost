@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/invoice.schema.json",
+  "title": "Invoice",
+  "version": "1.0.0",
+  "description": "A sales or purchase invoice. Total must equal net plus tax; scripts/validate_record.py checks this.",
+  "type": "object",
+  "required": [
+    "tenant_id",
+    "entity_id",
+    "source_system",
+    "source_record_id",
+    "invoice_id",
+    "direction",
+    "party_id",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "currency",
+    "net_amount",
+    "tax_amount",
+    "total_amount",
+    "status"
+  ],
+  "properties": {
+    "source_system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "invoice_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direction": {
+      "enum": [
+        "sales",
+        "purchase"
+      ]
+    },
+    "party_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invoice_number": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invoice_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "net_amount": {
+      "type": "string",
+      "pattern": "^-?\\d+(\\.\\d{1,6})?$",
+      "description": "Decimal amount as text, so it is never rounded"
+    },
+    "tax_amount": {
+      "type": "string",
+      "pattern": "^-?\\d+(\\.\\d{1,6})?$",
+      "description": "Decimal amount as text, so it is never rounded"
+    },
+    "total_amount": {
+      "type": "string",
+      "pattern": "^-?\\d+(\\.\\d{1,6})?$",
+      "description": "Decimal amount as text, so it is never rounded"
+    },
+    "purchase_order_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contract_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "RECEIVED",
+        "MATCHED",
+        "APPROVED",
+        "ISSUED",
+        "PART_PAID",
+        "PAID",
+        "DISPUTED",
+        "CANCELLED",
+        "CREDITED"
+      ]
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "if": {
+    "required": [
+      "direction",
+      "status"
+    ],
+    "properties": {
+      "direction": {
+        "const": "purchase"
+      },
+      "status": {
+        "enum": [
+          "APPROVED",
+          "PART_PAID",
+          "PAID"
+        ]
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "approval_ref"
+    ]
+  }
+}

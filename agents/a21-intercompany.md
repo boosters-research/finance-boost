@@ -7,6 +7,7 @@
 | Default human owner role | Group Reporting Lead (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | TALLY P2 (prepare drafts); SAP P2 (prepare drafts). Nothing else. |
 | Coordinated by | `orchestrators/CONTROLLER-ORCHESTRATOR.md` |
 | Workflows | WF23 Intercompany settlement |
 | Review | Monthly; owner samples 25% |

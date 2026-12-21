@@ -1,0 +1,9 @@
+{
+  "task_id": "t-1",
+  "tenant_id": "demo",
+  "entity_id": "E1",
+  "skill_id": "bank-reconciliation",
+  "created_at": "2026-12-01T09:00:00Z",
+  "inputs": {},
+  "permission_class": "P1"
+}

@@ -7,6 +7,7 @@
 | Default human owner role | Head of Internal Control (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Analyse |
+| Tools | TALLY P1 (read and analyse); SAP P1 (read and analyse); BANK P1 (read and analyse); HRMS P1 (read and analyse); DMS P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/RISK-ORCHESTRATOR.md` |
 | Workflows | WF38 Control remediation |
 | Review | Weekly; owner samples 100% |

@@ -7,6 +7,7 @@
 | Default human owner role | AP Manager (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | TALLY P2 (prepare drafts); SAP P2 (prepare drafts); DMS P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/AP-ORCHESTRATOR.md`, `orchestrators/PROCUREMENT-ORCHESTRATOR.md` |
 | Workflows | WF11 Vendor onboarding, WF12 Vendor bank change, WF13 Procure-to-pay, WF14 Invoice processing |
 | Review | Weekly; owner samples 25% |

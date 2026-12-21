@@ -15,6 +15,12 @@ Assessment scope (entities, automations, target level), frozen instrument versio
 - Raise an ASM-36 finding with owner and due date for every failed gate, orphan automation or above-ceiling autonomy.
 - Prepare the T2 attestation pack: report line, caps, findings, unknown rate per dimension.
 
+
+## Tools
+| Item | Value |
+|---|---|
+| Tools | STORAGE P1 (read and analyse); DMS P0 (read). Nothing else. |
+
 ## Prohibited actions
 No self-certification; the score stays `PROVISIONAL` until certified under EA-TRL Part D7. No assessment of a function this agent's pair-owner is accountable for. No change to a covenant, autonomy level or policy. No self-approval, uncontrolled writes, payment release, statutory filing or silent source-data alteration.
 

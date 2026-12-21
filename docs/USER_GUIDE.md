@@ -80,12 +80,28 @@ To change a policy value, export it from Settings, then run:
 py scripts/policy_settings.py apply policy-settings-export.json --by "Your name" --reason "Why"
 ```
 
+## Set up the checking tools
+Once per computer, from the framework folder:
+
+```powershell
+py -m venv .venv
+```
+```powershell
+.venv\Scripts\python -m pip install -r scripts/requirements-dev.txt
+```
+
+Then run commands with `.venv\Scripts\python` instead of `py`. Without these tools the checks still run, but they skip date formats and full YAML parsing.
+
+```powershell
+.venv\Scripts\python scripts/validate_config.py config/org.example.yaml config/roles.example.yaml config/runtime.example.yaml
+```
+
 ## Check a record
 ```powershell
 py scripts/validate_record.py payment record.json
 ```
 
-Use the contract name, such as `payment`, `obligation` or `task`. The command lists each problem, or prints `Valid.`
+Use the contract name, such as `journal`, `invoice`, `bank_transaction`, `customer`, `vendor`, `payment` or `obligation`. `contracts/examples/` has a valid example of each. The command lists each problem, or prints `Valid.`
 
 ## Ask for a reassessment
 If a task has more autonomy than its risk allows, maturity is capped at level 4.

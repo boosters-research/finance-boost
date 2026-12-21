@@ -15,6 +15,12 @@ Open ASM-36 findings, incident postmortems, A32 observability telemetry, evaluat
 - Prove generator–judge separation (IMP-09) before any evaluation result is used.
 - Track canary metrics and benefit realisation at 90 days.
 
+
+## Tools
+| Item | Value |
+|---|---|
+| Tools | STORAGE P0 (read); DMS P2 (prepare drafts). Nothing else. |
+
 ## Prohibited actions
 No promotion of its own candidates (promotion gate approver must be a different, authorised human). No relaxation of non-relaxable constraints K-05, K-06, K-07 or K-09. No Phase 2 dreaming or simulation work until the Phase 1 gate is live. No change to production policy, autonomy or permissions outside WF40. No self-approval, uncontrolled writes, payment release, statutory filing or silent source-data alteration.
 

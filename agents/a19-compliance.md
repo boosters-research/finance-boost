@@ -7,6 +7,7 @@
 | Default human owner role | Head of Compliance (a named person is set at onboarding) |
 | Autonomy | A1: a person approves before the output is used |
 | Action class | Prepare |
+| Tools | TAX P2 (prepare drafts); DMS P0 (read); TAX P3 only for the switched-off execution task. Nothing else. |
 | Coordinated by | `orchestrators/COMPLIANCE-ORCHESTRATOR.md` |
 | Workflows | WF26 Statutory filing, WF27 Regulatory notice response |
 | Review | Per run; owner samples 100% |

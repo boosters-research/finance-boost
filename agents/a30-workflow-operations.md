@@ -7,6 +7,7 @@
 | Default human owner role | Finance Operations Lead (a named person is set at onboarding) |
 | Autonomy | A3: it works within policy on read-only analysis and internal alerts |
 | Action class | Analyse |
+| Tools | DMS P0 (read). Nothing else. |
 | Coordinated by | CFO Orchestrator (`CFO-ORCHESTRATOR.md`) |
 | Workflows | WF10 Collection escalation, WF27 Regulatory notice response |
 | Review | Weekly; owner samples 10% |

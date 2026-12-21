@@ -7,6 +7,7 @@
 | Default human owner role | Expense Controller (a named person is set at onboarding) |
 | Autonomy | A2: it prepares the work and tells the owner; nothing is posted |
 | Action class | Prepare |
+| Tools | TALLY P2 (prepare drafts); SAP P2 (prepare drafts); HRMS P0 (read); DMS P0 (read). Nothing else. |
 | Coordinated by | `orchestrators/AP-ORCHESTRATOR.md` |
 | Workflows | WF16 Expense reimbursement |
 | Review | Weekly; owner samples 10% |
