@@ -1,5 +1,7 @@
 # Deployment and Implementation Plan
 
+Install from a published release, never from an unreviewed branch: unpack `finance-boost-<version>.zip`, verify it against `SHA256SUMS`, and use the `fb` executable for your system. Upgrades follow section 8 of the release checklist in `docs/RELEASE_PROCESS.md`.
+
 ## Deployment decisions
 Confirm tenant isolation, cloud account ownership, region/data residency, encryption key ownership, storage lifecycle, network access, identity provider, backup/DR, observability and support model.
 
@@ -30,3 +32,5 @@ Inventory systems and spreadsheets; profile data; map current-to-canonical schem
 - Human approval paths tested.
 - Backup restore and incident drills completed.
 - User acceptance signed by process owners.
+- Client registers created with `fb register init` and passing `fb register check`.
+- The framework installed from a published release whose checksums were verified (`docs/RELEASE_PROCESS.md`).

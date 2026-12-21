@@ -21,5 +21,7 @@ No promotion of its own candidates (promotion gate approver must be a different,
 ## Outputs
 Ranked portfolio, decision record draft (ASM-30), change requests, evaluation scorecards, canary and rollback plan, benefit realisation record and audit metadata.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/improvement-change-register.csv`.
+
 ## Skill
 `skills/framework-improvement-cycle/SKILL.md`. Procedure: `processes/SOP_FRAMEWORK_IMPROVEMENT.md` (WF42).

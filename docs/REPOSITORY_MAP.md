@@ -25,3 +25,7 @@
 | `docs/` | `REGISTER_CANVAS.html` (preview and proofing of all registers and docs), `USER_GUIDE.md`, `DOCUMENTATION_REVIEW.md`, decisions, repository map, `FRAMEWORK_GUIDE.md`, `IMPROVEMENT_IMPLEMENTATION.md` |
 | `simulation/` | 100 test cases on three fictional companies, with results and report |
 | `config/variants/` | Draft MSME, mid-market and enterprise variants |
+| `templates/registers/registers.json` | Every register's owner, agent, key, no-duplicate rules, required fields, types and allowed values |
+| `scripts/register.py` | The only way to write a register: `init`, `check`, `append`, `correct` |
+| `scripts/fb.py` | The `fb` command; the release builds it into standalone executables |
+| `scripts/build_release.py`, `.github/workflows/release.yml`, `VERSION` | Release build and publishing (see `docs/RELEASE_PROCESS.md`) |

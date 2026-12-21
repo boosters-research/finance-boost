@@ -15,12 +15,13 @@ Usage
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+import register
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = "config/policy_settings.json"
@@ -97,8 +98,12 @@ def change(values: dict, by: str, reason: str, root: Path = ROOT) -> list[dict]:
             overlay["finance_max_autonomy_by_action_class"][s["yaml_key"]] = c["new"]
     texts[OVERLAY] = json.dumps(overlay, indent=2, ensure_ascii=False) + "\n"
     texts[SETTINGS] = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-    with (root / LOG).open("a", newline="", encoding="utf-8") as f:
-        csv.DictWriter(f, fieldnames=list(changes[0])).writerows(changes)
+    header, logged = register.read(root / LOG)
+    rows = logged + [{k: str(v) for k, v in c.items()} for c in changes]
+    errs = register.problems("policy-change-log", header, rows)
+    if errs:
+        raise ValueError("; ".join(errs))
+    register.write(root / LOG, header, rows)
     for rel, text in texts.items():
         (root / rel).write_text(text, encoding="utf-8")
     return changes

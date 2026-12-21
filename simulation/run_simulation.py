@@ -341,7 +341,7 @@ Expected results come from the framework's written rules, so a failure is a rule
 - No connector, bank, accounting system or AI model is involved.
 
 Every case is in `results.csv`. Run again with `py simulation/run_simulation.py`.
-""", encoding="utf-8")
+""", encoding="utf-8", newline="\n")  # same bytes on every OS
     for r in failed:
         print(r[0], r[1], r[3], "| expected", r[5], "| got", r[6])
     print(f"{100 - len(failed)} passed, {len(failed)} failed")

@@ -35,6 +35,8 @@ Entity facts, country pack, obligation register, filing evidence. Every task als
 ## Outputs
 Obligation calendar, filing pack, overdue list. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/compliance-obligation-register.csv`.
+
 ## Skill
 `skills/compliance-obligation-review/SKILL.md`
 

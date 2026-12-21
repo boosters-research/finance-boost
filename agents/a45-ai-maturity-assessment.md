@@ -21,5 +21,7 @@ No self-certification; the score stays `PROVISIONAL` until certified under EA-TR
 ## Outputs
 ASM-51 readiness score (`contracts/readiness_score.schema.json`), ASM-36 findings (`contracts/maturity_finding.schema.json`), evidence index, attestation pack and audit metadata.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/ai-pair-covenant-register.csv`, `templates/registers/pair-owner-directory.csv`, `templates/registers/reassessment-log.csv`, `templates/registers/maturity-finding-register.csv`, `templates/registers/oversight-sampling-plan.csv`.
+
 ## Skill
 `skills/ea-trl-maturity-assessment/SKILL.md`, `skills/ai-pair-covenant-review/SKILL.md`. Procedure: `processes/SOP_EA_TRL_ASSESSMENT.md` (WF41).

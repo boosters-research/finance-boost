@@ -32,6 +32,8 @@ Sales invoices, receipts, credit notes, customer master, ageing. Every task also
 ## Outputs
 Updated ageing, unapplied receipts, draft customer statements. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/customer-onboarding.csv`.
+
 ## Skill
 `skills/future-collection/SKILL.md`
 
