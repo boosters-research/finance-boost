@@ -8,4 +8,6 @@
 - UAT: process owner sign-off and evidence-based acceptance.
 - AI governance: EA-TRL instrument sync, scoring, caps, pair coverage, autonomy ceilings, decision model reproduction.
 
+- Registers: every template described, duplicates and bad values refused, ledger hash chain, logged corrections, agent specs name their registers.
+
 Run `.venv\Scripts\python -m pytest tests` after installing `scripts/requirements-dev.txt` in `.venv` (see `docs/USER_GUIDE.md`), or `py tests/run_tests.py` with the standard library only. Tests that need PyYAML or jsonschema skip those parts when they are missing.

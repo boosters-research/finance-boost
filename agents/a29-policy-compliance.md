@@ -33,6 +33,8 @@ Agent actions, policies, approvals, duty rules. Every task also needs the tenant
 ## Outputs
 Control results, breaches, remediation requests. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `config/policy_change_log.csv`.
+
 ## Skill
 `skills/ai-pair-covenant-review/SKILL.md`
 

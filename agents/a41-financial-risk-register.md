@@ -33,6 +33,8 @@ Risk register, incidents, control tests, mitigation status. Every task also need
 ## Outputs
 Updated register, overdue actions, rating changes. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/risk-register.csv`.
+
 ## Skill
 No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 

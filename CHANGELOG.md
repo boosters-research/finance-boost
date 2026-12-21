@@ -5,12 +5,26 @@
 - **G6:** new contracts for journals, invoices, bank transactions, customers and vendors, with exact decimal amounts and approval gates. The checker now tests that journals balance in each currency and that invoice totals add up. Every contract has a valid example in `contracts/examples/`.
 - **G5:** dev tools (PyYAML, jsonschema, pytest) install into `.venv`. `scripts/validate_config.py` now checks configs against `config/schema/` and cross-checks entities, financial years and policy files. `scripts/validate_record.py` uses jsonschema, including date formats, when it is installed.
 
-## 0.6.0 — Registers kept by the framework, with no duplicates (21 December 2026)
+## 0.6.0 — Registers kept by the framework, and the first binary release (21 December 2026)
 - Added `templates/registers/registers.json`, at Salil Mishra's request. It describes all 20 registers: owner, agent, key, the business fields that must not repeat, required fields, types and allowed values (taken from the contracts where one exists).
 - Added `scripts/register.py`: `init` copies every register into a client workspace, `check` validates them, `append` adds a row and refuses an invalid one or a duplicate, and `correct` replaces a row and records the old one in the new register change log. Append-only registers (approvals, evidence, ledger, reassessments, policy changes) cannot be corrected. The pair task ledger's hash chain is now built and verified.
 - Duplicates are compared after trimming spaces and ignoring case.
 - Agents now write to registers only through `register.py` (AGENTS.md rule 11).
 - This is phase 1 of the register plan. Operating registers, India statutory registers and country packs follow.
+- `config/policy_change_log.csv` is now written through `register.py`, so a policy change that would log a duplicate or an empty reason is refused before any policy file changes.
+- Each agent that keeps a register names it in its spec; a test keeps this true.
+- First release with binaries, approved by Salil Mishra on 21 December 2026: `fb`, one command for every tool, built as standalone executables for Windows, Linux and macOS; framework zip and tar.gz; `SHA256SUMS`. Built by `scripts/build_release.py` and `.github/workflows/release.yml` on each `v*` tag. The version is in `VERSION`.
+- Added `docs/RELEASE_PROCESS.md`: version rules, roles, how a release is built, a 9-part release checklist and what to do if a release is wrong.
+- The simulation report is now written with the same line endings on every OS, so a run on Windows and on Linux gives identical files.
+- Updated README, user guide, framework guide, deployment plan, data retention, repository map, decisions (ADR-032, ADR-033), customer workspace and test strategy.
+
+### Impact
+- **Agents and scripts:** anything that wrote a register directly must now call `register.py append` or `correct`. In the framework, `policy_settings.py` was the only such writer, and it has been changed.
+- **Existing client registers:** run `fb register check <name> <file>` on each one. Expect it to flag existing duplicates, empty required fields, dates not in `YYYY-MM-DD` form and values outside the allowed lists. Fix these with `correct` before the next close. Headers have not changed.
+- **Existing pair task ledgers:** a ledger written before 0.6.0 has no hash chain and fails the check. Start a new ledger file for the period after upgrading and keep the old one read-only as evidence.
+- **Append-only registers** (approvals, evidence, ledger, reassessments, policy changes, register changes) can no longer be corrected; add a new row instead.
+- **Contracts, policies, agents' autonomy and the simulation's 100 cases:** unchanged. Tests go from 58 to 67.
+- **Local copies:** any working copy made before this release, including the copy on the release owner's PC, must be updated to `v0.6.0`.
 
 ## 0.5.0 — One set of agent numbers (21 December 2026)
 - Corrected the agent numbers in the master specification (now version 1.1), `Finance Boost.txt`, `Finance Boost 3.txt`, `Finance Boost 5.txt` and the Word document, at Salil Mishra's request. They now match the framework. Old numbers are listed in `docs/AGENT_NUMBER_MAP.md`.

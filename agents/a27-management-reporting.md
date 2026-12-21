@@ -32,6 +32,8 @@ Validated metrics, KPI dictionary, commentary, report calendar. Every task also 
 ## Outputs
 Report pack, commentary, data notes. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `reports/KPI_DICTIONARY.csv`.
+
 ## Skill
 No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 

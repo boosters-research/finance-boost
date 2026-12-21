@@ -33,6 +33,8 @@ Latest actuals, approved budget, drivers, known events. Every task also needs th
 ## Outputs
 Forecast version, range, change explanation. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/financial-assumptions.csv`.
+
 ## Skill
 `skills/rolling-forecast/SKILL.md`
 

@@ -33,6 +33,8 @@ Close calendar, checklist, subledger status, reconciliations, open journals. Eve
 ## Outputs
 Close tracker, readiness report, accepted exceptions. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/close-checklist.csv`.
+
 ## Skill
 `skills/month-end-close/SKILL.md`
 

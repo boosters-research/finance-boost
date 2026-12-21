@@ -33,6 +33,8 @@ Workflow definitions, tasks, calendars, service limits. Every task also needs th
 ## Outputs
 Task board, escalations, service report. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/approval-register.csv`, `templates/registers/register-change-log.csv`.
+
 ## Skill
 No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 

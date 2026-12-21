@@ -34,6 +34,8 @@ Supplier invoice, purchase order, goods receipt, vendor master, tax details. Eve
 ## Outputs
 Invoice ready for approval, match result, exceptions. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/vendor-onboarding.csv`.
+
 ## Skill
 No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 

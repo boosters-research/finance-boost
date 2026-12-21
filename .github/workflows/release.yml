@@ -1,0 +1,62 @@
+# Builds and publishes a release when a tag vMAJOR.MINOR.PATCH is pushed.
+# The full process and checklist are in docs/RELEASE_PROCESS.md.
+name: release
+# On a pull request that touches the release tooling it runs the gates and builds and
+# smoke-tests the executables, without publishing, so a broken build is seen before tagging.
+on:
+  push:
+    tags: ["v*.*.*"]
+  pull_request:
+    paths: ["scripts/**", ".github/workflows/**", "VERSION", "CHANGELOG.md", "tests/**"]
+permissions:
+  contents: write
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "v$(cat VERSION)" = "${GITHUB_REF_NAME}"
+      - run: python scripts/build_release.py check
+  exe:
+    needs: gates
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install pyinstaller==6.*
+      - run: python scripts/build_release.py exe
+      - name: Smoke test the executable
+        shell: bash
+        run: ./dist/fb-* --version && ./dist/fb-* register check
+      - uses: actions/upload-artifact@v4
+        with: {name: "exe-${{ matrix.os }}", path: dist/fb-*}
+  publish:
+    needs: exe
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {path: dist, pattern: "exe-*", merge-multiple: true}
+      - run: python scripts/build_release.py archives && python scripts/build_release.py sums
+      - run: python scripts/build_release.py notes > notes.md
+      - name: Publish the GitHub release
+        env: {GH_TOKEN: "${{ github.token }}"}
+        # A release already drafted on the website for this tag gets the files added instead.
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "Finance Boost $GITHUB_REF_NAME" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "Finance Boost $GITHUB_REF_NAME" --notes-file notes.md
+          fi

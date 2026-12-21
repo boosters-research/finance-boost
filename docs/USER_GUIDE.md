@@ -80,6 +80,9 @@ To change a policy value, export it from Settings, then run:
 py scripts/policy_settings.py apply policy-settings-export.json --by "Your name" --reason "Why"
 ```
 
+## Install a release
+Download the framework zip, the `fb` executable for your computer and `SHA256SUMS` from the Releases page. Check the download with `certutil -hashfile <file> SHA256` and compare it with `SHA256SUMS`, unpack the zip, and run `fb help` inside the unpacked folder. Details and the release checklist are in `docs/RELEASE_PROCESS.md`.
+
 ## Set up the checking tools
 Once per computer, from the framework folder:
 
@@ -102,6 +105,18 @@ py scripts/validate_record.py payment record.json
 ```
 
 Use the contract name, such as `journal`, `invoice`, `bank_transaction`, `customer`, `vendor`, `payment` or `obligation`. `contracts/examples/` has a valid example of each. The command lists each problem, or prints `Valid.`
+
+## Keep the registers
+Every register is described in `templates/registers/registers.json`: its owner, its key and which fields must not repeat.
+
+```powershell
+fb register init customers\acme                                         # once per client
+fb register append risk-register customers\acme\08_operations\registers\risk-register.csv row.json
+fb register correct risk-register <file> row.json "Your name" "Why"
+fb register check
+```
+
+`append` refuses a row with a missing or wrong value, and a row that repeats another (spaces and capital letters don't hide a repeat). `correct` replaces a row and keeps the old one in `register-change-log.csv`. Approvals, evidence and the task ledger can't be corrected: add a new row instead. Without the `fb` executable, use `py scripts/register.py` with the same arguments.
 
 ## Ask for a reassessment
 If a task has more autonomy than its risk allows, maturity is capped at level 4.
