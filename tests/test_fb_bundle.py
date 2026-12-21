@@ -25,4 +25,5 @@ def test_fb_imports_every_stdlib_module_the_framework_uses():
     bundled = set()
     for line in re.findall(r"^import ([\w, ]+)", fb, re.M):
         bundled |= {m.strip() for m in line.split(",")}
+    bundled |= set(re.findall(r"^from (\w+)", fb, re.M))
     assert stdlib <= bundled, f"add to the import line in scripts/fb.py: {sorted(stdlib - bundled)}"

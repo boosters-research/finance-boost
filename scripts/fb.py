@@ -18,7 +18,7 @@ from pathlib import Path
 # The scripts import only the standard library. Importing what they use here makes
 # PyInstaller bundle it into the executable.
 # tests/test_fb_bundle.py fails if a script or test imports a module missing from this list.
-import argparse, contextlib, copy, csv, dataclasses, collections, datetime, decimal, hashlib, html, importlib, io, itertools, json, platform, re, shutil, subprocess, tempfile, traceback, zipfile  # noqa: E401,F401
+import argparse, ast, contextlib, copy, csv, dataclasses, collections, datetime, decimal, hashlib, html, importlib, io, itertools, json, platform, re, shutil, subprocess, tempfile, traceback, zipfile  # noqa: E401,F401
 
 VERSION = "1.0.1"
 TOOLS = {
