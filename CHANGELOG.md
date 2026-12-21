@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.1 — Fix the standalone fb executable (21 December 2026)
+Release notes approved by Salil Mishra, as Group CFO, on 21 December 2026, after the fixed Windows executable passed 47 checks on a machine without Python.
+
+- Fixed: in the 1.0.0 executables, `fb test` failed because seven standard Python modules were not bundled (`platform`, `subprocess`, `traceback`, `zipfile`, `decimal`, `importlib`, `ast`). `fb` now imports them, and `tests/test_fb_bundle.py` fails if a script or test uses a module the executable lacks.
+- Fixed: `fb ea-trl-score --summary` failed on a Windows console because its summary line used an arrow character. The line now uses `->`, and `fb` prints a `?` instead of stopping on any character a console cannot show.
+- The release workflow now runs every main `fb` tool on each built executable, including `fb test` and `fb simulate`, before publishing.
+- 1.0.0 is marked as a pre-release on GitHub with a warning; its tag is unchanged.
+
+### Impact
+- **Executable users:** replace `fb` 1.0.0 with 1.0.1. Nothing else changes.
+- **Framework folders:** no change to registers, contracts, policies, agents or documents. Clients on 1.0.0 do not need to migrate data.
+- **Tests:** 80 to 81. The simulation still has 100 cases.
+
 ## 1.0.0 — Tool allowlists, core finance contracts, full validation and UX part 1 (21 December 2026)
 This is 1.0.0 because the payment contract change can break existing data, and the release process makes any such change a MAJOR version. It is the first published release. The framework is still a reference framework and is not certified for production use; see the README. Release notes approved by Salil Mishra, as Group CFO, on 21 December 2026.
 
