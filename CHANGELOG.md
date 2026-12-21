@@ -1,13 +1,24 @@
 # Changelog
 
-## 0.7.0 — Tool allowlists, core finance contracts and full validation (21 December 2026)
+## 1.0.0 — Tool allowlists, core finance contracts, full validation and UX part 1 (21 December 2026)
+This is 1.0.0 because the payment contract change can break existing data, and the release process makes any such change a MAJOR version. It is the first published release. The framework is still a reference framework and is not certified for production use; see the README. Release notes approved by Salil Mishra, as Group CFO, on 21 December 2026.
+
 - **G1:** every agent now lists the tools it may use and its highest permission on each (`agents/agent_registry.json` and each agent file). P3 is allowed only on BANK and TAX for the two switched-off execution tasks. A test keeps each allowlist within the agent's action class and the tool's mode.
 - **G6:** new contracts for journals, invoices, bank transactions, customers and vendors, with exact decimal amounts and approval gates. The checker now tests that journals balance in each currency and that invoice totals add up. Every contract has a valid example in `contracts/examples/`.
 - **G7:** wrote UX handoff pack part 1 (`Finance Boost 1.txt`), which was missing: principles, roles and views, navigation, context bar, search, notifications, eight cross-module journeys, global screens UX-16 to UX-28 and an index of all screens. Approved by Salil Mishra on 21 December 2026.
 - Made screen numbers unique across the pack, as approved: part 4's screens are now UX-C36 to UX-C46C, and part 2's register screens are now UX-15D to UX-15G. Parts 3 and 5 both keep UX-47, as decided.
 - **Breaking, approved by Salil Mishra on 21 December 2026:** `payment` moves to 3.0.0. `amount` is now exact positive decimal text, like the new finance records. See `contracts/README.md`.
-- UX-47 stays shared by parts 3 and 5, as decided on 21 December 2026.
 - **G5:** dev tools (PyYAML, jsonschema, pytest) install into `.venv`. `scripts/validate_config.py` now checks configs against `config/schema/` and cross-checks entities, financial years and policy files. `scripts/validate_record.py` uses jsonschema, including date formats, when it is installed.
+
+### Impact
+- **Payment records (breaking):** `amount` must be decimal text, such as `"11800.00"`, and `currency` three capital letters. A payment stored with a numeric amount is now rejected. Convert each amount to text with its exact decimals, never through a floating-point number. See `contracts/README.md`.
+- **New contracts:** journals, invoices, bank transactions, customers and vendors (1.0.0). Nothing existing changes, but records exchanged with these systems can now be checked with `fb validate-record`.
+- **Agent permissions:** each agent now has a tool allowlist. A deployment that gave agents wider tool access must narrow it to the list in `agents/agent_registry.json`.
+- **Configuration files:** `fb validate-config` now checks structure, real financial-year dates, entity countries and policy file paths. Run it on each client's `config/` copies; older files may now show errors they always had.
+- **UX handoff pack:** part 1 is new. Part 4's screens are renamed UX-C36 to UX-C46C, and part 2's register screens UX-15D to UX-15G. Update any design file or ticket that uses the old numbers. UX-47 is used by both part 3 and part 5.
+- **Registers, policies, autonomy limits and the simulation's 100 cases:** unchanged. Tests go from 67 to 80.
+- **Dev tools:** optional. Install `scripts/requirements-dev.txt` into `.venv` for full YAML and schema checks.
+- **Local copies:** update every working copy, including the copy on the release owner's PC, to the release tag.
 
 ## 0.6.0 — Registers kept by the framework, and the first binary release (21 December 2026)
 - Added `templates/registers/registers.json`, at Salil Mishra's request. It describes all 20 registers: owner, agent, key, the business fields that must not repeat, required fields, types and allowed values (taken from the contracts where one exists).

@@ -19,7 +19,7 @@ from pathlib import Path
 # PyInstaller bundle it into the executable.
 import argparse, contextlib, copy, csv, dataclasses, collections, datetime, hashlib, html, io, itertools, json, re, shutil, tempfile  # noqa: E401,F401
 
-VERSION = "0.7.0"
+VERSION = "1.0.0"
 TOOLS = {
     "register": ("scripts/register.py", "Check, add and correct register rows; refuse duplicates"),
     "validate-record": ("scripts/validate_record.py", "Check a JSON record against a contract"),
