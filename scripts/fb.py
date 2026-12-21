@@ -17,9 +17,10 @@ from pathlib import Path
 
 # The scripts import only the standard library. Importing what they use here makes
 # PyInstaller bundle it into the executable.
-import argparse, contextlib, copy, csv, dataclasses, collections, datetime, hashlib, html, io, itertools, json, re, shutil, tempfile  # noqa: E401,F401
+# tests/test_fb_bundle.py fails if a script or test imports a module missing from this list.
+import argparse, contextlib, copy, csv, dataclasses, collections, datetime, decimal, hashlib, html, importlib, io, itertools, json, platform, re, shutil, subprocess, tempfile, traceback, zipfile  # noqa: E401,F401
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 TOOLS = {
     "register": ("scripts/register.py", "Check, add and correct register rows; refuse duplicates"),
     "validate-record": ("scripts/validate_record.py", "Check a JSON record against a contract"),
@@ -44,6 +45,11 @@ def find_root(arg: str | None) -> Path | None:
 
 
 def main(argv: list[str]) -> int:
+    for stream in (sys.stdout, sys.stderr):  # a console that can't show a character prints ? instead of crashing
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     root = None
     if argv[:1] == ["--root"] and len(argv) > 1:
         root, argv = argv[1], argv[2:]

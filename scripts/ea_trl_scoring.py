@@ -335,7 +335,7 @@ def score_cycle(instrument: dict, payload: dict, tasks: list[dict] | None = None
     weakest = min(dims, key=dims.get)
     names = instrument["level_names"]
     binding = [n for n, v in (("band", prov), ("criteria", crit), ("cap", cap)) if v == final]
-    report = (f"Composite {s:.1f} (EA-TRL {prov} band) → final EA-TRL {final} ({names[str(final)]}), "
+    report = (f"Composite {s:.1f} (EA-TRL {prov} band) -> final EA-TRL {final} ({names[str(final)]}), "
               f"bound by {' + '.join(binding)}; weakest dimension {weakest} {dims[weakest]:.0f}.")
     return {
         "asm_entity": "ASM-51",

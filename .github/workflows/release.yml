@@ -35,7 +35,19 @@ jobs:
       - run: python scripts/build_release.py exe
       - name: Smoke test the executable
         shell: bash
-        run: ./dist/fb-* --version && ./dist/fb-* register check
+        run: |
+          set -e
+          FB=$(ls ./dist/fb-*)
+          $FB --version
+          $FB register check
+          $FB test
+          $FB simulate
+          $FB validate-record payment contracts/examples/payment.json
+          $FB validate-config config/org.example.yaml config/roles.example.yaml config/runtime.example.yaml
+          $FB ea-trl-score tests/fixtures/ea_trl_synthetic_responses.json --tasks maturity/seed/finance_agent_task_inventory.csv --summary
+          $FB decision maturity/examples/kbvs_architecture_decision.json
+          $FB policy check
+          $FB build-canvas --check
       - uses: actions/upload-artifact@v4
         with: {name: "exe-${{ matrix.os }}", path: dist/fb-*}
   publish:
