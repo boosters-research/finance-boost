@@ -79,3 +79,9 @@ def test_init_copies_every_template():
     with tempfile.TemporaryDirectory() as d:
         out = reg.init(Path(d))
         assert {p.name for p in out.glob("*.csv")} == {Path(s["file"]).name for s in reg.MANIFEST.values()}
+
+
+def test_each_agent_spec_names_the_registers_it_keeps():
+    for s in reg.MANIFEST.values():
+        spec_file = next((ROOT / "agents").glob(f"{s['agent'].lower()}-*.md"))
+        assert f"`{s['file']}`" in spec_file.read_text(encoding="utf-8"), (s["agent"], s["file"])

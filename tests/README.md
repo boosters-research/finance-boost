@@ -8,5 +8,7 @@
 - UAT: process owner sign-off and evidence-based acceptance.
 - AI governance: EA-TRL instrument sync, scoring, caps, pair coverage, autonomy ceilings, decision model reproduction.
 
+- Registers: every template described, duplicates and bad values refused, ledger hash chain, logged corrections, agent specs name their registers.
+
 Run `python tests/run_tests.py` (standard library only) or `python -m pytest tests` when dev requirements are installed.
 

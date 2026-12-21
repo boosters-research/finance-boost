@@ -33,3 +33,5 @@
 | ADR-029 | Policy values editable by advanced users within approved limits | Supersedes the "proposed" status in ADR-028 for the 0.2.0 policies. Going above a limit still needs WF40; every change is logged |
 | ADR-030 | One owner per role in a separate directory | Contact details stay in one file that is kept out of source control; tasks hold only a reference |
 | ADR-031 | Task owners collected at onboarding, by sub-department | Small companies can give one person a whole sub-department; duties that must stay separate need a documented exception |
+| ADR-032 | One register manifest and one writer (`register.py`) | Duplicate and field rules live in one place and cannot be bypassed by an agent; corrections are logged instead of adding a column to every template |
+| ADR-033 | Releases are tags with archives, `fb` executables and checksums | Clients without Python can run the tools; a published file never changes, a fix is a new PATCH version |

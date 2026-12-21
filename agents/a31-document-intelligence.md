@@ -31,6 +31,8 @@ Uploaded files, document types, retention classes. Every task also needs the ten
 ## Outputs
 Indexed document, extracted fields, review queue. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/evidence-register.csv`.
+
 ## Skill
 No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 

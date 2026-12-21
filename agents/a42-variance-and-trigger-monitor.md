@@ -32,6 +32,8 @@ Validated metrics, trigger register, baselines. Every task also needs the tenant
 ## Outputs
 Trigger alert, incident record, evidence. Each output lists its sources, assumptions, exceptions and the decision needed.
 
+Registers it keeps, written only through `scripts/register.py`: `templates/registers/trigger-register.csv`.
+
 ## Skill
 No dedicated skill yet. Follow the steps above and `AGENTS.md`.
 
