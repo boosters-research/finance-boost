@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.7.0 — Tool allowlists, core finance contracts and full validation (21 December 2026)
+## 1.0.0 — Tool allowlists, core finance contracts, full validation and UX part 1 (21 December 2026)
+This is 1.0.0 because the payment contract change can break existing data, and the release process makes any such change a MAJOR version. It is the first published release. The framework is still a reference framework and is not certified for production use; see the README. Release notes approved by Salil Mishra, as Group CFO, on 21 December 2026.
+
 - **G1:** every agent now lists the tools it may use and its highest permission on each (`agents/agent_registry.json` and each agent file). P3 is allowed only on BANK and TAX for the two switched-off execution tasks. A test keeps each allowlist within the agent's action class and the tool's mode.
 - **G6:** new contracts for journals, invoices, bank transactions, customers and vendors, with exact decimal amounts and approval gates. The checker now tests that journals balance in each currency and that invoice totals add up. Every contract has a valid example in `contracts/examples/`.
 - **G7:** wrote UX handoff pack part 1 (`Finance Boost 1.txt`), which was missing: principles, roles and views, navigation, context bar, search, notifications, eight cross-module journeys, global screens UX-16 to UX-28 and an index of all screens. Approved by Salil Mishra on 21 December 2026.
