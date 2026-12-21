@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — Registers kept by the framework, with no duplicates (21 December 2026)
+- Added `templates/registers/registers.json`, at Salil Mishra's request. It describes all 20 registers: owner, agent, key, the business fields that must not repeat, required fields, types and allowed values (taken from the contracts where one exists).
+- Added `scripts/register.py`: `init` copies every register into a client workspace, `check` validates them, `append` adds a row and refuses an invalid one or a duplicate, and `correct` replaces a row and records the old one in the new register change log. Append-only registers (approvals, evidence, ledger, reassessments, policy changes) cannot be corrected. The pair task ledger's hash chain is now built and verified.
+- Duplicates are compared after trimming spaces and ignoring case.
+- Agents now write to registers only through `register.py` (AGENTS.md rule 11).
+- This is phase 1 of the register plan. Operating registers, India statutory registers and country packs follow.
+
 ## 0.5.0 — One set of agent numbers (21 December 2026)
 - Corrected the agent numbers in the master specification (now version 1.1), `Finance Boost.txt`, `Finance Boost 3.txt`, `Finance Boost 5.txt` and the Word document, at Salil Mishra's request. They now match the framework. Old numbers are listed in `docs/AGENT_NUMBER_MAP.md`.
 - Added the seven agents that only the specification had: A47 Expense Forecast, A48 Workforce Forecast, A49 Accruals and Prepayments, A50 Revenue Recognition, A51 Valuation, A52 Fraud and Anomaly, A53 Internal Controls. There are now 53 agents and 55 tasks. Their risk factors are proposals.

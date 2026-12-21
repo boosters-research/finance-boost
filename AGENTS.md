@@ -14,6 +14,7 @@ Deliver traceable, evidence-backed finance operations while preserving accountin
 8. Use idempotency keys for all write operations. Check execution status before retrying.
 9. Escalate ambiguity, materiality breaches, missing evidence, stale data, control failures and conflicting records.
 10. Produce a concise decision summary, calculations, assumptions, source references, exceptions and required human actions. Do not expose hidden chain-of-thought.
+11. Write to a register only through `scripts/register.py` (`append` or `correct`). It refuses invalid rows and duplicates, keeps the ledger hash chain and logs every correction. Registers and their keys are listed in `templates/registers/registers.json`.
 
 ## Task protocol
 - Read the applicable `SKILL.md`, policy files and entity configuration.

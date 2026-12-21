@@ -1,0 +1,128 @@
+{
+  "description": "One entry per register the framework keeps. scripts/register.py reads this to check rows and refuse duplicates. key = the row's id; unique = business keys that must not repeat (compared trimmed and case-insensitive); contract = enums are taken from that contract's properties of the same name; append_only = rows are never corrected; chain = column holding the hash of the previous row.",
+  "registers": {
+    "source-system-register": {
+      "file": "templates/registers/source-system-register.csv", "owner_role": "Implementation Lead", "agent": "A01",
+      "key": ["source_id"], "unique": [["system_name", "entity_scope"]],
+      "required": ["source_id", "system_name", "system_owner", "entity_scope", "status"],
+      "types": {"last_tested": "date"}
+    },
+    "evidence-register": {
+      "file": "templates/registers/evidence-register.csv", "owner_role": "Records Manager", "agent": "A31",
+      "key": ["evidence_id"], "unique": [["hash"]], "append_only": true,
+      "required": ["evidence_id", "entity_id", "document_type", "source", "received_at", "owner", "hash", "retention_class"],
+      "types": {"received_at": "datetime"}
+    },
+    "customer-onboarding": {
+      "file": "templates/registers/customer-onboarding.csv", "owner_role": "AR Manager", "agent": "A08",
+      "key": ["customer_id"], "unique": [["country", "tax_id_reference"]],
+      "required": ["customer_id", "legal_name", "country", "tax_id_reference", "owner", "status"],
+      "types": {"credit_limit": "number"}
+    },
+    "vendor-onboarding": {
+      "file": "templates/registers/vendor-onboarding.csv", "owner_role": "AP Manager", "agent": "A07",
+      "key": ["vendor_id"], "unique": [["country", "tax_id_reference"]],
+      "required": ["vendor_id", "legal_name", "country", "tax_id_reference", "bank_verification_status", "owner", "status"]
+    },
+    "approval-register": {
+      "file": "templates/registers/approval-register.csv", "owner_role": "Group Controller", "agent": "A30",
+      "key": ["approval_id"], "unique": [["transaction_id", "transaction_version", "approver"]], "append_only": true,
+      "required": ["approval_id", "transaction_id", "transaction_version", "payload_hash", "approver", "authority_ref", "decision", "decision_at"],
+      "types": {"decision_at": "datetime"},
+      "enums": {"decision": ["approved", "rejected", "returned"]}
+    },
+    "close-checklist": {
+      "file": "templates/registers/close-checklist.csv", "owner_role": "Group Controller", "agent": "A10",
+      "key": ["task_id"], "unique": [["entity_id", "period", "task"]],
+      "required": ["task_id", "entity_id", "period", "task", "owner", "due_date", "status"],
+      "types": {"due_date": "date"}
+    },
+    "compliance-obligation-register": {
+      "file": "templates/registers/compliance-obligation-register.csv", "owner_role": "Head of Compliance", "agent": "A19",
+      "contract": "obligation",
+      "key": ["obligation_id"], "unique": [["entity_id", "legal_reference", "due_date"]],
+      "required": ["obligation_id", "jurisdiction", "entity_id", "category", "legal_reference", "owner", "due_date", "rule_version", "status"],
+      "types": {"due_date": "date"}
+    },
+    "risk-register": {
+      "file": "templates/registers/risk-register.csv", "owner_role": "Chief Risk Officer", "agent": "A41",
+      "key": ["risk_id"], "unique": [["entity_id", "category", "title"]],
+      "required": ["risk_id", "entity_id", "category", "title", "owner", "status"],
+      "types": {"gross_exposure": "number", "due_date": "date"}
+    },
+    "trigger-register": {
+      "file": "templates/registers/trigger-register.csv", "owner_role": "FP&A Manager", "agent": "A42",
+      "key": ["trigger_id"], "unique": [["kpi", "entity_scope", "threshold_type", "effective_date"]],
+      "required": ["trigger_id", "kpi", "entity_scope", "threshold_type", "threshold_value", "direction", "sop_id", "escalation_owner", "effective_date"],
+      "types": {"threshold_value": "number", "effective_date": "date", "review_date": "date"}
+    },
+    "financial-assumptions": {
+      "file": "templates/registers/financial-assumptions.csv", "owner_role": "Head of FP&A", "agent": "A13",
+      "key": ["assumption_id"], "unique": [["entity_id", "model_id", "scenario", "driver", "period", "version"]],
+      "required": ["assumption_id", "entity_id", "model_id", "scenario", "driver", "value", "period", "source", "owner", "version"],
+      "types": {"value": "number"}
+    },
+    "kpi-dictionary": {
+      "file": "reports/KPI_DICTIONARY.csv", "owner_role": "Reporting Lead", "agent": "A27",
+      "key": ["kpi_id"], "unique": [["name"]],
+      "required": ["kpi_id", "name", "definition", "formula", "owner", "frequency"]
+    },
+    "ai-pair-covenant-register": {
+      "file": "templates/registers/ai-pair-covenant-register.csv", "owner_role": "COO / process owners", "agent": "A45",
+      "contract": "ai_pair_covenant", "also": ["maturity/seed/finance_agent_task_inventory.csv"],
+      "key": ["task_id"], "unique": [],
+      "required": ["task_id", "name", "agent_id", "agent_version", "pair_owner_role", "action_class", "autonomy_level", "reversibility", "review_cadence", "covenant_status"],
+      "enums": {"covenant_status": ["draft_pending_owner", "active", "suspended", "disabled_L3_not_enabled", "retired"]}
+    },
+    "pair-owner-directory": {
+      "file": "templates/registers/pair-owner-directory.csv", "owner_role": "COO / process owners", "agent": "A45",
+      "key": ["pair_owner_role"], "unique": [],
+      "required": ["sub_department", "pair_owner_role", "name", "employee_id", "email"]
+    },
+    "pair-task-ledger": {
+      "file": "templates/registers/pair-task-ledger.csv", "owner_role": "AI Platform Owner", "agent": "A32",
+      "contract": "pair_task_ledger_entry",
+      "key": ["entry_id"], "unique": [["trace_id", "action"]], "append_only": true, "chain": "prev_entry_hash",
+      "required": ["entry_id", "tenant_id", "task_id", "covenant_id", "actor_type", "actor_id", "action", "timestamp", "trace_id"],
+      "types": {"timestamp": "datetime"}
+    },
+    "reassessment-log": {
+      "file": "templates/registers/reassessment-log.csv", "owner_role": "CFO", "agent": "A45",
+      "key": ["case_id"], "unique": [["task_id", "requested_at"]], "append_only": true,
+      "required": ["case_id", "task_id", "action_class", "requested_at", "requested_by", "reason"],
+      "types": {"requested_at": "datetime", "decided_at": "datetime"}
+    },
+    "maturity-finding-register": {
+      "file": "templates/registers/maturity-finding-register.csv", "owner_role": "Framework Owner", "agent": "A45",
+      "contract": "maturity_finding",
+      "key": ["finding_id"], "unique": [["cycle_id", "type", "task_id", "item_ids"]],
+      "required": ["finding_id", "cycle_id", "type", "severity", "description", "owner", "due_date", "status"],
+      "types": {"due_date": "date"}
+    },
+    "improvement-change-register": {
+      "file": "templates/registers/improvement-change-register.csv", "owner_role": "Framework Owner", "agent": "A46",
+      "contract": "improvement_change",
+      "key": ["change_id"], "unique": [["candidate_variant", "battery_id"]],
+      "required": ["change_id", "source_finding_ids", "hypothesis", "change_type", "status", "decision_record_ref"],
+      "types": {"canary_traffic_pct": "number"}
+    },
+    "oversight-sampling-plan": {
+      "file": "templates/registers/oversight-sampling-plan.csv", "owner_role": "COO / process owners", "agent": "A45",
+      "key": ["plan_id"], "unique": [["covenant_id"]],
+      "required": ["plan_id", "covenant_id", "task_id", "sample_rate", "selection_method", "reviewer"],
+      "types": {"last_run": "date", "next_run": "date", "sampled_count": "int", "defect_count": "int"}
+    },
+    "policy-change-log": {
+      "file": "config/policy_change_log.csv", "owner_role": "Group CFO", "agent": "A29",
+      "key": ["at", "key"], "unique": [], "append_only": true,
+      "required": ["at", "by", "key", "new", "reason"],
+      "types": {"at": "datetime"}
+    },
+    "register-change-log": {
+      "file": "templates/registers/register-change-log.csv", "owner_role": "Records Manager", "agent": "A30",
+      "key": ["change_id"], "unique": [], "append_only": true,
+      "required": ["change_id", "register", "row_key", "old_row", "new_row", "changed_by", "changed_at", "reason"],
+      "types": {"changed_at": "datetime"}
+    }
+  }
+}
